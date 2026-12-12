@@ -1,0 +1,405 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'WORKSHOP_MOD.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [userProfile]="userProfile" [requestInfo]="requestInfo"></app-request-info>
+
+    <!-- Main Summary -->
+    <section class="bg-[#1f2a37] rounded-2xl p-4 sm:p-6 mb-6">
+      <header>
+        <h3 class="text-white mb-4 font-semibold">
+          {{ 'WORKSHOP_MOD.MAIN_SUMMARY_TITLE' | translate }}
+        </h3>
+      </header>
+
+      <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_MOD_APPLICATION_NO_LABEL' | translate }}
+          </span>
+          <h5 (click)="navigateToOriginalInternship()"
+            class="text-[#88d8ad] cursor-pointer text-base font-semibold mt-2 underline">
+            {{ summary?.baseRequest?.applicationNumber || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_MOD_CREATION_DATE_LABEL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.creationDate | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.NAME_IN_ARABIC' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.nameAr || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.NAME_IN_ENGLISH' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.nameEn || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.ISSUE_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.DUE_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.dueDateGregorian | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.SUMMARY_STATUS_LABEL' | translate }}
+          </span>
+
+          <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2" [ngClass]="
+              getStatusStyle(summary?.baseRequest?.fkStatusId ?? 0)?.badge ||
+              'bg-[var(--bg-cream-light)]'
+            ">
+            <span class="w-[10px] h-[10px] rounded-full" [ngClass]="
+                getStatusStyle(summary?.baseRequest?.fkStatusId ?? 0)?.dot ||
+                'bg-[var(--bg-rust-dark)]'
+              "></span>
+
+            <span class="font-semibold" [ngClass]="
+                getStatusStyle(summary?.baseRequest?.fkStatusId ?? 0) || 'text-[var(--color-rust)]'
+              ">
+              {{ getArAndEnProprety(summary?.baseRequest, 'meetingRequestStatusName') || '---' }}
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.APPLIED_LICENSE_TYPE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(summary?.baseRequest, 'serviceName') || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.CITY_GOVERNMENT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(summary?.baseRequest, 'cityName') || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_LOCATION_LABEL' | translate }}
+          </span>
+          <h5 class="text-[#88d8ad] text-base font-semibold mt-2"
+            [ngClass]="canOpenBaseLocationDetails() ? 'underline cursor-pointer' : ''"
+            (click)="openBaseLocationDetails()">
+            {{ getArAndEnProprety(summary?.baseRequest, 'locationName') || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_ENTITY_LABEL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(summary?.baseRequest, 'entityTypeName') || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.TOTAL_EXPECTED_ATTENDANCE_COUNT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.totalAttendees || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_CURRENT_LICENSE_NO_LABEL' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ summary?.baseRequest?.licenceNumber ?? '-' }}
+          </h5>
+        </div>
+      </article>
+    </section>
+
+    <div class="mb-6">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'WORKSHOP_MOD.ACC_NAME_PANEL_TITLE' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-meeting-modification-title [data]="summary?.modification"
+              (edit)="changeNameDialog()"></app-meeting-modification-title>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'WORKSHOP_MOD.TAB_REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'WORKSHOP_MOD.TAB_DECISIONS_LOG' | translate }}</p-tab>
+          <p-tab value="2">{{ 'WORKSHOP_MOD.TAB_INVOICE_DETAILS' | translate }}</p-tab>
+          <!-- <p-tab value="3">{{ 'WORKSHOP_MOD.TAB_AUDIT_HISTORY' | translate }}</p-tab> -->
+        </p-tablist>
+
+        <p-tabpanels>
+          <!-- TAB 0 -->
+          <p-tabpanel value="0">
+            <p-accordion [value]="['0', '5']" [multiple]="true" class="flex flex-col gap-10">
+              <!-- PANEL 1: نوع و سبب التعديل -->
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_EDIT_TYPE_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-meeting-modification-edit-reason-type
+                    [data]="summary?.modification"></app-meeting-modification-edit-reason-type>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 2: ايام انعقاد الفعالية -->
+              <p-accordion-panel value="2" *ngIf="isDateChanged">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_EVENT_DAYS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-metting-modification-date [data]="summary?.modification"
+                    (edit)="openEditDateModal()"></app-metting-modification-date>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 3: المكان المستضيف -->
+              <p-accordion-panel value="3" *ngIf="isPlaceChanged">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_HOST_LOCATION_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-metting-modification-place [data]="summary?.modification"></app-metting-modification-place>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement *ngIf="approvals" [value]="approvals"></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'LATEST_REQUEST_LOGS.LTEST_LOG_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-latest-request-decisions
+                    [requestNumber]="summary.modification?.requestNumber"></app-latest-request-decisions>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 1 -->
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_DECISIONS_LOG_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-decision-log-tab [logs]="requestActionLogs"></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 2 -->
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="invoice ?? null"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 3 -->
+          <p-tabpanel value="3">
+            <p-accordion value="1" class="flex flex-col gap-10">
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_AUDIT_HISTORY_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <section class="p-8 rounded-[8px] bg-[#e5e7eb] mb-5">
+                      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+                        <div class="relative">
+                          <label class="label" for="auditSearch">
+                            {{ 'WORKSHOP_MOD.AUDIT_SEARCH_LABEL' | translate }}
+                          </label>
+                          <input placeholder="{{ 'WORKSHOP_MOD.AUDIT_SEARCH_PLACEHOLDER' | translate }}" class="peer"
+                            fluid="true" id="auditSearch" pInputText type="text" />
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+
+                        <div class="relative">
+                          <label class="label" for="auditDateFrom">
+                            {{ 'WORKSHOP_MOD.AUDIT_DATE_FROM_LABEL' | translate }}
+                          </label>
+                          <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full"
+                            id="auditDateFrom" inputId="auditDateFromInput" name="auditDateFrom"
+                            [placeholder]="'WORKSHOP_MOD.AUDIT_DATE_FROM_PLACEHOLDER' | translate">
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+
+                        <div class="relative">
+                          <label class="label" for="auditDateTo">
+                            {{ 'WORKSHOP_MOD.AUDIT_DATE_TO_LABEL' | translate }}
+                          </label>
+                          <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full"
+                            id="auditDateTo" inputId="auditDateToInput" name="auditDateTo"
+                            [placeholder]="'WORKSHOP_MOD.AUDIT_DATE_TO_PLACEHOLDER' | translate">
+                            <ng-template pTemplate="inputicon">
+                              <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                          </p-datepicker>
+                          <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+
+                        <div>
+                          <label class="label" for="auditModifiedBy">
+                            {{ 'WORKSHOP_MOD.AUDIT_MODIFIED_BY_LABEL' | translate }}
+                          </label>
+                          <div class="relative">
+                            <p-select class="w-full peer" id="auditModifiedBy" [placeholder]="
+                                'WORKSHOP_MOD.AUDIT_MODIFIED_BY_PLACEHOLDER' | translate
+                              ">
+                            </p-select>
+                            <span
+                              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                          </div>
+                        </div>
+
+                        <div class="actions flex items-center gap-4">
+                          <button class="btn black-btn">
+                            {{ 'WORKSHOP_MOD.AUDIT_SEARCH_BUTTON' | translate }}
+                          </button>
+                          <button class="btn gray-btn border bg border-[var(--border-silver)]">
+                            {{ 'WORKSHOP_MOD.AUDIT_RESET_BUTTON' | translate }}
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+
+                    <div class="mb-6">
+                      <p-table [value]="summary ? [summary] : []">
+                        <ng-template #header>
+                          <tr>
+                            <th>{{ 'WORKSHOP_MOD.AUDIT_TABLE_ITEM_NAME_HEADER' | translate }}</th>
+                            <th>{{ 'WORKSHOP_MOD.AUDIT_TABLE_OLD_VALUE_HEADER' | translate }}</th>
+                            <th>{{ 'WORKSHOP_MOD.AUDIT_TABLE_NEW_VALUE_HEADER' | translate }}</th>
+                            <th>
+                              {{ 'WORKSHOP_MOD.AUDIT_TABLE_MODIFIED_DATE_HEADER' | translate }}
+                            </th>
+                            <th>{{ 'WORKSHOP_MOD.AUDIT_TABLE_MODIFIED_BY_HEADER' | translate }}</th>
+                          </tr>
+                        </ng-template>
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">---------</td>
+                            <td class="!bg-[#f9fafb]">
+                              <div>
+                                <strong class="block text-[#161616]"> أيمن طه محمد سلمان </strong>
+                                <span class="text-[#64748b]">
+                                  {{ 'WORKSHOP_MOD.AUDIT_SAMPLE_ROLE_LABEL' | translate }}
+                                </span>
+                              </div>
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <app-shared-decision-section *ngIf="applicationInbox" [isVisible]="true"
+      [requestNumber]="applicationInbox?.requestNumber" translationPrefix="INFORMATIVE_MOD"
+      (onCancel)="onDecisionCancel()" (onSubmit)="onDecisionSubmit($event)"
+      (onDecisionChange)="onDecisionChange($event)" [applicationInbox]="applicationInbox"></app-shared-decision-section>
+
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="p-4 bg-[var(--bg-soft-gray)] w-full">
+  <form [formGroup]="form" class="w-full">
+    <p-table [value]="serviceAttachments" styleClass="w-full" [tableStyle]="{ width: '100%' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>{{ 'REQUEST_DEATAILS.SUPPORTING_ATTACHMENTS' | translate }}</th>
+        </tr>
+
+        <tr>
+          <th colspan="1" class="w-full">
+            <div class="w-full overflow-hidden">
+              <app-file-upload
+                class="w-full block"
+                formControlName="attachments"
+                [multiple]="true"
+                [enableDragDrop]="false"
+                [maxFileSize]="2097152"
+                [acceptedFileTypes]="['.jpg', '.png', '.pdf']"
+                [uploadZoneText]="'WORKSHOP.EVENT_OWNER.UPLOAD_ZONE_TEXT' | translate"
+                [uploadZoneSubText]="'WORKSHOP.EVENT_OWNER.ATTACHMENT_NOTE' | translate"
+              ></app-file-upload>
+            </div>
+          </th>
+        </tr>
+      </ng-template>
+    </p-table>
+  </form>
+</div>

@@ -1,0 +1,66 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" type="button" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] text-lg mt-2">
+      {{ 'EXPIRED_REGISTRATION_INVOICES.EXTEND_SUCCESS_TITLE' | translate }}
+    </h3>
+
+    <div class="my-6 p-6 rounded-2xl bg-[var(--bg-soft-gray)]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'EXPIRED_REGISTRATION_INVOICES.NEW_INVOICE_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ invoice.invoiceNumber }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'EXPIRED_REGISTRATION_INVOICES.REQUEST_NUMBER' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ invoice.requestNumber }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm">
+            {{ 'EXPIRED_REGISTRATION_INVOICES.NEW_INVOICE_EXPIRY_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+            {{ invoice.expiryDate | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-smoke)] text-sm block">
+            {{ 'EXPIRED_REGISTRATION_INVOICES.INVOICE_AMOUNT' | translate }}
+          </span>
+          <span
+            class="inline-flex items-center h-5 px-3 mt-2 rounded-full text-base font-medium border border-[var(--border-sky)] bg-[var(--bg-ice-blue)] text-[var(--color-royal)]"
+          >
+            {{ invoice.amount }} {{ 'EXPIRED_REGISTRATION_INVOICES.CURRENCY' | translate }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions flex items-center justify-between gap-4">
+      <button type="button" (click)="close()" class="btn cancel-btn">
+        {{ 'EXPIRED_REGISTRATION_INVOICES.CANCEL' | translate }}
+      </button>
+
+      <button type="button" class="btn green-btn" (click)="copyInvoiceNumber()">
+        <img src="/assets/icons/copy-icon.svg" alt="" />
+        {{
+          (copied
+            ? 'EXPIRED_REGISTRATION_INVOICES.INVOICE_NUMBER_COPIED'
+            : 'EXPIRED_REGISTRATION_INVOICES.COPY_INVOICE_NUMBER'
+          ) | translate
+        }}
+      </button>
+    </div>
+  </div>
+</div>

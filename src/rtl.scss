@@ -1,0 +1,78 @@
+html[dir='rtl'] {
+
+  // Arabic Sidebar
+  .p-drawer-left {
+    left: unset !important;
+    right: 0;
+  }
+
+  // Arabic Sidebar
+
+  .mdc-dialog--open .mat-mdc-dialog-inner-container {
+    opacity: 1;
+    direction: rtl;
+  }
+
+  .cdk-global-overlay-wrapper {
+    overflow-x: hidden;
+  }
+
+  .p-button-icon-only {
+    transform: scale(-1);
+  }
+
+  .event-modal-actions {
+    button {
+      img {
+        transform: scale(-1);
+      }
+    }
+  }
+
+  .add-band {
+    .p-paginator {
+
+      .p-ripple.p-paginator-next,
+      .p-ripple.p-paginator-last,
+      .p-ripple.p-paginator-prev,
+      .p-ripple.p-paginator-first {
+        transform: scale(-1);
+      }
+    }
+
+    .next-btn {
+      img {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .vacany-btns button img {
+    transform: scale(-1);
+  }
+
+  .p-button-sm.p-button-icon-only.p-button-rounded {
+    transform: scale(1);
+  }
+
+  .p-datepicker-header .p-button-sm.p-button-icon-only.p-button-rounded {
+    transform: scale(-1);
+  }
+
+  .p-carousel-indicator-list {
+    flex-direction: row-reverse;
+  }
+
+  .time {
+
+    .p-datepicker-hour-picker,
+    .p-datepicker-separator,
+    .p-datepicker-minute-picker {
+      order: unset !important;
+    }
+  }
+
+  .notification-dropdown .notification-footer .view-more-link .arrow-icon {
+    transform: unset !important;
+  }
+}

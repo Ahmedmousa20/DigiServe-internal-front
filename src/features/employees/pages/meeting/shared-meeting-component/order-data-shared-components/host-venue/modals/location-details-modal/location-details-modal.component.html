@@ -1,0 +1,289 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" type="button" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <!-- بيانات الحساب -->
+    <div class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 mt-2">
+      <h3 class="text-white font-[600] mb-6 text-lg sm:text-xl">{{ 'LOCATION_DETAILS.ACCOUNT_DATA' | translate }}</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- اسم مدير الحساب -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.ACCOUNT_MANAGER_NAME' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            {{ accountDetails?.headerData?.nameAr || '---' }}
+          </h5>
+        </div>
+
+        <!-- الاسم بالانجليزية -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.NAME_EN' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            {{ accountDetails?.headerData?.nameEn || '---' }}
+          </h5>
+        </div>
+
+        <!-- رقم الهوية -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.ID_NUMBER' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            {{ accountDetails?.headerData?.nationalId || '---' }}
+          </h5>
+        </div>
+
+        <!-- رقم الجوال -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.ACCOUNT_MANAGER_PHONE' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            <bdi>{{ accountDetails?.headerData?.phoneNumber || '---' }}</bdi>
+          </h5>
+        </div>
+
+        <!-- البريد الالكتروني لمدير الحساب -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.ACCOUNT_MANAGER_EMAIL' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            {{ accountDetails?.headerData?.email || '---' }}
+          </h5>
+        </div>
+
+        <!-- الموقع الالكتروني -->
+        <div>
+          <span class="text-white/70 text-sm">{{ 'LOCATION_DETAILS.WEBSITE' | translate }}</span>
+          <h5 class="text-white text-base font-semibold mt-2">
+            {{ accountDetails?.headerData?.websiteUrl || '---' }}
+          </h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- التبويبات -->
+    <p-tabs [value]="tabValue" (valueChange)="onTabChange($event)">
+      <p-tablist class="my-2">
+        <p-tab value="0">{{ 'LOCATION_DETAILS.HQ_DATA_TAB' | translate }}</p-tab>
+        <p-tab value="1">{{ 'LOCATION_DETAILS.REQUESTS_LOG_TAB' | translate }}</p-tab>
+      </p-tablist>
+
+      <p-tabpanels>
+        <!-- بيانات المقر -->
+        <p-tabpanel value="0">
+          <div class="bg-[var(--bg-soft-gray)] rounded-2xl p-4 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- العنوان الوطني المختصر -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.SHORT_NATIONAL_ADDRESS' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.shortAddress || '---' }}
+                </h5>
+              </div>
+
+              <!-- المدينة -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.CITY' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ translate(accountDetails?.mainData, 'cityName') || '---' }}
+                </h5>
+              </div>
+
+              <!-- الحي -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.DISTRICT' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.district || '---' }}
+                </h5>
+              </div>
+
+              <!-- الشارع -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.STREET' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.street || '---' }}
+                </h5>
+              </div>
+
+              <!-- رقم المبني -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.BUILDING_NUMBER' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.buildingNumber || '---' }}
+                </h5>
+              </div>
+
+              <!-- الرمز البريدي -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.POSTAL_CODE' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.postalCode || '---' }}
+                </h5>
+              </div>
+
+              <!-- رقم رخصة السياحية -->
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{ 'LOCATION_DETAILS.TOURIST_LICENSE_NUMBER' | translate }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ accountDetails?.mainData?.touristLicenseNumber || '---' }}
+                </h5>
+              </div>
+            </div>
+          </div>
+        </p-tabpanel>
+
+        <!-- سجل الطلبات -->
+        <p-tabpanel value="1">
+          <!-- تصفية البحث -->
+          <section class="p-4 sm:p-8 rounded-[8px] bg-[#f3f4f6] mb-5">
+            <h3 class="text-[18px] font-bold text-[var(--color-onyx)] mb-5">{{ 'LOCATION_DETAILS.SEARCH_FILTER' | translate }}</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="relative">
+                <label class="label" for="requestNumber">{{ 'LOCATION_DETAILS.REQUEST_NUMBER' | translate }}</label>
+                <input [placeholder]="'LOCATION_DETAILS.REQUEST_NUMBER' | translate" class="peer" fluid="true" id="requestNumber" pInputText type="text"
+                  [(ngModel)]="applicationNumber" />
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+
+              <div class="relative">
+                <label class="label" for="eventName">{{ 'LOCATION_DETAILS.EVENT_NAME' | translate }}</label>
+                <input [placeholder]="'LOCATION_DETAILS.EVENT_NAME' | translate" class="peer" fluid="true" id="eventName" pInputText type="text"
+                  [(ngModel)]="eventName" />
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+
+              <div class="relative">
+                <label class="label" for="eventDateFrom">{{ 'LOCATION_DETAILS.EVENT_DATE_FROM' | translate }}</label>
+                <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full" id="eventDateFrom"
+                  inputId="eventDateFromInput" name="eventDateFrom" [placeholder]="'LOCATION_DETAILS.EVENT_DATE_FROM' | translate"
+                  [(ngModel)]="eventDateFrom">
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/calender-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+
+              <div class="relative">
+                <label class="label" for="eventDateTo">{{ 'LOCATION_DETAILS.EVENT_DATE_TO' | translate }}</label>
+                <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full" id="eventDateTo"
+                  inputId="eventDateToInput" name="eventDateTo" [placeholder]="'LOCATION_DETAILS.EVENT_DATE_TO' | translate"
+                  [(ngModel)]="eventDateTo">
+                  <ng-template pTemplate="inputicon">
+                    <img alt="" src="assets/icons/calender-icon.svg" />
+                  </ng-template>
+                </p-datepicker>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+
+              <div class="actions flex items-center gap-4">
+                <button type="button" class="btn black-btn" (click)="search()">{{ 'LOCATION_DETAILS.SEARCH' | translate }}</button>
+                <button type="button" class="btn gray-btn border border-[var(--border-silver)]" (click)="reset()">
+                  {{ 'LOCATION_DETAILS.RESET' | translate }}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- نتائج البحث -->
+          <div class="my-6">
+            <div class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6">
+              <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+                {{ 'LOCATION_DETAILS.SEARCH_RESULTS_COUNT' | translate: { count: totalRecords } }}
+              </h4>
+              <div class="flex items-center gap-4">
+                <button type="button" class="table-head-action-btn" [disabled]="isExporting"
+                  [title]="'LOCATION_DETAILS.EXPORT_EXCEL' | translate"
+                  (click)="exportExcel()">
+                  <img src="/assets/icons/excel.svg" alt="" />
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <p-table [value]="requests" [lazy]="true" [lazyLoadOnInit]="false" (onLazyLoad)="sortTable($event)"
+                [defaultSortOrder]="-1" [sortField]="paginationParams.orderBy" [sortOrder]="sortOrder">
+                <ng-template #header>
+                  <tr>
+                    <th>{{ 'LOCATION_DETAILS.REQUEST_NUMBER' | translate }}</th>
+                    <th pSortableColumn="CreationDate">
+                      <div class="flex items-center justify-between gap-2">
+                        {{ 'LOCATION_DETAILS.SUBMISSION_DATE' | translate }}
+                        <img src="/assets/icons/sort-icon.svg" alt="" />
+                      </div>
+                    </th>
+                    <th>{{ 'LOCATION_DETAILS.EVENT_NAME' | translate }}</th>
+                    <th pSortableColumn="IssueDateGregorian">
+                      <div class="flex items-center justify-between gap-2">
+                        {{ 'LOCATION_DETAILS.EVENT_DATE_FROM' | translate }}
+                        <img src="/assets/icons/sort-icon.svg" alt="" />
+                      </div>
+                    </th>
+                    <th pSortableColumn="DueDateGregorian">
+                      <div class="flex items-center justify-between gap-2">
+                        {{ 'LOCATION_DETAILS.EVENT_DATE_TO' | translate }}
+                        <img src="/assets/icons/sort-icon.svg" alt="" />
+                      </div>
+                    </th>
+                    <th>{{ 'LOCATION_DETAILS.APPLICANT_ENTITY' | translate }}</th>
+                    <th>{{ 'LOCATION_DETAILS.REQUEST_TYPE' | translate }}</th>
+                    <th>{{ 'LOCATION_DETAILS.REQUEST_STATUS' | translate }}</th>
+                  </tr>
+                </ng-template>
+
+                <ng-template #body let-request>
+                  <tr>
+                    <td>
+                      <div>{{ request.applicationNumber || '---' }}</div>
+                    </td>
+                    <td>
+                      {{ (request.creationDate | date: 'dd/MM/yyyy') || '---' }}
+                      <span class="block text-sm text-[var(--color-storm)]">{{ request.creationDate | date: 'HH:mm'
+                        }}</span>
+                    </td>
+                    <td>{{ translate(request, 'name') || '---' }}</td>
+                    <td>
+                      {{ (request.issueDateGregorian | date: 'dd/MM/yyyy') || '---' }}
+                      <span class="block text-sm text-[var(--color-storm)]">{{ formatAppointment(request.issueAppointment) }}</span>
+                    </td>
+                    <td>
+                      {{ (request.dueDateGregorian | date: 'dd/MM/yyyy') || '---' }}
+                      <span class="block text-sm text-[var(--color-storm)]">{{ formatAppointment(request.dueAppointment) }}</span>
+                    </td>
+                    <td>{{ translate(request, 'entity') || '---' }}</td>
+                    <td>{{ translate(request, 'serviceName') || '---' }}</td>
+                    <td>
+                      <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2"
+                        [ngClass]="getStatusStyle(request.fkStatusId).badge">
+                        <span class="w-[10px] h-[10px] rounded-full"
+                          [ngClass]="getStatusStyle(request.fkStatusId).dot"></span>
+                        <span class="font-semibold">{{ translate(request, 'statusName') || '---' }}</span>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+
+                <ng-template #emptymessage>
+                  <tr>
+                    <td colspan="8" class="text-center">{{ 'LOCATION_DETAILS.NO_RESULTS' | translate }}</td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+
+            <p-paginator [first]="first" [rows]="rows" [rowsPerPageOptions]="[10, 20, 30]"
+              [showCurrentPageReport]="false" [totalRecords]="totalRecords" (onPageChange)="onPageChange($event)"
+              class="mt-6" />
+          </div>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button type="button" class="btn cancel-btn" (click)="close()">{{ 'LOCATION_DETAILS.CANCEL' | translate }}</button>
+    </div>
+  </div>
+</div>

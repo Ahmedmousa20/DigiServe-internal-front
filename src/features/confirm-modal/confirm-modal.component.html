@@ -1,0 +1,21 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="cancel()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <div class="mt-6">
+      <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl mt-4">
+        {{ message }}
+      </h3>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="cancel()">
+        {{ 'CONFIRM_MODAL.CANCEL' | translate }}
+      </button>
+      <button class="btn green-btn" (click)="confirm()">
+        {{ 'CONFIRM_MODAL.CONFIRM' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

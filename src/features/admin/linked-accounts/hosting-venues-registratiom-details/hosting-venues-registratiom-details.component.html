@@ -1,0 +1,641 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'HEAD_QUARTERS_DETAILS.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'HEAD_QUARTERS_DETAILS.REQUEST_NUMBER' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ data?.linkedAccount?.requestNumber || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'HEAD_QUARTERS_DETAILS.REQUEST_TYPE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            data?.linkedAccount?.entityType
+              ? getPropretyArAndEnDynamic(data?.linkedAccount?.entityType, 'name')
+              : '-'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'HEAD_QUARTERS_DETAILS.APPLICANT' | translate
+        }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2">
+          {{ getPropretyArAndEnDynamic(data?.linkedAccount, 'name') || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'HEAD_QUARTERS_DETAILS.REQUEST_STATUS' | translate
+        }}</span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">
+            {{ getPropretyArAndEnDynamic(data?.linkedAccount?.status, 'name') || '-' }}
+          </span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'HEAD_QUARTERS_DETAILS.SUBMISSION_DATE' | translate
+        }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            data?.linkedAccount?.creationDate
+              ? (data?.linkedAccount?.creationDate | date: 'dd/MM/yyyy')
+              : '-'
+          }}
+        </h5>
+      </div>
+    </div>
+    <div class="mb-10">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'HEAD_QUARTERS_DETAILS.REGISTRATION_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <header>
+                <div class="flex items-center gap-2 mb-2">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'HEAD_QUARTERS_DETAILS.BASIC_INFO' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.ESTABLISHMENT_OWNERSHIP' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <!-- القطاع الخاص -->
+                    {{
+                      data?.linkedAccount?.entityType
+                        ? getPropretyArAndEnDynamic(data?.linkedAccount?.entityType, 'name')
+                        : '-'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.ESTABLISHMENT_UNIFIED_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.unionNumber || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.HQ_NAME_CR' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ getPropretyArAndEnDynamic(data, 'name') || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.CEO_NAME' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ getPropretyArAndEnDynamic(data, 'ceoName') || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.CR_SOURCE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.sourceOfCommercialLicense || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.BUSINESS_ACTIVITY_TYPE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.commercialActivityType || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.CR_START_DATE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.issueDate ? (data?.issueDate | date: 'dd/MM/yyyy') : '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.CR_END_DATE' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{
+                      data?.dueDate && (data?.dueDate | date: 'yyyy') !== '0001'
+                        ? (data?.dueDate | date: 'dd/MM/yyyy')
+                        : '-'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.ID_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.ssn || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.BRAND_NAME' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <!-- الاسم الترويجي -->
+                    {{ data?.promotionalName || '-' }}
+                  </h5>
+                </div>
+              </div>
+              <header>
+                <div class="flex items-center gap-2 mt-6 mb-2">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'HEAD_QUARTERS_DETAILS.PLACE_DATA' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.HOSTED_HQ_TYPE' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <!-- منشأة دائمة -->
+                    {{ data?.type ? getPropretyArAndEnDynamic(data?.type, 'name') || '-' : '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.ESTABLISHMENT_CLASSIFICATION' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{
+                      data?.category
+                        ? getPropretyArAndEnDynamic(data?.category, 'name') || '-'
+                        : '-'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.SUB_CLASSIFICATION' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <!-- القاعات داخل الشقق الفندقية -->
+                    {{ getPropretyArAndEnDynamic(data?.subCategory, 'name') || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.TOTAL_AREA_M2' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.totalArea ?? '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.RECEPTION_AREA_M2' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.totalReceptionArea ?? '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.PARKING_COUNT' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.numberParkingSpaces ?? '-' }}
+                  </h5>
+                </div>
+                <div class="lg:col-span-3 md:col-span-2">
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'HEAD_QUARTERS_DETAILS.MARKETING_BRIEF_AR' | translate }}</span
+                  >
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.bioAr || '-' }}
+                  </h5>
+                </div>
+
+                <div class="lg:col-span-3 md:col-span-2">
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.MARKETING_BRIEF_EN' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.bioEn || '-' }}
+                  </h5>
+                </div>
+
+                @if (data?.marketingDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'HEAD_QUARTERS_DETAILS.MARKETING_ATTACHMENT_OPTIONAL' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                      <!-- <span
+                      class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                      >اسم الملف.csv</span
+                    > -->
+                      <app-attachment-one-file-preview
+                        [fileName]="data?.marketingDocId"
+                        [showView]="true"
+                        [fileUrl]="data?.marketingDocId"
+                      >
+                      </app-attachment-one-file-preview>
+                    </h5>
+                  </div>
+                }
+
+                @if (data?.ownershipCertificateDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'HEAD_QUARTERS_DETAILS.OWNERSHIP_CERTIFICATE' | translate
+                    }}</span>
+                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                      <!-- <span
+                      class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                      >اسم الملف.csv</span
+                    > -->
+                      <app-attachment-one-file-preview
+                        [fileName]="data?.ownershipCertificateDocId"
+                        [showView]="true"
+                        [fileUrl]="data?.ownershipCertificateDocId"
+                      >
+                      </app-attachment-one-file-preview>
+                    </h5>
+                  </div>
+                }
+              </div>
+
+              <header>
+                <div class="flex items-center gap-2 mt-6 mb-2">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'HEAD_QUARTERS_DETAILS.LICENSE_DATA' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.BALADY_LICENSE_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.myCountryLicenseNumber || '-' }}
+                  </h5>
+                </div>
+
+                @if (data?.myCountryLicenseDocId) {
+                  <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2">
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'HEAD_QUARTERS_DETAILS.BALADY_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <!-- <span
+                      class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                      >اسم الملف.csv</span
+                    > -->
+                        <app-attachment-one-file-preview
+                          [fileName]="data?.myCountryLicenseDocId"
+                          [showView]="true"
+                          [fileUrl]="data?.myCountryLicenseDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                  </div>
+                }
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.SAFETY_LICENSE_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.safetyLicenseNumber || '-' }}
+                  </h5>
+                </div>
+
+                @if (data?.safetyLicenseDocId) {
+                  <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2">
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'HEAD_QUARTERS_DETAILS.SAFETY_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <!-- <span
+                      class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                      >اسم الملف.csv</span
+                    > -->
+                        <app-attachment-one-file-preview
+                          [fileName]="data?.safetyLicenseDocId"
+                          [showView]="true"
+                          [fileUrl]="data?.safetyLicenseDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                  </div>
+                }
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.TOURISM_LICENSE_NUMBER' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.touristLicenseNumber || '-' }}
+                  </h5>
+                </div>
+
+                @if (data?.touristLicenseDocId) {
+                  <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2">
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">{{
+                        'HEAD_QUARTERS_DETAILS.TOURISM_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        <!-- <span
+                      class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                      >اسم الملف.csv</span
+                    > -->
+                        <app-attachment-one-file-preview
+                          [fileName]="data?.touristLicenseDocId"
+                          [showView]="true"
+                          [fileUrl]="data?.touristLicenseDocId"
+                        >
+                        </app-attachment-one-file-preview>
+                      </h5>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <header>
+                <div class="flex items-center gap-2 mt-6 mb-2">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'HEAD_QUARTERS_DETAILS.PLACE_DATA' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.TOURISM_LICENSE_EXPIRY' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.tourismDueDate ? (data?.tourismDueDate | date: 'dd/MM/yyyy') : '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.HOTEL_TOTAL_AREA' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.totalRantedArea ?? 0 }}
+                    {{ 'HEAD_QUARTERS_DETAILS.SQUARE_METERS' | translate }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.ROOMS_COUNT' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.roomsCount ?? '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'HEAD_QUARTERS_DETAILS.STARS_COUNT' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ data?.starsCount ?? '-' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'HEAD_QUARTERS_DETAILS.HQ_ADDRESS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.BUILDING_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.buildingNumber || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.POSTAL_CODE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.postalCode || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.DISTRICT' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.destrict || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.STREET' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.street || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.CITY' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.city ? getPropretyArAndEnDynamic(data?.city, 'subLookup') || '-' : '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.ADDITIONAL_NUMBER' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.subNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.SHORT_ADDRESS' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.shortAddress || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'HEAD_QUARTERS_DETAILS.HQ_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <p-table [value]="data?.halls">
+                <ng-template #header>
+                  <tr>
+                    <th>{{ 'HEAD_QUARTERS_DETAILS.HALL_NAME_AR' | translate }}</th>
+                    <th>{{ 'HEAD_QUARTERS_DETAILS.HALL_NAME_EN' | translate }}</th>
+                    <!-- <th>{{ 'HEAD_QUARTERS_DETAILS.HALL_SUB_CLASSIFICATION' | translate }}</th> -->
+                    <th>{{ 'HEAD_QUARTERS_DETAILS.HALL_TOTAL_AREA' | translate }}</th>
+                    <th>{{ 'HEAD_QUARTERS_DETAILS.HALL_CAPACITY' | translate }}</th>
+                    <th>{{ 'HEAD_QUARTERS_DETAILS.TABLE_OPTIONS' | translate }}</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-hall>
+                  <tr>
+                    <td class="!bg-[var(--bg-soft-gray)]">{{ hall?.nameAr ?? '-' }}</td>
+                    <td class="!bg-[var(--bg-soft-gray)]">{{ hall?.nameEn ?? '-' }}</td>
+                    <td class="!bg-[var(--bg-soft-gray)]">{{ hall?.totalArea ?? '-' }}</td>
+                    <td class="!bg-[var(--bg-soft-gray)]">{{ hall?.capacity ?? '-' }}</td>
+                    <td class="!bg-[var(--bg-soft-gray)]">
+                      <button
+                        (click)="openDialog(hall)"
+                        class="table-action-gray-btn !min-w-[140px]"
+                      >
+                        <img src="/assets/icons/view.svg" alt="" />
+                        {{ 'HEAD_QUARTERS_DETAILS.VIEW_HALL_PHOTOS' | translate }}
+                      </button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="3">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'HEAD_QUARTERS_DETAILS.ACCOUNT_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.ACCOUNT_MANAGER_NAME' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ getPropretyArAndEnDynamic(data?.linkedAccount, 'name') || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.ACCOUNT_MANAGER_PHONE' | translate
+                }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ data?.linkedAccount?.phoneNumber || '-' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.ACCOUNT_MANAGER_EMAIL' | translate
+                }}</span>
+                <h5
+                  title="portalscega.gov.sa"
+                  class="text-[var(--color-onyx)] text-base font-semibold mt-2 whitespace-nowrap overflow-hidden text-ellipsis w-full"
+                >
+                  {{ data?.linkedAccount?.email || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'HEAD_QUARTERS_DETAILS.WEBSITE' | translate
+                }}</span>
+                <h5
+                  title="https://www.website.com"
+                  class="text-[var(--color-emerald)] text-base font-semibold mt-2 whitespace-nowrap overflow-hidden text-ellipsis w-full"
+                >
+                  {{ data?.websiteUrl || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="4">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'HEAD_QUARTERS_DETAILS.PAYMENT_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="data?.linkedAccount?.invoice"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+        <app-shared-accounts-desicion-section [linkedAccount]="data?.linkedAccount"
+      (decisionSubmitted)="back()"></app-shared-accounts-desicion-section>
+    <div class="actions flex justify-between items-center">
+      <button class="btn gray-btn" (click)="back()">
+        {{ 'SPEAKER.SPEAKER_BACK' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

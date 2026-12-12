@@ -1,0 +1,191 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      <!-- التصنيف الاقتصادي - القسم - المجموعة - الفئة -->
+      {{ 'ECONOMIC_SECTION_PAGE.TITLE' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div class="relative">
+            <label class="label" for="nationalityAr">{{ 'GROUP.CATEGORY' | translate }}</label>
+            <p-select
+              class="w-full peer"
+              id="regionSelect"
+              [disabled]="true"
+              placeholder="{{
+                getCurrentLanguage() === langEnum.ENGLISH ? group.name : group.nameAr
+              }}"
+            >
+            </p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="nameAr">{{ 'GROUP.NAME_AR' | translate }}</label>
+            <input
+              placeholder="{{ 'GROUP.NAME_AR' | translate }}"
+              [(ngModel)]="filterModel.nameAr"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="nationalityAr">{{ 'GROUP.NAME_EN' | translate }}</label>
+            <input
+              placeholder="{{ 'GROUP.NAME_EN' | translate }}"
+              [(ngModel)]="filterModel.nameEn"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <p-select
+              [(ngModel)]="filterModel.isActive"
+              [options]="isActiveOptions"
+              optionValue="value"
+              optionLabel="label"
+              [showClear]="true"
+              class="w-full peer"
+              id="TERMSID_AR"
+              name="isActive"
+              placeholder="{{ 'COMMON.ACTIVATION_STATUS' | translate }}"
+            ></p-select>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button (click)="search()" class="btn black-btn">
+            {{ 'COMMON.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch()" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'COMMON.RESET_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6">
+      <div
+        class="flex items-start xl:items-center justify-between justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          <!-- عدد نتائج البحث “70” -->
+        </h4>
+        <div class="flex items-center gap-4">
+          <button
+            (click)="
+              exportExcel('group.xlsx', false, false, false, [
+                { key: 'fKClassificationGroupId', value: filterModel.fKClassificationGroupId },
+              ])
+            "
+            class="table-head-action-btn"
+          >
+            <img src="/assets/icons/excel.svg" alt="" />
+          </button>
+          <button (click)="addOrEditModel()" class="btn green-btn flex items-center">
+            <img alt="" src="assets/icons/plus.svg" />
+            <span>{{ 'GROUP.CATEGORYNEWADD' | translate }}</span>
+          </button>
+        </div>
+      </div>
+
+      @if (list && list.length > 0) {
+        <p-table [value]="list">
+          <ng-template #header>
+            <tr>
+              <th>{{ 'GROUP.NAME_AR' | translate }}</th>
+              <th>{{ 'GROUP.NAME_EN' | translate }}</th>
+              <th>{{ 'COMMON.ACTIVATION_STATUS' | translate }}</th>
+              <th class="w-[150px]">{{ 'GROUP.CHOOCE' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-category>
+            <tr>
+              <td>{{ category.nameAr }}</td>
+              <td>
+                {{ category.nameEn }}
+              </td>
+
+              <td>
+                <div class="flex justify-center">
+                  <app-geniric-status-icon [value]="category.isActive"></app-geniric-status-icon>
+                </div>
+              </td>
+
+              <td>
+                <div class="flex align-items gap-4">
+                  <button
+                    (click)="addOrEditModel(category)"
+                    class="table-action-gray-btn flex align-items gap-4"
+                  >
+                    <img src="/assets/icons/edit-action.svg" alt="{{ 'GROUP.EDIT' | translate }}" />
+                  </button>
+                  <!-- <button
+                    class="table-action-red-btn flex align-items gap-4 text-[var(--color-crimson-dark)] font-medium"
+                  >
+                    <img src="/assets/icons/delete-action.svg" alt="حذف" />
+                  </button> -->
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-[var(--color-gray-500)]">
+            {{ 'CITIES_PAGE.NO_DATA_TO_SHOW' | translate }}
+          </p>
+        </div>
+      }
+      @if (paginationInfo) {
+        <p-paginator
+          (onPageChange)="onPageChange($event, true)"
+          [first]="first"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [rows]="rows"
+          [showCurrentPageReport]="false"
+          [totalRecords]="paginationInfo.totalItems"
+          class="mt-6"
+        />
+      }
+
+      <p-paginator
+        class="mt-6"
+        (onPageChange)="onPageChange($event)"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="120"
+        [rowsPerPageOptions]="[10, 20, 30]"
+      />
+    </div>
+    <div class="mt-6">
+      <button class="btn gray-btn">{{ 'GROUP.BACK_TO_HOME' | translate }}</button>
+    </div>
+  </div>
+</div>

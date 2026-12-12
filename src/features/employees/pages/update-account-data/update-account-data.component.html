@@ -1,0 +1,190 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'UPDATE_ACCOUNT_DATA.TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <!-- Search filters -->
+    <div class="p-6 sm:p-8 rounded-lg bg-[var(--bg-gray-light)]">
+      <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+        {{ 'UPDATE_ACCOUNT_DATA.SEARCH_FILTER' | translate }}
+      </h5>
+
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div class="relative">
+            <label class="label" for="filter-username">{{ 'UPDATE_ACCOUNT_DATA.USERNAME' | translate }}</label>
+            <input
+              id="filter-username"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.USERNAME' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="userName"
+              [(ngModel)]="filterModel.userName"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="filter-cr-number">{{ 'UPDATE_ACCOUNT_DATA.COMMERCIAL_REGISTER_NUMBER' | translate }}</label>
+            <input
+              id="filter-cr-number"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.COMMERCIAL_REGISTER_NUMBER' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="commercialRecord"
+              [(ngModel)]="filterModel.commercialRecord"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="filter-mobile">{{ 'UPDATE_ACCOUNT_DATA.MOBILE_NUMBER' | translate }}</label>
+            <input
+              id="filter-mobile"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.MOBILE_NUMBER' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="phoneNumber"
+              [(ngModel)]="filterModel.phoneNumber"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="filter-id-number">{{ 'UPDATE_ACCOUNT_DATA.ID_NUMBER' | translate }}</label>
+            <input
+              id="filter-id-number"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.ID_NUMBER' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="nationalId"
+              [(ngModel)]="filterModel.nationalId"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="filter-email">{{ 'UPDATE_ACCOUNT_DATA.EMAIL' | translate }}</label>
+            <input
+              id="filter-email"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.EMAIL' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="email"
+              [(ngModel)]="filterModel.email"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="filter-request-number">{{ 'UPDATE_ACCOUNT_DATA.REQUEST_NUMBER' | translate }}</label>
+            <input
+              id="filter-request-number"
+              placeholder="{{ 'UPDATE_ACCOUNT_DATA.REQUEST_NUMBER' | translate }}"
+              class="peer block w-full"
+              pInputText
+              type="text"
+              name="requestNumber"
+              [(ngModel)]="filterModel.requestNumber"
+              (keyup.enter)="search()"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+
+        <div class="actions flex items-center gap-4 pt-6">
+          <button type="button" class="btn black-btn" (click)="search()">
+            {{ 'UPDATE_ACCOUNT_DATA.SEARCH' | translate }}
+          </button>
+          <button type="button" class="btn gray-btn border border-[var(--border-silver)]" (click)="resetSearch()">
+            {{ 'UPDATE_ACCOUNT_DATA.RESET' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accounts table -->
+    <div class="mt-6">
+      <p-table [value]="list">
+        <ng-template #header>
+          <tr>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.USERNAME' | translate }}</th>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.COMMERCIAL_REGISTER_NUMBER' | translate }}</th>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.MOBILE_NUMBER' | translate }}</th>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.ID_NUMBER' | translate }}</th>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.EMAIL' | translate }}</th>
+            <th>{{ 'UPDATE_ACCOUNT_DATA.REQUEST_NUMBER' | translate }}</th>
+            @if (canEdit()) {
+              <th>{{ 'UPDATE_ACCOUNT_DATA.ACTION' | translate }}</th>
+            }
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-item>
+          <tr>
+            <td>{{ item.userName }}</td>
+            <td>{{ item.commercialRecords?.join(', ') || '-' }}</td>
+            <td>{{ item.phoneNumber }}</td>
+            <td>{{ item.nationalId }}</td>
+            <td>{{ item.email }}</td>
+            <td>{{ item.requestNumbers?.join(', ') || '-' }}</td>
+            @if (canEdit()) {
+              <td>
+                <button type="button" class="btn black-btn" (click)="openDialog(item)">
+                  {{ 'UPDATE_ACCOUNT_DATA.UPDATE_DATA' | translate }}
+                </button>
+              </td>
+            }
+          </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+          <tr>
+            <td [attr.colspan]="canEdit() ? 7 : 6" class="text-center">
+              {{ 'COMMON.NO_DATA_TO_SHOW' | translate }}
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      @if (paginationInfo) {
+        <p-paginator
+          (onPageChange)="onPageChange($event)"
+          [first]="first"
+          [rows]="rows"
+          [totalRecords]="paginationInfo.totalItems"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [showCurrentPageReport]="false"
+          class="mt-6"
+        />
+      }
+    </div>
+
+    <div class="mt-6">
+      <button type="button" class="btn gray-btn" (click)="back()">
+        {{ 'UPDATE_ACCOUNT_DATA.BACK' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

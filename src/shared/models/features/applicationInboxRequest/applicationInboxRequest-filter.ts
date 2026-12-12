@@ -1,0 +1,30 @@
+export class ApplicationInboxRequestFilter {
+  requestNumber?: string | null;
+  declare applicationNumber: string;
+  creationDateFrom?: Date | null;
+  creationDateTo?: Date | null;
+  eventDateFrom?: Date | null;
+  eventDateTo?: Date | null;
+  serviceName?: string | null;
+  statusName?: string | null;
+  declare processNameAr: string;
+  declare processNameEn: string;
+  declare fKStatusId: number | null;
+  declare fKServiceId: number | null;
+  declare fkCityId: number | null;
+  declare fkRegionId: number | null;
+  declare fkLocationId: number | null;
+  declare serviceNameAr: string | null;
+  declare serviceNameEn: string | null;
+  declare entityTypeId: number | null;
+  declare ProcessId: number | null;
+  creationUserId?: number | null;
+  declare applicantUnderProcessingStatusIds: number[] | null;
+  visible?: boolean | null;
+  employeeUserId?: number | null;
+  managerLicenceUserId?: number | null;
+  generalManagerUserId?: number | null;
+  isFinalOrders?: boolean | null;
+  declare fkLinkedAccountId: number | null;
+  declare licenceNumber: number | null;
+}

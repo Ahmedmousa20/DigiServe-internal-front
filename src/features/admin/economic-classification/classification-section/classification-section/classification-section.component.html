@@ -1,0 +1,157 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ECONOMIC_SECTION_PAGE.TITLE' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 gap-8">
+          <div class="relative">
+            <label class="label" for="nationalityAr">{{
+              'ECONOMIC_SECTION_PAGE.NAME_AR' | translate
+            }}</label>
+            <input
+              [(ngModel)]="filterModel.nameAr"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="nationalityAr">{{
+              'ECONOMIC_SECTION_PAGE.NAME_EN' | translate
+            }}</label>
+            <input
+              [(ngModel)]="filterModel.nameEn"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div>
+            <label class="label" for="accountStatus-popup">{{
+              'EXTERNAL_USER.STATUS' | translate
+            }}</label>
+            <div class="relative">
+              <p-select
+                [showClear]="true"
+                [options]="accountStatusOptions"
+                class="w-full peer"
+                [(ngModel)]="filterModel.isActive"
+                id="accountStatus-popup"
+                name="accountStatus"
+                [optionLabel]="langOptionLabel"
+                optionValue="id"
+                appInputRestriction="number"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button (click)="search()" class="btn black-btn">
+            {{ 'COMMON.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch()" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'COMMON.RESET_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6">
+      <div
+        class="flex items-start xl:items-center justify-between justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_RESULT' | translate }} “{{ paginationInfo.totalItems }}”
+        </h4>
+        <div class="flex items-center gap-4">
+          <button (click)="exportExcel('EconomicSection.xlsx')" class="table-head-action-btn">
+            <img src="/assets/icons/excel.svg" alt="" />
+          </button>
+          <button (click)="addOrEditModel()" class="btn green-btn flex items-center">
+            <img alt="" src="assets/icons/plus.svg" />
+            <span>{{ 'ECONOMIC_SECTION_PAGE.ADD_NEW_SECTION' | translate }}</span>
+          </button>
+        </div>
+      </div>
+      @if (list && list.length > 0) {
+        <p-table [value]="list">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>{{ 'ECONOMIC_SECTION_PAGE.NAME_AR' | translate }}</th>
+              <th>{{ 'ECONOMIC_SECTION_PAGE.NAME_EN' | translate }}</th>
+              <th>{{ 'ECONOMIC_SECTION_PAGE.STATUS' | translate }}</th>
+              <th class="w-[150px]">{{ 'COMMON.ACTIONS' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-economicSection>
+            <tr>
+              <td>{{ economicSection.nameAr }}</td>
+              <td>{{ economicSection.nameEn }}</td>
+              <td>
+                <div class="flex justify-center">
+                  @if (economicSection.isActive) {
+                    <img src="/assets/icons/success-icon.svg" alt="مفعل" title="مفعل" />
+                  } @else {
+                    <img src="/assets/icons/error-icon.svg" alt="غير مفعل" title="غير مفعل" />
+                  }
+                </div>
+              </td>
+              <td>
+                <div class="flex align-items gap-4">
+                  <button (click)="goToGroup(economicSection.id)" class="btn black-btn">
+                    {{ 'ECONOMIC_SECTION_PAGE.VIEW_GROUPS' | translate }}
+                  </button>
+                  <button (click)="addOrEditModel(economicSection)" class="table-action-gray-btn">
+                    <img src="/assets/icons/edit-action.svg" alt="تعديل" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-gray-500">{{ 'COMMON.NO_DATA_TO_SHOW' | translate }}</p>
+        </div>
+      }
+      @if (paginationInfo) {
+        <p-paginator
+          (onPageChange)="onPageChange($event)"
+          [first]="first"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [rows]="rows"
+          [showCurrentPageReport]="false"
+          [totalRecords]="paginationInfo.totalItems"
+          class="mt-6"
+        />
+      }
+    </div>
+    <div class="mt-6">
+      <button (click)="goToHome()" class="btn gray-btn">
+        {{ 'COMMON.BACK_TO_HOME' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

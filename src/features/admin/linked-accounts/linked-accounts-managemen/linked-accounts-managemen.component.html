@@ -1,0 +1,236 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ pageTitleKey | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light-main)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'LINKED_ACCOUNT.FILTER_TITLE' | translate }}
+        </h5>
+      </div>
+
+      <div class="pt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- رقم الطلب -->
+          <div class="relative w-full">
+            <label class="label" for="requestNumber">
+              {{ 'LINKED_ACCOUNT.REQUEST_NUMBER' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.REQUEST_NUMBER' | translate }}" class="peer w-full"
+              id="requestNumber" pInputText type="text" [(ngModel)]="filterModel.requestNumber" />
+          </div>
+
+          <!-- نوع الجهة -->
+          <div class="relative w-full">
+            <label class="label" for="regionSelect">
+              {{ 'LINKED_ACCOUNT.REQUEST_TYPE' | translate }}
+            </label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.entityTypeId" [options]="localizedEntityTypeOptions"
+                optionValue="value" optionLabel="label" placeholder="{{ 'LINKED_ACCOUNT.REQUEST_TYPE' | translate }}"
+                class="w-full"></p-select>
+            </div>
+          </div>
+
+          <!-- اسم الجهة -->
+          <div class="relative w-full">
+            <label class="label" for="entityName">
+              {{ 'LINKED_ACCOUNT.ENTITY_NAME' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.ENTITY_NAME_PLACEHOLDER' | translate }}" class="peer w-full"
+              id="entityName" pInputText type="text" [(ngModel)]="filterModel.entityName" />
+          </div>
+
+          <!-- مدير الحساب -->
+          <div class="relative w-full">
+            <label class="label" for="managerName">
+              {{ 'LINKED_ACCOUNT.MANAGER_NAME' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.MANAGER_NAME_PLACEHOLDER' | translate }}" class="peer w-full"
+              id="managerName" pInputText type="text" [(ngModel)]="filterModel.managerName" />
+          </div>
+
+          <!-- هاتف -->
+          <div class="relative w-full">
+            <label class="label" for="managerPhone">
+              {{ 'LINKED_ACCOUNT.MANAGER_PHONE' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.MANAGER_PHONE_PLACEHOLDER' | translate }}" class="peer w-full"
+              id="managerPhone" pInputText type="text" [(ngModel)]="filterModel.phoneNumber" />
+          </div>
+
+          <!-- البريد -->
+          <div class="relative w-full">
+            <label class="label" for="managerEmail">
+              {{ 'LINKED_ACCOUNT.MANAGER_EMAIL' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.MANAGER_EMAIL_PLACEHOLDER' | translate }}" class="peer w-full"
+              id="managerEmail" pInputText type="text" [(ngModel)]="filterModel.email" />
+          </div>
+
+          <!-- السجل التجاري -->
+          <div class="relative w-full">
+            <label class="label" for="commercialRecord">
+              {{ 'LINKED_ACCOUNT.COMMERCIAL_RECORD' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.COMMERCIAL_RECORD' | translate }}" class="peer w-full"
+              id="commercialRecord" pInputText type="text" [(ngModel)]="filterModel.commercialRecord" />
+          </div>
+
+          <!-- رقم الهوية | جواز -->
+          <div class="relative w-full">
+            <label class="label" for="idOrPassport">
+              {{ 'LINKED_ACCOUNT.ID_OR_PASSPORT' | translate }}
+            </label>
+            <input placeholder="{{ 'LINKED_ACCOUNT.ID_OR_PASSPORT_PLACEHOLDER' | translate }}" class="peer w-full"
+              id="idOrPassport" pInputText type="text" [(ngModel)]="filterModel.idOrPassport" />
+          </div>
+
+          <!-- تاريخ الإنشاء -->
+          <div class="relative w-full">
+            <label class="label" for="creationDate">
+              {{ 'LINKED_ACCOUNT.CREATION_DATE' | translate }}
+            </label>
+            <p-datepicker [(ngModel)]="filterModel.creationDate" [iconDisplay]="'input'" [showIcon]="true"
+              class="peer block w-full" [placeholder]="'LINKED_ACCOUNT.CREATION_DATE_PLACEHOLDER' | translate">
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+          </div>
+
+          <!-- حالة التفعيل -->
+          <!-- <div>
+            <label class="label" for="isActiveSelect">
+              {{ 'LINKED_ACCOUNT.STATUS' | translate }}
+            </label>
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.isActive"
+                [options]="activationOptions"
+                optionValue="value"
+                optionLabel="label"
+                [showClear]="true"
+                class="w-full peer"
+                id="isActiveSelect"
+                name="isActiveSelect"
+                placeholder="{{ 'LINKED_ACCOUNT.STATUS_PLACEHOLDER' | translate }}"
+              ></p-select>
+            </div>
+          </div>
+        </div> -->
+
+          <!-- Actions -->
+        </div>
+        <div class="actions flex items-center gap-4 mt-6">
+          <button (click)="getSearch()" class="btn black-btn">
+            {{ 'LINKED_ACCOUNT.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch()" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'LINKED_ACCOUNT.RESET' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Results -->
+    <div class="mt-6">
+      <!-- Table -->
+      @if (list && list.length > 0) {
+      <div class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10">
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'LINKED_ACCOUNT.RESULTS_COUNT' | translate }} “{{ paginationInfo.totalItems || 0 }}”
+        </h4>
+        <button (click)="exportExcel('LinkedAccount.xlsx')" class="table-head-action-btn">
+          <img src="/assets/icons/excel.svg" alt="" />
+        </button>
+      </div>
+      <p-table [value]="list">
+        <ng-template #header>
+          <tr>
+            <th>{{ 'LINKED_ACCOUNT.REQUEST_NUMBER' | translate }}</th>
+            <th>نوع الطلب</th>
+            <th>{{ 'LINKED_ACCOUNT.ENTITY_NAME' | translate }}</th>
+            <th>{{ 'ENTITY_PROFILE.COMPANY.ACCOUNT_TYPE' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.MANAGER_NAME' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.MANAGER_PHONE' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.MANAGER_EMAIL' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.COMMERCIAL_RECORD' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.ID_OR_PASSPORT' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.CREATION_DATE' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.STATUS' | translate }}</th>
+            <th>{{ 'LINKED_ACCOUNT.OPTIONS' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-model>
+          <tr>
+            <td>
+              <a class="text-[var(--color-emerald)] cursor-pointer" (click)="goToPreview(model.entityTypeId, model.id)">
+                {{ model.requestNumber }}
+              </a>
+            </td>
+            <td>{{isCurrentLanguageEnglish()?model.entityTypeNameEn:model.entityTypeNameAr}}</td>
+            <td>{{ getEntityTypeName(model) }}</td>
+            <td>{{ getEntityType(model) }}</td>
+            <td>
+              <div class="text-[var(--color-emerald)] cursor-pointer" (click)="openManagerProfile(model)">
+                {{ getManagerName(model) }}
+              </div>
+            </td>
+            <td>{{ model.managerPhone }}</td>
+            <td>{{ model.managerEmail }}</td>
+            <td>{{ model.companyCommercialRecord }}</td>
+            <td>{{ model.companySSN }}</td>
+            <td>{{ model.creationDate | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-center">
+              <ng-container *ngIf="model.isActive; else inactive">
+                <img src="/assets/icons/success-icon.svg" [alt]="'COMMON.ACTIVE' | translate" />
+              </ng-container>
+              <ng-template #inactive>
+                <img src="/assets/icons/error-icon.svg" [alt]="'COMMON.INACTIVE' | translate" />
+              </ng-template>
+            </td>
+            <td>
+              <div class="flex items-center gap-2">
+                @if (canTakeDecision(model)) {
+                <button (click)="goToPreview(model.entityTypeId, model.id)" class="btn green-btn">
+                  إتخاذ القرار
+                </button>
+                } @else {
+                <button (click)="goToPreview(model.entityTypeId, model.id)"
+                  class="table-action-gray-btn flex align-items gap-4">
+                  <img src="/assets/icons/view.svg" [alt]="'ENTITY_PROFILE.COMMON.VIEW' | translate" />
+                </button>
+                }
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      } @else {
+      <div class="flex items-center justify-center h-64">
+        <p class="text-[var(--color-gray-500)]">
+          {{ 'CITIES_PAGE.NO_DATA_TO_SHOW' | translate }}
+        </p>
+      </div>
+      }
+
+      @if (paginationInfo) {
+      <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rowsPerPageOptions]="[10, 20, 30]"
+        [rows]="rows" [totalRecords]="paginationInfo.totalItems" class="mt-6" />
+      }
+    </div>
+
+    <!-- Back -->
+    <div class="mt-6">
+      <button class="btn gray-btn" (click)="gotToHomeRoute()">
+        {{ 'LINKED_ACCOUNT.BACK_HOME' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

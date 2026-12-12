@@ -1,0 +1,69 @@
+<div dir="rtl" class="modal-container">
+  <form [formGroup]="myForm" class="p-6">
+    <button type="button" (click)="dialogRef.close()" class="block ms-auto">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ 'PRIVILEGE.ASSIGN_PERMISSIONS_TO_ACCOUNT_TYPE' | translate }}
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service Category Loop -->
+      <div *ngFor="let category of serviceCategories">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ translateService.currentLang === 'ar' ? category.label : category.labelEn }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+
+        <div class="flex flex-col gap-4">
+          <!-- Checkbox Items (skip first item) -->
+          <label
+            *ngFor="let item of category.items"
+            class="flex items-center space-x-2 cursor-pointer relative"
+          >
+            <input
+              type="checkbox"
+              [(ngModel)]="item.checked"
+              [ngModelOptions]="{ standalone: true }"
+              class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-forest-green)] checked:border-transparent focus:outline-none peer"
+            />
+            <svg
+              class="absolute start-1 top-1 w-4 h-4 text-white pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span class="text-base font-medium text-[var(--color-charcoal)]">
+              {{ translateService.currentLang === 'ar' ? item.label : item.labelEn }}
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button
+        type="button"
+        (click)="dialogRef.close()"
+        class="btn cancel-btn"
+        [disabled]="isSubmitting"
+      >
+        {{ 'PRIVILEGE.CANCEL' | translate }}
+      </button>
+      <button type="button" (click)="submit()" class="btn green-btn" [disabled]="isSubmitting">
+        <span *ngIf="!isSubmitting">{{ 'PRIVILEGE.ASSIGN' | translate }}</span>
+        <span *ngIf="isSubmitting" class="flex items-center gap-2">
+          <i class="pi pi-spin pi-spinner"></i>
+          {{ 'PRIVILEGE.SAVING' | translate }}
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

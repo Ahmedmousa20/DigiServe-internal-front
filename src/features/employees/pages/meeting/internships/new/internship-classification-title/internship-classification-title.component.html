@@ -1,0 +1,222 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <!-- نوع الفعالية -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.EVENT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'ClassificationType') }}
+      </h5>
+    </div>
+
+    <!-- نوع الدورة التدريبية -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.INTERNSHIP_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'internshipTypeName') }}
+      </h5>
+    </div>
+
+    <!-- رقم الاعتماد المهني-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{
+          'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.PROFESSIONAL_ACCREDITATION_NUMBER'
+            | translate
+        }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle.professionalAccreditationNumber }}
+      </h5>
+    </div>
+
+    <!-- المرفق -->
+    <div *ngIf="internshipClassificationTitle.organizationTechnicalVocationalInternshipDocId">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{
+          'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.THE_CENTER_SPECIALIZING_IN_TECHNICAL_AND_ARTISTIC_ASSISTANCE'
+            | translate
+        }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <app-attachment-one-file-preview
+          [fileName]="internshipClassificationTitle.organizationTechnicalVocationalInternshipDocId"
+          [showView]="true"
+          [fileUrl]="internshipClassificationTitle.organizationTechnicalVocationalInternshipDocId"
+        >
+        </app-attachment-one-file-preview>
+      </h5>
+    </div>
+
+    <!-- القسم -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.DEPARTMENT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'economicSection') || '-' }}
+      </h5>
+    </div>
+
+    <!-- المجموعة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.GROUP' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'GroupName') || '-' }}
+      </h5>
+    </div>
+
+    <!-- الفئة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.CATEGORY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'CategoryName') || '-' }}
+      </h5>
+    </div>
+
+    <!-- الجهات المشاركة -->
+    <div class="lg:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.INTERNSHIP_PARTICIPATING_ENTITIES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'participantTypeName') || '-' }}
+      </h5>
+    </div>
+
+    <!-- الأجندة -->
+    <div class="lg:col-span-3">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.AGENDA' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle, 'description') || '-' }}
+      </h5>
+    </div>
+
+    <!-- الحضور المحلي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.LOCAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle.localAttendeesNumber || '-' }}
+      </h5>
+    </div>
+
+    <!-- الحضور الدولي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.INTERNATIONAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle.internationalAttendeesNumber || '-' }}
+      </h5>
+    </div>
+
+    <!-- الإجمالي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.TOTAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          internshipClassificationTitle.localAttendeesNumber +
+            internshipClassificationTitle.internationalAttendeesNumber
+        }}
+      </h5>
+    </div>
+
+    <!-- تاريخ البداية - ميلادي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.ISSUE_DATE_GREG' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+
+    <!--تاريخ الانتهاء - ميلادي  -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.DUE_DATE_GREG' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle?.dueDateGregorian | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+
+    <!-- تاريخ البداية - هجري -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.DUE_DATE_HIJRI' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle?.issueDateHijri | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+
+    <!--تاريخ الانتهاء - هجري -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.DUE_DATE_HIJRI' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ internshipClassificationTitle?.dueDateHijri | date: 'dd/MM/yyyy' }}
+      </h5>
+    </div>
+
+    <!--موعد (من) -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.FROM_APPOINTMENT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ (internshipClassificationTitle?.issueAppointment | time12h: false) || '-' }}
+      </h5>
+    </div>
+
+    <!--موعد (الي) -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.TO_APPOINTMENT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ (internshipClassificationTitle?.dueAppointment | time12h: false) || '-' }}
+      </h5>
+    </div>
+
+    <!--مستوي التغطية الاعلامية  -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.LEVEL_OF_MEDIA_COVERAGES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+          translate(internshipClassificationTitle.levelOfMediaCoveragesSepratedByComma, 'lookup') ||
+            '-'
+        }}
+      </h5>
+    </div>
+
+    <!-- نوع الحضور -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{
+          'EMP_PRIVWE.INTERNSHIP_Classification_And_Title.INTERNSHIP_PARTICIPENT_TYPE' | translate
+        }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(internshipClassificationTitle.participantType, 'lookup') || '-' }}
+      </h5>
+    </div>
+  </div>
+</div>

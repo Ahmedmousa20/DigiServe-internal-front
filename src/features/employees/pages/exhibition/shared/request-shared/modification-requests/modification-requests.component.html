@@ -1,0 +1,37 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+    <div class="mb-6">
+        <p-table [value]="attendance">
+            <ng-template #header>
+                <tr>
+                    <th>رقم الطلب</th>
+                    <th>نوع الطلب</th>
+                    <th>حالة الطلب</th>
+                    <th>تاريخ انشاء الطلب</th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-attendance>
+                <tr>
+                    <td class="!bg-[#f9fafb]">
+                        <span class="text-green-600">QC-25-06-240</span>
+                    </td>
+                    <td class="!bg-[#f9fafb]">خدمة تعديل طلب</td>
+                    <td class="!bg-[#f9fafb]">
+                        <div class="flex items-center gap-2 bg-[#b54708] rounded-full px-4 w-fit mt-2">
+                            <span class="w-[10px] h-[10px] rounded-full bg-[#ffffff99]"></span>
+                            <span class="text-[#fff] font-semibold">
+                                تم السداد
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-[#1570ef] rounded-full px-4 w-fit mt-2">
+                            <span class="w-[10px] h-[10px] rounded-full bg-[#ffffff99]"></span>
+                            <span class="text-[#fff] font-semibold">
+                                قيد الدراسة
+                            </span>
+                        </div>
+                    </td>
+                    <td class="!bg-[#f9fafb]">27/05/2025</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

@@ -1,0 +1,147 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <app-page-breadcrumb [items]="items" />
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">{{'ENTITY_PROFILE.COMMON.ENTITY_ACCOUNT_DATA' | translate }}</h3>
+    </div>
+
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+        <div class="mb-6">
+            <p-tabs [(value)]="tabValue">
+                <div class="tabs-titles">
+                    <p-tablist class="my-2">
+                        <p-tab value="0">{{'ENTITY_PROFILE.COMMON.ENTITY_ACCOUNT_DATA' | translate }}</p-tab>
+                        <p-tab value="1">{{'ENTITY_PROFILE.COMMON.LICENSE_REQUESTS' | translate }}</p-tab>
+                    </p-tablist>
+                </div>
+                <p-tabpanels>
+                    <p-tabpanel value="0">
+                        <app-account-details-data
+                          [headerData]="headerData"
+                          [requestNumber]="resolvedData?.linkedAccountData?.data?.requestNumber"
+                        ></app-account-details-data>
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                <p-accordion-panel value="0">
+                    <p-accordion-header>
+                        <h4 class="text-[var(--color-onyx)] font-semibold">{{ 'ENTITY_PROFILE.GOVERNMENT.REGISTRATION_DATA' | translate }}</h4>
+                    </p-accordion-header>
+                    <p-accordion-content>
+                        <section class="p-4 bg-[var(--bg-soft-gray)]">
+                            <header>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                                        {{ 'ENTITY_PROFILE.GOVERNMENT.BASIC_INFORMATION' | translate }}
+                                    </h2>
+                                    <div class="flex-1 border-b border-gray-300"></div>
+                                </div>
+                            </header>
+                            <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_CATEGORY' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.organizationCategory || '---------' }}</h5>
+                                </div>
+
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_NAME' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.name || '---------' }}</h5>
+                                </div>
+
+
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.PHONE' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                        <bdi>{{ governmentMainData?.phone || '---------' }}</bdi>
+                                    </h5>
+                                </div>
+
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.FAX' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                        {{ governmentMainData?.faxCode || '---------' }}
+                                    </h5>
+                                </div>
+                            </article>
+                            <header>
+                                <div class="flex items-center gap-2 mb-4 mt-6">
+                                    <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                                        {{ 'ENTITY_PROFILE.GOVERNMENT.NATIONAL_ADDRESS' | translate }}
+                                    </h2>
+                                    <div class="flex-1 border-b border-gray-300"></div>
+                                </div>
+                            </header>
+                            <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.BUILDING_NUMBER' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.buildingNumber || '---------' }}</h5>
+                                </div>
+
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.POSTAL_CODE' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.mailboxCode || '---------' }}</h5>
+                                </div>
+
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.DISTRICT' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.destrict || '---------' }}</h5>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.STREET' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.street || '---------' }}</h5>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.CITY' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.city || '---------' }}</h5>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.SUB_NUMBER' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.subNumber || '---------' }}</h5>
+                                </div>
+                                <div class="md:col-span-2 lg:col-span-3">
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.SHORT_ADDRESS' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">{{
+                                        governmentMainData?.shortAddress || '---------' }}</h5>
+                                </div>
+                            </article>
+                            <header>
+                                <div class="flex items-center gap-2 mb-4 mt-6">
+                                    <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                                        {{ 'ENTITY_PROFILE.GOVERNMENT.NATIONAL_ADDRESS' | translate }}
+                                    </h2>
+                                    <div class="flex-1 border-b border-gray-300"></div>
+                                </div>
+                            </header>
+                            <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.WEBSITE' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">{{
+                                        governmentMainData?.websiteUrl || '---------' }}</h5>
+                                </div>
+                                <div>
+                                    <span class="text-[var(--color-smoke)] text-sm">{{ 'ENTITY_PROFILE.GOVERNMENT.EMAIL' | translate }}</span>
+                                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">{{
+                                        governmentMainData?.email || '---------' }}</h5>
+                                </div>
+                            </article>
+                        </section>
+                    </p-accordion-content>
+                </p-accordion-panel>
+            </p-accordion>
+                    </p-tabpanel>
+                    <p-tabpanel value="1">
+                        <app-account-details-inbox-list [resolvedData]="resolvedData"></app-account-details-inbox-list>
+                    </p-tabpanel>
+                </p-tabpanels>
+            </p-tabs>
+        </div>
+        <div class="actions flex justify-between items-center">
+            <button (click)="goBack()" class="btn gray-btn">{{ 'ENTITY_PROFILE.COMMON.BACK' | translate }}</button>
+        </div>
+    </div>
+</div>

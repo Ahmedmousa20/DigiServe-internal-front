@@ -1,0 +1,96 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- نوع الفعالية -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.EVENT_TYPE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.ClassificationTypeEn : ClassificationTitle.ClassificationTypeAr }}
+      </h5>
+    </div>
+
+    <!-- القسم -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.DEPARTMENT' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.economicSectionEn : ClassificationTitle.economicSectionAr }}
+      </h5>
+    </div>
+
+    <!-- المجموعة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.GROUP' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.GroupNameEn : ClassificationTitle.GroupNameAr }}
+      </h5>
+    </div>
+
+    <!-- الفئة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.CATEGORY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.CategoryNameEn : ClassificationTitle.CategoryNameAr }}
+      </h5>
+    </div>
+
+    <!-- الجهات المشاركة -->
+    <div class="lg:col-span-2">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.PARTICIPATING_ENTITIES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.participantTypeNameEn : ClassificationTitle.participantTypeNameAr || '-' }}
+      </h5>
+    </div>
+
+    <!-- الأجندة -->
+    <div class="lg:col-span-3">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.AGENDA' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ isEnglish() ? ClassificationTitle.descriptionEn : ClassificationTitle.descriptionAr }}
+      </h5>
+    </div>
+
+    <!-- الحضور المحلي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.LOCAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ClassificationTitle.localAttendeesNumber }}
+      </h5>
+    </div>
+
+    <!-- الحضور الدولي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.INTERNATIONAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ClassificationTitle.internationalAttendeesNumber }}
+      </h5>
+    </div>
+
+    <!-- الإجمالي -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.Classification_And_Title.TOTAL_ATTENDEES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ ClassificationTitle.localAttendeesNumber + ClassificationTitle.internationalAttendeesNumber }}
+      </h5>
+    </div>
+    <ng-content select="[extraFields]"></ng-content>
+
+  </div>
+</div>

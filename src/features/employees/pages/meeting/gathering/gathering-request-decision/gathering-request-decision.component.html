@@ -1,0 +1,543 @@
+<div class="workshop-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'COMMON.requestDetails' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info [requestInfo]="requestInfo" [userProfile]="userProfile"></app-request-info>
+
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist>
+          <p-tab value="0">{{ 'REQUEST_DEATAILS.REQUEST_DETAILS' | translate }}</p-tab>
+          <p-tab value="1">{{ 'REQUEST_DEATAILS.DECISIONS_AND_APPROVALS' | translate }}</p-tab>
+          <p-tab value="2">{{ 'REQUEST_DEATAILS.PAYMENT_INVOICE_DETAILS' | translate }}</p-tab>
+          <p-tab value="3">{{
+            'REQUEST_DEATAILS.EDIT_REQUESTS_AND_RELATED_REQUESTS' | translate
+            }}</p-tab>
+          <!-- <p-tab value="4">{{ 'REQUEST_DEATAILS.AUDIT_LOGS' | translate }}</p-tab> -->
+        </p-tablist>
+
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion [value]="['0', '1', '2', '3', '4', '5', '6']" [multiple]="true" class="flex flex-col gap-10">
+              <!-- PANEL 0: Classification & Title -->
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'EMP_PRIVWE.Classification_And_Title.TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <!-- <app-classification-title [ClassificationTitle]="ClassificationTitle"></app-classification-title> -->
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.eventType' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.service,
+                          'name'
+                          )
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.department' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.economicSection,
+                          'name'
+                          )
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.group' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.group,
+                          'name'
+                          )
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.category' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.category,
+                          'name'
+                          )
+                          }}
+                        </h5>
+                      </div>
+
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.participatingEntities' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <!-- {{ 'workshopRequest.fields.other' | translate }}, -->
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.activeParticipant,
+                          'lookup'
+                          )
+                          }}
+                          @if (
+                          data?.meetingRequestCategoryAndAddressModel?.activeParticipantName != ''
+                          ) {
+                          <span>
+                            {{
+                            data?.meetingRequestCategoryAndAddressModel?.activeParticipantName
+                            }}
+                          </span>
+                          }
+                        </h5>
+                      </div>
+
+                      <div class="lg:col-span-3">
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.agenda' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ data?.meetingRequestCategoryAndAddressModel?.description }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.localAttendeesVisitors' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel?.localAttendeesNumber ?? 0
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.internationalAttendeesVisitors' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel
+                          ?.internationalAttendeesNumber ?? 0
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.totalAttendeesVisitors' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ totalAttendees() }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.startDateGregorian' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel?.issueDateGregorian
+                          | date: 'dd/MM/yyyy'
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.endDateGregorian' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel?.dueDateGregorian
+                          | date: 'dd/MM/yyyy'
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.startDateHijri' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel?.issueDateHijri
+                          | date: 'dd/MM/yyyy'
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.endDateHijri' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          data?.meetingRequestCategoryAndAddressModel?.dueDateHijri
+                          | date: 'dd/MM/yyyy'
+                          }}
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.startTime' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ data?.meetingRequestCategoryAndAddressModel?.issueAppointment }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.endTime' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ data?.meetingRequestCategoryAndAddressModel?.dueAppointment }}
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.mediaCoverageLevel' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel
+                          ?.levelOfMediaCoveragesSepratedByComma,
+                          'lookup'
+                          )
+                          }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'workshopRequest.fields.attendanceType' | translate }}
+                        </span>
+
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          getLocalizedArAndEn(
+                          data?.meetingRequestCategoryAndAddressModel?.participantType,
+                          'lookup'
+                          )
+                          }}
+                        </h5>
+                      </div>
+                    </div>
+                    <button class="btn black-btn ms-auto" (click)="openEditDateModal()" *ngIf="canDecide()">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M15.204 1.794a3.856 3.856 0 0 1 3.85-.057c.5.277.956.743 1.634 1.436l.184.188c.68.695 1.136 1.16 1.406 1.668a4.043 4.043 0 0 1-.056 3.893c-.285.5-.754.951-1.454 1.625L11.15 19.81c-1.381 1.33-2.232 2.15-3.31 2.571-1.078.422-2.25.39-4.148.34l-.487-.012a6.07 6.07 0 0 1-.79-.053c-.267-.045-.584-.147-.834-.431-.248-.282-.312-.607-.327-.874-.013-.237.009-.52.031-.805l.041-.525c.13-1.663.208-2.679.61-3.603.402-.925 1.088-1.668 2.208-2.881l9.469-10.259c.657-.713 1.1-1.192 1.59-1.485zm3.122 1.254a2.356 2.356 0 0 0-2.355.036c-.279.165-.564.463-1.346 1.31l-.082.088 5.082 5.083.009-.008c.828-.798 1.121-1.09 1.285-1.378.428-.752.442-1.68.035-2.446-.156-.292-.44-.593-1.245-1.416-.806-.823-1.1-1.112-1.383-1.269zM5.34 14.453l8.185-8.867 5.02 5.02-8.315 8.008C8.688 20.1 8.06 20.687 7.295 20.985c-.762.298-1.61.29-3.73.234l-.28-.008c-.16-.004-.286-.007-.394-.013a3.365 3.365 0 0 1-.141-.01c0-.12.012-.29.034-.564l.027-.346c.144-1.847.211-2.596.5-3.26.289-.665.785-1.217 2.03-2.565z"
+                          fill="#fff" />
+                        <path d="M14 21.25a.75.75 0 0 0 0 1.5h8a.75.75 0 0 0 0-1.5h-8z" fill="#fff" />
+                      </svg>
+
+                      {{ 'COMMON.EDIT' | translate }}
+                    </button>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 1: Effectiveness Data -->
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.EFFECTIVENESS_DATA' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-effectiveness-data [EffectivenessData]="EffectivenessData"></app-effectiveness-data>
+                  <div class="px-4 pb-4 bg-[var(--bg-soft-gray)]">
+                    <button *ngIf="canDecide()" class="btn black-btn ms-auto" (click)="openEditNameModal()">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M15.204 1.794a3.856 3.856 0 0 1 3.85-.057c.5.277.956.743 1.634 1.436l.184.188c.68.695 1.136 1.16 1.406 1.668a4.043 4.043 0 0 1-.056 3.893c-.285.5-.754.951-1.454 1.625L11.15 19.81c-1.381 1.33-2.232 2.15-3.31 2.571-1.078.422-2.25.39-4.148.34l-.487-.012a6.07 6.07 0 0 1-.79-.053c-.267-.045-.584-.147-.834-.431-.248-.282-.312-.607-.327-.874-.013-.237.009-.52.031-.805l.041-.525c.13-1.663.208-2.679.61-3.603.402-.925 1.088-1.668 2.208-2.881l9.469-10.259c.657-.713 1.1-1.192 1.59-1.485zm3.122 1.254a2.356 2.356 0 0 0-2.355.036c-.279.165-.564.463-1.346 1.31l-.082.088 5.082 5.083.009-.008c.828-.798 1.121-1.09 1.285-1.378.428-.752.442-1.68.035-2.446-.156-.292-.44-.593-1.245-1.416-.806-.823-1.1-1.112-1.383-1.269zM5.34 14.453l8.185-8.867 5.02 5.02-8.315 8.008C8.688 20.1 8.06 20.687 7.295 20.985c-.762.298-1.61.29-3.73.234l-.28-.008c-.16-.004-.286-.007-.394-.013a3.365 3.365 0 0 1-.141-.01c0-.12.012-.29.034-.564l.027-.346c.144-1.847.211-2.596.5-3.26.289-.665.785-1.217 2.03-2.565z"
+                          fill="#fff" />
+                        <path d="M14 21.25a.75.75 0 0 0 0 1.5h8a.75.75 0 0 0 0-1.5h-8z" fill="#fff" />
+                      </svg>
+                      {{ 'COMMON.EDIT' | translate }}
+                    </button>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- ✅ PANEL 2: ايام انعقاد الفعالية (DATE PART ADDED HERE) -->
+              <!-- <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'WORKSHOP_MOD.ACC_EVENT_DAYS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="mb-6">
+                      <header>
+                        <div class="flex items-center gap-2 mt-6 mb-2">
+                          <h2
+                            class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                          >
+                            {{ 'WORKSHOP_MOD.EVENT_DAYS_SECTION_TITLE' | translate }}
+                          </h2>
+                          <div class="flex-1 border-b border-gray-300"></div>
+                        </div>
+                      </header>
+
+                      <p-table [value]="data ? [data] : []">
+                        <ng-template #header>
+                          <tr>
+                            <th>{{ 'WORKSHOP_MOD.EVENT_DAYS_START_GREG_HEADER' | translate }}</th>
+                            <th>{{ 'WORKSHOP_MOD.EVENT_DAYS_START_HIJRI_HEADER' | translate }}</th>
+                            <th>{{ 'WORKSHOP_MOD.EVENT_DAYS_END_GREG_HEADER' | translate }}</th>
+                            <th>{{ 'WORKSHOP_MOD.EVENT_DAYS_END_HIJRI_HEADER' | translate }}</th>
+                          </tr>
+                        </ng-template>
+
+                        <ng-template #body let-attendance>
+                          <tr>
+                            <td class="!bg-[#f9fafb]">
+                              {{
+                                category?.issueDateGregorian
+                                  ? (category?.issueDateGregorian | date: 'dd/MM/yyyy')
+                                  : '-'
+                              }}
+                            </td>
+
+                            <td class="!bg-[#f9fafb]">
+                              {{ category?.issueDateHijri ?? '-' | date: 'dd/MM/yyyy' }}
+                            </td>
+
+                            <td class="!bg-[#f9fafb]">
+                              {{
+                                category?.dueDateGregorian
+                                  ? (category?.dueDateGregorian | date: 'dd/MM/yyyy')
+                                  : '-'
+                              }}
+                            </td>
+
+                            <td class="!bg-[#f9fafb]">
+                              {{ category?.dueDateHijri ?? '-' | date: 'dd/MM/yyyy' }}
+                            </td>
+                          </tr>
+                        </ng-template>
+                      </p-table>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'WORKSHOP_MOD.EVENT_DAYS_TOTAL_DAYS_LABEL' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ durationDays ?? '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'WORKSHOP_MOD.EVENT_DAYS_TIME_FROM_LABEL' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ EffectivenessData?.issueAppointment ?? '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'WORKSHOP_MOD.EVENT_DAYS_TIME_TO_LABEL' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ EffectivenessData?.dueAppointment ?? '-' }}
+                        </h5>
+                      </div>
+                    </div>
+
+                    <div class="flex justify-end mt-5">
+                      <button
+                        class="btn black-btn w-fit"
+                        (click)="openEditDateModal()"
+                        *ngIf="canDecide()"
+                      >
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M15.204 1.794a3.856 3.856 0 0 1 3.85-.057c.5.277.956.743 1.634 1.436l.184.188c.68.695 1.136 1.16 1.406 1.668a4.043 4.043 0 0 1-.056 3.893c-.285.5-.754.951-1.454 1.625L11.15 19.81c-1.381 1.33-2.232 2.15-3.31 2.571-1.078.422-2.25.39-4.148.34l-.487-.012a6.07 6.07 0 0 1-.79-.053c-.267-.045-.584-.147-.834-.431-.248-.282-.312-.607-.327-.874-.013-.237.009-.52.031-.805l.041-.525c.13-1.663.208-2.679.61-3.603.402-.925 1.088-1.668 2.208-2.881l9.469-10.259c.657-.713 1.1-1.192 1.59-1.485zm3.122 1.254a2.356 2.356 0 0 0-2.355.036c-.279.165-.564.463-1.346 1.31l-.082.088 5.082 5.083.009-.008c.828-.798 1.121-1.09 1.285-1.378.428-.752.442-1.68.035-2.446-.156-.292-.440-.593-1.245-1.416-.806-.823-1.1-1.112-1.383-1.269zM5.34 14.453l8.185-8.867 5.02 5.02-8.315 8.008C8.688 20.1 8.06 20.687 7.295 20.985c-.762.298-1.61.29-3.73.234l-.28-.008c-.16-.004-.286-.007-.394-.013a3.365 3.365 0 0 1-.141-.01c0-.12.012-.29.034-.564l.027-.346c.144-1.847.211-2.596.5-3.26.289-.665.785-1.217 2.03-2.565z"
+                            fill="#fff"
+                          />
+                          <path
+                            d="M14 21.25a.75.75 0 0 0 0 1.5h8a.75.75 0 0 0 0-1.5h-8z"
+                            fill="#fff"
+                          />
+                        </svg>
+                        {{ 'WORKSHOP_MOD.EVENT_DAYS_EDIT_BUTTON' | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel> -->
+
+              <!-- PANEL 3: Owner -->
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.EventOwner' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-event-owner [owner]="owner" [creationUser]="data.creationUser"></app-event-owner>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 4: Venue -->
+              <p-accordion-panel value="3">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'INFORMATIVE.VENUE_LOCATION' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-host-venue [hostPlace]="hostPlace"></app-host-venue>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 5: Attachments -->
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SUPPORTING_ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-attachment-multi-file-preview [attachments]="serviceAttachments">
+                  </app-attachment-multi-file-preview>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <!-- PANEL 6: Declarations -->
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement *ngIf="approvals" [value]="approvals"></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.LATEST_DECISIONS_ON_REQUEST' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-latest-request-decisions [requestNumber]="data?.requestNumber"></app-latest-request-decisions>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISION_LOGS.TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <!-- gathering-request-decision.component.html -->
+                <p-accordion-content>
+                  <app-decision-log-tab [logs]="requestActionLogs"></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.PAYMENT_INVOICE.TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="invoice ?? null"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.MODIFICATIONS_AND_RELATED.TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab
+                    [relatedRequestsModel]="relatedRequestsModel"></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="4">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.AUDIT_LOGS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-audit-history-tab></app-audit-history-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <app-shared-decision-section [isVisible]="true" [applicationInbox]="applicationInboxRequest"
+      [requestNumber]="applicationInboxRequest.requestNumber"
+      translationPrefix="INFORMATIVE_MOD"></app-shared-decision-section>
+
+  </div>
+</div>

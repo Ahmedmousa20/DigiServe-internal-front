@@ -1,0 +1,76 @@
+<div class="modal-container">
+  <div class="p-6">
+    <div class="flex justify-between items-center">
+      <button class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+    <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl mt-2">
+      <!-- {{ 'GROUP.GROUPADD' | translate }} -->
+      {{ (isCreateMode ? 'GROUP.GROUPADD' : 'GROUP.GROUPEDIT') | translate }}
+    </h3>
+    <form [formGroup]="form">
+      <div>
+        <div class="w-fit p-6 rounded-2xl bg-[#f9fafb] mb-[18px]">
+          <p>{{ 'GROUP.SECTION' | translate }}</p>
+          <h5 class="font-bold mt-2">
+            {{ sectionName }}
+          </h5>
+        </div>
+        <div class="relative mb-4">
+          <label class="label" for="nameAr">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'GROUP.NAME_AR' | translate }}
+          </label>
+          <input
+            placeholder="{{ 'GROUP.NAME_AR' | translate }}"
+            class="peer"
+            fluid="true"
+            id="nameAr"
+            pInputText
+            type="text"
+            formControlName="nameAr"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <div class="relative mb-4">
+          <label class="label" for="nameEn">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'GROUP.NAME_EN' | translate }}
+          </label>
+          <input
+            placeholder="{{ 'GROUP.NAME_EN' | translate }}"
+            class="peer"
+            fluid="true"
+            id="nameEn"
+            pInputText
+            formControlName="name"
+            type="text"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+        <app-geniric-checkbox
+          [form]="form"
+          controlName="isActive"
+          [isCreateMode]="isCreateMode"
+        ></app-geniric-checkbox>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button
+          class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+          (click)="close()"
+        >
+          {{ 'Contact_Us.CANCLE' | translate }}
+        </button>
+        <button (click)="save$.next()" class="btn green-btn">
+          {{ (isCreateMode ? 'COMMON.ADD' : 'COMMON.EDIT') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

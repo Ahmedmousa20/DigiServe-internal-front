@@ -1,0 +1,94 @@
+<div class="bg-[var(--bg-white)]">
+  <div class="bg-[var(--bg-soft-gray)] p-3 sm:p-6">
+    <div class="header bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+      <app-page-breadcrumb [items]="breadcrumbs" />
+      <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+        الملف الشخصي
+      </h3>
+    </div>
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+      <section>
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              تفاصيل المستخدم
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">الاسم</p>
+              <p class="font-bold text-[var(--color-onyx)]">الاسم يكتب هنا</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">اسم المستخدم</p>
+              <p class="font-bold text-[var(--color-onyx)]">user test</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">البريد الالكتروني</p>
+              <p class="font-bold text-[var(--color-onyx)]">portalscega.gov.sa</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">رقم الجوال</p>
+              <p class="font-bold text-[var(--color-onyx)]">+966 124563987</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">حالة التفعيل</p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                <span class="px-4 rounded-full bg-[var(--bg-forest-green)] text-white inline-flex gap-2">
+                  <strong class="text-white/60">⬤</strong>
+                  <span>مفعل</span>
+                </span>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="mt-6">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              بيانات الحساب
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">نوع الشركة/ المؤسسة</p>
+              <p class="font-bold text-[var(--color-onyx)]">النوع للشركة</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">السجل التجاري</p>
+              <p class="font-bold text-[var(--color-onyx)]">1249854</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">اسم الشركة / المؤسسة</p>
+              <p class="font-bold text-[var(--color-onyx)]">الاسم</p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="mt-6">
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              الصلاحيات المعينة
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="p-6">
+          <ul class="list-disc">
+            <li class="text-[var(--color-onyx)] mb-2">تقديم الطلب لخدمة إصدار ترخيص ورشة عمل</li>
+            <li class="text-[var(--color-onyx)] mb-2">تقديم الطلب لخدمة إصدار ترخيص ورشة اجتماع</li>
+            <li class="text-[var(--color-onyx)] mb-2">تقديم الطلب لخدمة إصدار ترخيص ورشة دورة تدريبية</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </div>
+</div>

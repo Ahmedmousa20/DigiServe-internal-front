@@ -1,0 +1,263 @@
+import { Component, inject, ViewChild } from '@angular/core';
+import { LocationDetailsDialogService } from '@/services/shared/location-details-dialog.service';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { MenuItem } from 'primeng/api';
+import { AccordionModule } from 'primeng/accordion';
+import { PageBreadcrumbComponent } from '@/components/page-breadcrumb/page-breadcrumb.component';
+import { DatePickerModule } from 'primeng/datepicker';
+import { InputTextModule } from 'primeng/inputtext';
+import { TranslateModule } from '@ngx-translate/core';
+import { SelectModule } from 'primeng/select';
+import { TableModule } from 'primeng/table';
+import { TabsModule } from 'primeng/tabs';
+import { Textarea } from 'primeng/textarea';
+import { InformativeModification } from '@/models/features/exhibition/informative-modification/informative-modifiction';
+import { Informative } from '@/models/features/exhibition/informative/informative';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
+import { LANGUAGE_ENUM } from '@/enums/language-enum';
+import { LanguageService } from '@/services/shared/language.service';
+import { convertDate, formatDateToISO } from '@/utils/general-helper';
+import { ReasonModificationModel } from '@/models/features/exhibition/informative-modification/reason-modification-model';
+import { userProfile } from '@/models/features/Login/Profile';
+import { InformativeDateModel } from '@/models/features/exhibition/informative-modification/informative-date-model';
+import { InformativePlaceModel } from '@/models/features/exhibition/informative-modification/informative-place-model';
+import { SharedDecisionSectionComponent } from '@/features/employees/shared/shared-decision-section';
+import { FileUploadComponent, FileUploadItem } from '../../../../../../../shared/file-upload';
+import { UserDetailsModalComponent } from '../../../awareness/modals/user-details-modal/user-details-modal.component';
+import { EditRequestNotesModalComponent } from '@/features/employees/pages/meeting/workshop/workshop-modification/modals/edit-request-notes-modal/edit-request-notes-modal.component';
+import {
+  requestInfo,
+  RequestInfoComponent,
+} from '@/features/employees/pages/meeting/shared-meeting-component/request-info/request-info.component';
+import { AlertService } from '@/services/shared/alert.service';
+import { InboxPermissionService } from '@/services/features/application-inbox-request/inbox-permission.service';
+import { CookieService } from '@/services/shared/cookie.service';
+import { DateComponent } from '../../../shared/order-data-shared/date/date.component';
+import { EditEventDateComponent } from '../../introductory-preview/modals/edit-event-date/edit-event-date.component';
+import { SERVICE_TYPE_ENUM } from '@/enums/service-type-enum';
+import { ExhibitionModificationDecisionAndAgreementComponent } from '../../../shared/order-data-shared/exhibition-modification-decision-and-agreement/exhibition-modification-decision-and-agreement.component';
+import { LatestRequestDecisionsComponent } from '../../../shared/request-shared/latest-request-decisions/latest-request-decisions.component';
+import { PillPaymentTabComponent } from '@/features/employees/pages/meeting/shared-meeting-component/pill-payment-tab/pill-payment-tab.component';
+import { DecisionLogComponent } from '../../../shared/request-shared/decision-log/decision-log.component';
+import { DecisionLogTabComponent } from '@/features/employees/pages/meeting/shared-meeting-component/decision-log-tab/decision-log-tab.component';
+import { AttachmentOneFilePreviewComponent } from '../../../../../../../shared/file-upload/attachment-one-file-preview/attachment-one-file-preview.component';
+import { ModificationMainRequestDetailsComponent } from '@/features/employees/pages/forum/modification/modification-shared-sections/modification-main-request-details/modification-main-request-details.component';
+import { InformativeModificationService } from '@/services/features/exhibition/informative-modification/informative-modification.service';
+import { EditEventNameComponent } from '../../introductory-preview/modals/edit-event-name/edit-event-name.component';
+
+@Component({
+  selector: 'app-informative-modification-request-decision',
+  imports: [
+    PageBreadcrumbComponent,
+    AccordionModule,
+    TableModule,
+    SelectModule,
+    TabsModule,
+    DatePickerModule,
+    InputTextModule,
+    DatePipe,
+    TranslatePipe,
+    TranslateModule,
+    DatePipe,
+    CommonModule,
+    DecimalPipe,
+    SharedDecisionSectionComponent,
+    FileUploadComponent,
+    RequestInfoComponent,
+    DateComponent,
+    ExhibitionModificationDecisionAndAgreementComponent,
+    LatestRequestDecisionsComponent,
+    SharedDecisionSectionComponent,
+    PillPaymentTabComponent,
+    DecisionLogTabComponent,
+    AttachmentOneFilePreviewComponent,
+    ModificationMainRequestDetailsComponent,
+  ],
+  templateUrl: './informative-modification-request-decision.component.html',
+  styleUrl: './informative-modification-request-decision.component.scss',
+})
+export class InformativeModificationRequestDecisionComponent {
+  tabValue: string = '0';
+  dialogSize = {
+    width: '100%',
+    maxWidth: '1024px',
+  };
+  //#region injects
+  dialog = inject(MatDialog);
+  languageService = inject(LanguageService);
+  route = inject(ActivatedRoute);
+  router = inject(Router);
+  service = inject(InformativeModificationService);
+  alertService = inject(AlertService);
+  permissionService = inject(InboxPermissionService);
+  cookieService = inject(CookieService);
+  items: MenuItem[] | undefined;
+  //#endregion
+
+  //#region variables
+  attendance: any[] = [];
+  // private route = inject(ActivatedRoute);
+
+  @ViewChild('businessPlanUploader') businessPlanUploader!: FileUploadComponent;
+  @ViewChild('bokkEventLocationUploader') bokkEventLocationUploader!: FileUploadComponent;
+  workplanFiles: any[] = [];
+  generalEventPlanFiles: any[] = [];
+  eventLocationBookingFiles: any[] = [];
+  businessPlanFiles: FileUploadItem[] = [];
+  bokkEventLocationFiles: FileUploadItem[] = [];
+
+  informative!: Informative;
+  Cmodification!: InformativeModification;
+  userProfile: any;
+  //#endregion
+
+  ngOnInit() {
+    debugger
+    this.Cmodification = this.route.snapshot.data['data'];
+    this.informative = this.Cmodification?.informative;
+    this.userProfile = this.informative?.creationUser;
+    console.log('Cmodification', this.Cmodification);
+    console.log('informative', this.informative);
+
+    this.items = [{ label: 'COMMON.REQUEST_DETAILS' }];
+    this.attendance = [{}];
+  }
+  canDecide(): boolean {
+    return this.permissionService.canDecide(
+      this.Cmodification.inbox,
+      this.cookieService.getUserRole() ?? []
+    );
+  }
+
+  openEditNameModal(): void {
+    const arName = this.Cmodification?.nameAr ?? '';
+    const enName = this.Cmodification?.nameEn ?? '';
+    const dialogRef = this.dialog.open(EditEventNameComponent as any, {
+      ...this.dialogSize,
+      data: { arName, enName },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (!result) return;
+      this.onEventNameUpdated(result?.arName, result?.enName);
+    });
+  }
+
+  onEventNameUpdated(arName: string, enName: string) {
+    this.Cmodification.nameAr = arName;
+    this.Cmodification.nameEn = enName;
+    const payload = {
+      nameAr: arName,
+      nameEn: enName,
+    };
+    this.service.updateName(this.Cmodification?.requestNumber, payload).subscribe({
+      next: (res) => {
+        this.afterSave();
+      },
+    });
+  }
+
+  openEditDateModal(): void {
+    const dialogRef = this.dialog.open(EditEventDateComponent as any, {
+      ...this.dialogSize,
+      data: { ...this.Cmodification?.informativeDate, serviceTypeId: SERVICE_TYPE_ENUM.INFORMATIVE },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (!result) return;
+      this.onDateUpdated(
+        result?.timeTo,
+        result?.timeFrom,
+        result?.issueDateGregorian,
+        result?.issueDateHijri,
+        result?.dueDateGregorian,
+        result?.dueDateHijri
+      );
+    });
+  }
+
+  onDateUpdated(
+    timeTo: any,
+    timeFrom: any,
+    issueDateGregorian: any,
+    issueDateHijri: any,
+    dueDateGregorian: any,
+    dueDateHijri: any
+  ) {
+    this.Cmodification.informativeDate.timeTo = timeTo;
+    this.Cmodification.informativeDate.timeFrom = timeFrom;
+    this.Cmodification.informativeDate.issueDateGregorian = issueDateGregorian;
+    this.Cmodification.informativeDate.issueDateHijri = issueDateHijri;
+    this.Cmodification.informativeDate.dueDateGregorian = dueDateGregorian;
+    this.Cmodification.informativeDate.dueDateHijri = dueDateHijri;
+    const payload = {
+      timeTo: timeTo,
+      timeFrom: timeFrom,
+      issueDateGregorian: formatDateToISO(issueDateGregorian),
+      issueDateHijri: issueDateHijri,
+      dueDateGregorian: formatDateToISO(dueDateGregorian),
+      dueDateHijri: dueDateHijri,
+    };
+    this.service.updateDate(this.Cmodification?.requestNumber, payload).subscribe({
+      next: (res) => {
+        this.afterSave();
+      },
+    });
+  }
+
+  private afterSave() {
+    const successObject = { messages: ['COMMON.SAVED_SUCCESSFULLY'] };
+    this.alertService.showSuccessMessage(successObject);
+  }
+
+  private readonly locationDetailsDialog = inject(LocationDetailsDialogService);
+
+  getArAndEnProprety(item: any, baseProperty: string) {
+    return this.languageService.getArAndEnProperty(item, baseProperty);
+  }
+
+  /** تفاصيل المقر من تصنيف الموقع - الموقع بعد التعديل */
+  canOpenPlaceLocationDetails(): boolean {
+    return !!(this.Cmodification as any)?.locationId;
+  }
+
+  openPlaceLocationDetails(): void {
+    this.locationDetailsDialog.open((this.Cmodification as any)?.locationId);
+  }
+  getPropretyArAndEnDynamic(item: any, baseProperty: string) {
+    return this.languageService.getPropretyArAndEnDynamic(item, baseProperty);
+  }
+
+  get requestInfo(): requestInfo {
+    return {
+      appNumber: this.Cmodification?.inbox?.applicationNumber ?? '—',
+      serviceNameAr: this.Cmodification?.inbox?.serviceNameAr ?? '—',
+      serviceNameEn: this.Cmodification?.inbox?.serviceNameEn ?? '—',
+      userFullNameAr: this.userProfile?.fullNameAr ?? '—',
+      userFullNameEn: this.userProfile?.fullNameEn ?? '—',
+      statusNameAr: this.Cmodification?.statusNameAr ?? '—',
+      statusNameEn: this.Cmodification?.statusNameEn ?? '—',
+      inboxCreationDate: this.Cmodification?.inbox.creationDate ?? '—',
+      employeeNameAr: this.Cmodification?.inbox.employeeNameAr ?? '_',
+      employeeNameEn: this.Cmodification?.inbox.employeeNameEn ?? '_',
+      fkCompanyId: this.Cmodification?.inbox?.fkCompanyId,
+      entityTypeId: this.Cmodification?.inbox?.entityTypeId,
+      entityAr: this.Cmodification?.entityNameAr,
+      entityEn: this.Cmodification?.entityNameEn,
+      managerLicenceNameAr: this.Cmodification?.inbox?.managerLicenceNameAr,
+      managerLicenceNameEn: this.Cmodification?.inbox?.managerLicenceNameEn,
+      generalManagerNameAr: this.Cmodification?.inbox?.generalManagerNameAr,
+      generalManagerNameEn: this.Cmodification?.inbox?.generalManagerNameEn,
+      statusId: this.Cmodification?.inbox?.fkStatusId,
+      fkLinkedAccountId: this.Cmodification?.inbox?.fkLinkedAccountId,
+      serviceId: this.Cmodification?.inbox?.fkServiceId,
+      requestNumber: this.Cmodification?.inbox?.requestNumber,
+      licenseDocId: this.Cmodification?.inbox?.licenseDocId,
+      licenseDocIdEn: this.Cmodification?.inbox?.licenseDocIdEn,
+    };
+  }
+
+  navigateToParent() {
+    this.router.navigate(['/informative-decision', this.informative.requestNumber]);
+  }
+}

@@ -1,0 +1,280 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'USER_MANAGEMENT.USERS' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+          <div class="relative">
+            <label class="label" for="fullNameEn">{{
+              'USER_MANAGEMENT.NAME' | translate
+            }}</label>
+            <input
+              [(ngModel)]="filterModel.fullNameEn"
+              [placeholder]="'USER_MANAGEMENT.NAME' | translate"
+              class="peer"
+              fluid="true"
+              id="fullNameEn"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="nationalId">
+              {{ 'USER_MANAGEMENT.NATIONAL_ID' | translate }}</label
+            >
+            <input
+              [(ngModel)]="filterModel.nationalId"
+              [placeholder]="'USER_MANAGEMENT.NATIONAL_ID' | translate"
+              class="peer"
+              fluid="true"
+              id="nationalId"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="email">
+              {{ 'USER_MANAGEMENT.EMAIL' | translate }}</label
+            >
+            <input
+              [(ngModel)]="filterModel.email"
+              [placeholder]="'USER_MANAGEMENT.EMAIL' | translate"
+              class="peer"
+              fluid="true"
+              id="email"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="phoneNumber">
+              {{ 'USER_MANAGEMENT.PHONE_NUMBER' | translate }}</label
+            >
+            <input
+              [(ngModel)]="filterModel.phoneNumber"
+              [placeholder]="'USER_MANAGEMENT.PHONE_NUMBER' | translate"
+              class="peer"
+              fluid="true"
+              id="phoneNumber"
+              pInputText
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">{{
+              'USER_MANAGEMENT.DEPARTMENT' | translate
+            }}</label>
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.fkDepartmentId"
+                [options]="departments"
+                [optionLabel]="getlookupPropName()"
+                optionValue="id"
+                [showClear]="true"
+                class="w-full peer"
+                name="fkDepartmentId"
+                [placeholder]="'USER_MANAGEMENT.DEPARTMENT' | translate"
+              >
+                <ng-template let-item pTemplate="item">
+                  {{ item[getlookupPropName()] }}
+                </ng-template>
+
+                <ng-template let-item pTemplate="selectedItem">
+                  {{ item[getlookupPropName()] }}
+                </ng-template>
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="regionSelect"> {{ 'USER_MANAGEMENT.JOB' | translate }}</label>
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.fkJobId"
+                [options]="jobs"
+                [optionLabel]="getlookupPropName()"
+                optionValue="id"
+                [showClear]="true"
+                class="w-full peer"
+                name="fkJobId"
+                [placeholder]="'USER_MANAGEMENT.JOB' | translate"
+              >
+                <ng-template let-item pTemplate="item">
+                  {{ item[getlookupPropName()] }}
+                </ng-template>
+
+                <ng-template let-item pTemplate="selectedItem">
+                  {{ item[getlookupPropName()] }}
+                </ng-template>
+              </p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              {{ 'COMMON.ACTIVATION_STATUS' | translate }}</label
+            >
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.isActive"
+                [options]="isActiveOptions"
+                optionValue="value"
+                optionLabel="label"
+                [showClear]="true"
+                class="w-full peer"
+                name="isActive"
+                [placeholder]="'COMMON.ACTIVATION_STATUS' | translate"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button class="btn black-btn" (click)="search()">
+            {{ 'COMMON.SEARCH' | translate }}
+          </button>
+          <button class="btn gray-btn border border-[#d2d6db]" (click)="resetSearch()">
+            {{ 'COMMON.RESET_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6">
+      <div
+        class="flex items-start xl:items-center justify-between justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_RESULT' | translate }} {{ paginationInfo.totalItems }}
+        </h4>
+        <div class="flex items-center gap-4">
+          <button class="table-head-action-btn">
+            <img src="/assets/icons/excel.svg" alt="" (click)="exportExcel('users.xlsx')" />
+          </button>
+          <button class="green-btn btn" (click)="addUserModalDialog()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.75 4a.75.75 0 0 0-1.5 0v7.25H4a.75.75 0 0 0 0 1.5h7.25V20a.75.75 0 0 0 1.5 0v-7.25H20a.75.75 0 0 0 0-1.5h-7.25V4z"
+                fill="#fff"
+              />
+            </svg>
+            {{ 'USER_MANAGEMENT.ADD_NEW_USER' | translate }}
+          </button>
+        </div>
+      </div>
+      @if (list && list.length > 0) {
+        <p-table
+          [value]="list"
+          [(selection)]="selectedUser"
+          selectionMode="single"
+          dataKey="id"
+          [metaKeySelection]="false"
+          [rowHover]="true"
+        >
+          <ng-template #header>
+            <tr>
+              <th>{{ 'USER_MANAGEMENT.NAME' | translate }}</th>
+              <th>{{ 'USER_MANAGEMENT.NATIONAL_ID' | translate }}</th>
+              <th>{{ 'USER_MANAGEMENT.EMAIL' | translate }}</th>
+              <th>{{ 'USER_MANAGEMENT.PHONE_NUMBER' | translate }}</th>
+              <th>{{ 'USER_MANAGEMENT.DEPARTMENT' | translate }}</th>
+              <th>{{ 'USER_MANAGEMENT.JOB' | translate }}</th>
+              <th>{{ 'COMMON.ACTIVATION_STATUS' | translate }}</th>
+              <th>{{ 'COMMON.ACTIONS' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-profile>
+            <tr [pSelectableRow]="profile" pRipple>
+              <td>
+                <div
+                  class="text-[var(--color-emerald)] cursor-pointer"
+                  (click)="UserDetailsModalDialog(profile)"
+                >
+                  {{ profile.getName() }}
+                </div>
+              </td>
+              <td>{{ profile.nationalId }}</td>
+              <td>{{ profile.email }}</td>
+              <td>
+                <bdi>{{ profile.phoneNumber }}</bdi>
+              </td>
+              <td>{{ profile.getDepartmentName() }}</td>
+              <td>{{ profile.getJobTitleName() }}</td>
+              <td>
+                <div class="flex justify-center">
+                  @if (profile.isActive) {
+                    <img src="/assets/icons/success-icon.svg" alt="" />
+                  } @else {
+                    <img src="/assets/icons/error-icon.svg" alt="" />
+                  }
+                </div>
+              </td>
+              <td>
+                <!-- <p-splitbutton [label]="'COMMON.OPTIONS' | translate" [model]="actions" /> -->
+                <p-splitbutton
+                  [label]="'COMMON.OPTIONS' | translate"
+                  [model]="actions"
+                  (onClick)="selectRowFromSplit(profile, $event)"
+                  (onDropdownClick)="selectRowFromSplit(profile, $event)"
+                />
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-[var(--color-gray-500)]">
+            {{ 'COMMON.NO_DATA_TO_SHOW' | translate }}
+          </p>
+        </div>
+      }
+      @if (paginationInfo) {
+        <p-paginator
+          (onPageChange)="onPageChange($event)"
+          [first]="first"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [rows]="rows"
+          [showCurrentPageReport]="false"
+          [totalRecords]="paginationInfo.totalItems"
+          class="mt-6"
+        />
+      }
+      <div class="mt-6" (click)="goToHome()">
+        <button class="btn gray-btn">{{ 'COMMON.BACK_TO_HOME' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

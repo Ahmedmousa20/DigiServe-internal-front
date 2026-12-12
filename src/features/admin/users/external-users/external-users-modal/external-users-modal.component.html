@@ -1,0 +1,114 @@
+<div [dir]="direction" class="modal-container">
+  <div class="p-6">
+    <div class="flex justify-between items-center">
+      <button class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+    <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl mt-2">
+      {{ 'EXTERNAL_USER.USER_DETAILS' | translate }}
+    </h3>
+    <div>
+      <section>
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'EXTERNAL_USER.USER_DETAILS' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.FULL_NAME_AR' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.fullNameAr }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.FULL_NAME_EN' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.fullNameEn }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.NATIONAL_ID' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.nationalId }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.NATIONALITY' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ isArabicLang ? model.nationalityNameAr : model.nationalityNameEn }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.BIRTH_DATE' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ model.birthDate | date: 'dd/MM/yyyy' }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.GENDER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ isArabicLang ? model.genderAr : model.genderEn }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.EDUCATION_LEVEL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ isArabicLang ? model.educationLevelAr : model.educationLevelEn }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.REGION' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ isArabicLang ? model.regionNameAr : model.regionNameEn }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.CITY' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ isArabicLang ? model.cityAr : model.cityEn }}
+              </p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.PHONE_NUMBER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.phoneNumber }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'EXTERNAL_USER.EMAIL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.email }}</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button
+        class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+        (click)="close()"
+      >
+        الغاء
+      </button>
+    </div>
+  </div>
+</div>

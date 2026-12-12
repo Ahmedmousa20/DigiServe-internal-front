@@ -1,0 +1,158 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'LIVE_EVENT_PAGE.TITLE' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+          <div>
+            <label class="label" for="service-select"
+              >{{ 'LIVE_EVENT_PAGE.EVENT_TYPE' | translate }}
+            </label>
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.fKServiceId"
+                [optionLabel]="getPropertyName()"
+                [options]="services"
+                [showClear]="true"
+                class="w-full peer"
+                id="service-select"
+                optionLabel="type"
+                optionValue="id"
+                placeholder="{{ 'LIVE_EVENT_PAGE.EVENT_TYPE' | translate }}
+"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+          <div class="relative">
+            <label class="label" for="dateFrom">{{ 'LIVE_EVENT_PAGE.EVENT_DATE_FROM' | translate }}</label>
+            <p-datepicker
+              [(ngModel)]="dateFrom"
+              [iconDisplay]="'input'"
+              [showIcon]="true"
+              [showClear]="true"
+              id="dateFrom"
+              class="peer block w-full"
+              inputId="icondisplayFrom"
+              placeholder="{{ 'COMMON.FROM' | translate }}"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="dateTo">{{ 'LIVE_EVENT_PAGE.EVENT_DATE_TO' | translate }}</label>
+            <p-datepicker
+              [(ngModel)]="filterModel.dateTo"
+              [minDate]="dateFrom"
+              [iconDisplay]="'input'"
+              [showIcon]="true"
+              [showClear]="true"
+              id="dateTo"
+              class="peer block w-full"
+              inputId="icondisplayTo"
+              placeholder="{{ 'COMMON.TO' | translate }}"
+            >
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+        </div>
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button (click)="search()" class="btn black-btn">
+            {{ 'COMMON.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch()" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'COMMON.RESET_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6">
+      <div
+        class="flex items-start xl:items-center justify-between justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_RESULT' | translate }} “{{ paginationInfo.totalItems }}”
+        </h4>
+        <button (click)="exportExcel('LiveEvents.xlsx')" class="table-head-action-btn">
+          <img src="/assets/icons/excel.svg" alt="" />
+        </button>
+      </div>
+      @if (list && list.length > 0) {
+        <p-table [value]="list">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>{{ 'LIVE_EVENT_PAGE.LICENSE_NUMBER' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.EVENT_NAME' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.EVENT_TYPE' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.CITY' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.HOST_VENUE' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.ORGANIZER_NAME' | translate }}</th>
+              <th>{{ 'LIVE_EVENT_PAGE.EVENT_DATE' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-liveEvent>
+            <tr>
+              <td>
+                <div class="text-[var(--color-emerald)]" (click)="goToDetails(liveEvent)" style="cursor: pointer">
+                  <!-- {{ liveEvent.shortName }} - -->
+                  {{ liveEvent.applicationNumber }}
+                </div>
+              </td>
+              <td>{{ liveEvent.getEventName() }}</td>
+              <td>{{ liveEvent.getServiceName() }}</td>
+              <td>{{ liveEvent.getCityName() }}</td>
+              <td>{{ liveEvent.getHostPlaceName() }}</td>
+              <td>{{ liveEvent.getEntityName() }}</td>
+              <td>
+                {{ liveEvent.issueDate | date: 'dd/MM/yyyy' }} -
+                {{ liveEvent.dueDate | date: 'dd/MM/yyyy' }}
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-gray-500">{{ 'COMMON.NO_DATA_TO_SHOW' | translate }}</p>
+        </div>
+      }
+      @if (paginationInfo) {
+        <p-paginator
+          (onPageChange)="onPageChange($event)"
+          [first]="first"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [rows]="rows"
+          [showCurrentPageReport]="false"
+          [totalRecords]="paginationInfo.totalItems"
+          class="mt-6"
+        />
+      }
+    </div>
+    <div class="mt-6">
+      <button (click)="goToHome()" class="btn gray-btn">
+        {{ 'COMMON.BACK_TO_HOME' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

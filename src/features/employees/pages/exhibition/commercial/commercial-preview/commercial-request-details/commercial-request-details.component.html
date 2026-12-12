@@ -1,0 +1,912 @@
+<div class="commercial-request-details custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">تفاصيل الطلب</h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <app-request-info></app-request-info>
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2 main-tabs">
+          <p-tab value="0">بيانات الطلب</p-tab>
+          <p-tab value="1">سجل القرارات</p-tab>
+          <p-tab value="2">تفاصيل فاتورة سداد</p-tab>
+          <p-tab value="3">طلبات التعديل و الطلبات ذات الصلة</p-tab>
+          <p-tab value="4">محفوظات التدقيق</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">التصنيف و العنوان</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">نوع الفعالية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          محاضرة
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">تصنيف المعرض</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">دولي</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">القسم</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">القسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المجموعة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          المجموعة
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الفئة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الفئة</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الاسم باللغة العربية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          اسم الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الاسم باللغة الإنجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          Event Name
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الوصف باللغة العربية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون
+                          وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف الفعالية هنا يكون وصف
+                          الفعالية هنا يكون وصف الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >الوصف باللغة الانجليزية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          Here’s Event Description Here’s Event Description Here’s Event Description
+                          Here’s Event Description Here’s Event Description Here’s Event Description
+                          Here’s Event Description
+                        </h5>
+                      </div>
+
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الأهداف</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون أهداف الفعالية هنا يكون أهداف الفعالية هنا يكون أهداف الفعاليه
+                          هنا يكون أهداف الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الرؤية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون رؤية الفعالية هنا يكون رؤية الفعالية هنا يكون رؤية الفعالية هنا
+                          يكون رؤية الفعالية
+                        </h5>
+                      </div>
+                      <div class="lg:col-span-3 md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">الرسالة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          هنا يكون رساله الفعالية هنا يكون رساله الفعالية هنا يكون رساله الفعالية
+                          هنا يكون رساله الفعالية
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الاسم المختصر</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الاسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">الموقع الالكتروني</span>
+                        <h5 class="text-[var(--color-emerald)] text-base font-semibold mt-2">
+                          https://www.scega.gov.sa/
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مستوى التغطية الإعلامية</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          مستوى مواقع التواصل الاجتماعي + التلفاز + البث المباشر
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل الفعالية مكررة (سبق و أقيمت الفعالية من قبل)؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد تكرار إقامة الفعالية محلياً في السنة</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">2</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد تكرار إقامة الفعالية دولياً في السنة</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">2</h5>
+                      </div>
+                    </div>
+
+                    <p-tabs value="0">
+                      <p-tablist>
+                        <p-tab value="0"> محليا</p-tab>
+                        <p-tab value="1">دوليا </p-tab>
+                      </p-tablist>
+                      <p-tabpanels>
+                        <p-tabpanel value="0">
+                          <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                            <p-table [value]="attendance">
+                              <ng-template #header>
+                                <tr>
+                                  <th>المدينة</th>
+                                  <th>تاريخ انعقاد الفعالية - ميلادي</th>
+                                  <th>تاريخ انعقاد الفعالية - هجري</th>
+                                  <th>رقم النسخة</th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-attendance>
+                                <tr>
+                                  <td class="!bg-[var(--bg-soft-gray)]">مكة المكرمة</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/2025</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/1446</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">18</td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          </div>
+                        </p-tabpanel>
+                        <p-tabpanel value="1">
+                          <div class="pt-4 !bg-[var(--bg-soft-gray)]">
+                            <p-table [value]="attendance">
+                              <ng-template #header>
+                                <tr>
+                                  <th>اسم الدولة</th>
+                                  <th>تاريخ انعقاد الفعالية - ميلادي</th>
+                                  <th>تاريخ انعقاد الفعالية - هجري</th>
+                                  <th>رقم النسخة</th>
+                                </tr>
+                              </ng-template>
+                              <ng-template #body let-attendance>
+                                <tr>
+                                  <td class="!bg-[var(--bg-soft-gray)]">مصر</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/2025</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">07/07/1446</td>
+                                  <td class="!bg-[var(--bg-soft-gray)]">18</td>
+                                </tr>
+                              </ng-template>
+                            </p-table>
+                          </div>
+                        </p-tabpanel>
+                      </p-tabpanels>
+                    </p-tabs>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">الحضور (الزوار)</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">عدد الحضور (الزوار)</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >إجمالي عدد الحضور (الزوار)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">هل يوجد رسوم دخول؟</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">القيمة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">200</h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">التاريخ</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >تاريخ البداية - ميلادي</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/2024
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">تاريخ البداية - هجري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/1445
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >تاريخ الانتهاء - ميلادي</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/2024
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">تاريخ الانتهاء - هجري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          12/12/1445
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">موعد (من)</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          08:00:00
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">موعد (الى)</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          02:00:00
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="3">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">مالك الفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >هل مالك الفعالية جهة حكومية أو جهة اخرى؟</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">تحديد الجهة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          خارج المملكة
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم 700 الموحد</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          123456789
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم الجهة المالكة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">الاسم</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">النشاط التجاري</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          نشاط تجاري
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم المالك / المسئول</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">N/A</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          emailexample.com
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مرفق إعتماد المؤسسة العامة للتدريب التقني والمهني</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          <div
+                            class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2"
+                          >
+                            <span
+                              class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                              >اسم الملف.csv</span
+                            >
+                            <button>
+                              <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                  fill="#161616"
+                                />
+                                <path
+                                  fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                  fill="#161616"
+                                />
+                              </svg>
+                            </button>
+                          </div>
+                        </h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          عدد العاملين
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">عدد الوظائف الدائمة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">10</h5>
+                      </div>
+                      <div class="lg:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">عدد الوظائف المؤقتة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">20</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          mohamedgmail.com
+                        </h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          بيانات مدير الفعالية
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم مدير الفعالية</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          محمد أحمد
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم الجوال</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">رقم جوال بديل</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          +966 1234589655
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">البريد الإلكتروني</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          mohamedgmail.com
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المكان المستضيف</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">تصنيف الموقع</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">فنادق</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المنطقة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          الرياض
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المدينة / المحافظة</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          الرياض
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">اسم الموقع</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          مؤسسة علاقاتي لتنظيم المعارض
+                        </h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >عدد القاعات المخصصة للعرض</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">1</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مساحة موقع الفعالية بالمتر المربع</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">2500</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >مقدار المساحة المستأجرة بالمتر المربع</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">500</h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          القاعات المخصصة للعرض
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">م</th>
+                          <th class="w-[50%]">الطاقة الاستيعابية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">1</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">1</td>
+                        </tr>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">1</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">1</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6 mt-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">خطة العمل</span>
+                        <div
+                          class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2 mt-2"
+                        >
+                          <span
+                            class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                            >اسم الملف.csv</span
+                          >
+                          <button>
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                fill="#161616"
+                              />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                fill="#161616"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">المخطط العام للفعالية</span>
+                        <div
+                          class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2 mt-2"
+                        >
+                          <span
+                            class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                            >اسم الملف.csv</span
+                          >
+                          <button>
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                fill="#161616"
+                              />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                fill="#161616"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">حجز موقع الفعالية</span>
+                        <div
+                          class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2 mt-2"
+                        >
+                          <span
+                            class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                            >اسم الملف.csv</span
+                          >
+                          <button>
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                fill="#161616"
+                              />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                fill="#161616"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">بيانات المشاركات في المعرض</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          (العارضين) عدد المشاركين الدوليين</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">25</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          (العارضين) عدد المشاركين المحليين</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">10</h5>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >اجمالي عدد المشاركين (العارضين)اجمالي عدد المشاركين (العارضين)</span
+                        >
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">35</h5>
+                      </div>
+                    </div>
+                    <header>
+                      <div class="flex items-center gap-2 mt-6 mb-2">
+                        <h2
+                          class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap"
+                        >
+                          المنتجات
+                        </h2>
+                        <div class="flex-1 border-b border-gray-300"></div>
+                      </div>
+                    </header>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">نوع المنتج</th>
+                          <th class="w-[50%]">نسبة المشاركة(%)</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">النوع</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">40</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">هل يوجد رعاة؟</span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                    </div>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">اسم الراعي</th>
+                          <th class="w-[50%]">فئة الرعاية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم الراعي</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">الفئة</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="my-6">
+                      <span class="text-[var(--color-smoke)] text-sm"
+                        >هل يوجد فعاليات مصاحبة للمعرض (عروض للازياء، ترفيهيه، عزف
+                        موسيقى..الخ)</span
+                      >
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">نعم</h5>
+                    </div>
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th class="w-[50%]">اسم الفعالية</th>
+                          <th class="w-[50%]">مرفق التصريح</th>
+                          <th>وصف الفعالية</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم الفعالية</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">اسم المرفق</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">الوصف للفعالية يكون هنا...</td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                    <div class="my-6">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        الجهات المستهدفة للمشاركة في المعرض
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                        جمعيات خيرية + قطاع خاص + قطاع حكومي
+                      </h5>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    ملفات اشتراطات السلامة والدفاع المدني
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-6 mt-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm"
+                          >شهادة السلامة و الوقاية من الحريق</span
+                        >
+                        <div
+                          class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2 mt-2"
+                        >
+                          <span
+                            class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                            >اسم الملف.csv</span
+                          >
+                          <button>
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                fill="#161616"
+                              />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                fill="#161616"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">موافقة الدفاع المدني</span>
+                        <div
+                          class="px-2 py-1 rounded-[4px] border border-[#d2d6db] bg-[#f3f4f6] flex items-center justify-between gap-2 mt-2"
+                        >
+                          <span
+                            class="text-[14px] font-medium text-[#161616] whitespace-nowrap overflow-hidden overflow-ellipsis"
+                            >اسم الملف.csv</span
+                          >
+                          <button>
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 20 20"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM8.5 10a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"
+                                fill="#161616"
+                              />
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M10 4.834c-1.714 0-3.183.754-4.32 1.642-1.138.888-1.98 1.938-2.45 2.598l-.036.05c-.168.234-.361.502-.361.877s.193.642.361.877l.036.05c.47.66 1.312 1.709 2.45 2.597 1.137.888 2.606 1.642 4.32 1.642 1.713 0 3.182-.754 4.32-1.642 1.138-.888 1.979-1.938 2.45-2.597l.035-.05c.169-.235.361-.502.361-.877s-.192-.643-.361-.878l-.036-.05c-.47-.66-1.311-1.709-2.45-2.597-1.137-.888-2.606-1.642-4.32-1.642zm-5.956 4.82c.44-.617 1.217-1.583 2.251-2.39C7.33 6.456 8.587 5.834 10 5.834c1.412 0 2.67.622 3.704 1.43 1.034.807 1.811 1.773 2.251 2.39.11.153.16.228.192.287.02.038.02.048.02.058v.003c0 .01 0 .02-.02.058-.031.06-.083.134-.192.287-.44.617-1.217 1.583-2.25 2.39-1.036.808-2.293 1.43-3.705 1.43-1.413 0-2.67-.622-3.705-1.43-1.034-.807-1.81-1.773-2.25-2.39a2.842 2.842 0 0 1-.192-.287c-.02-.037-.02-.048-.02-.058V10c0-.01 0-.02.02-.058.03-.06.082-.134.191-.287z"
+                                fill="#161616"
+                              />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="7">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">المرفقات الداعمة للفعالية</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <p-table [value]="attendance">
+                      <ng-template #header>
+                        <tr>
+                          <th>اسم الملف</th>
+                          <th class="w-[36px]">خيارات</th>
+                        </tr>
+                      </ng-template>
+                      <ng-template #body let-attendance>
+                        <tr>
+                          <td class="!bg-[var(--bg-soft-gray)]">Document Name</td>
+                          <td class="!bg-[var(--bg-soft-gray)]">
+                            <div class="flex items-center gap-1">
+                              <button class="table-action-gray-btn">
+                                <img src="/assets/icons/view.svg" alt="" />
+                              </button>
+                              <button class="table-action-black-btn">
+                                <svg
+                                  width="20"
+                                  height="20"
+                                  viewBox="0 0 20 20"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M10.625 4.167a.625.625 0 1 0-1.25 0v7.051l-.005-.006c-.175-.207-.347-.426-.508-.63l-.037-.048a7.89 7.89 0 0 0-.46-.553.625.625 0 1 0-.896.871c.074.076.195.228.373.454l.039.05c.158.202.344.438.536.664.205.242.434.494.664.69.115.097.245.194.384.269.135.072.32.146.535.146.216 0 .4-.074.536-.146.139-.075.269-.171.384-.27.23-.195.459-.447.664-.689.191-.226.377-.462.536-.664l.039-.05c.178-.226.299-.378.373-.454a.625.625 0 0 0-.896-.871c-.131.135-.3.349-.46.553l-.037.047c-.161.205-.333.424-.509.631l-.005.006V4.167zM4.167 15.208a.625.625 0 1 0 0 1.25h11.667a.625.625 0 1 0 0-1.25H4.167z"
+                                    fill="#fff"
+                                  />
+                                </svg>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="8">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">الإقرارات والموافقات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-and-agreement></app-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">سجل القرارات</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل فاتورة سداد</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    طلبات التعديل و الطلبات ذات الصلة
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="4">
+            <p-accordion value="1" class="flex flex-col gap-10">
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">محفوظات التدقيق</h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-audit-history-tab></app-audit-history-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <div class="actions flex justify-between items-center">
+      <button class="btn gray-btn">رجوع</button>
+    </div>
+  </div>
+</div>

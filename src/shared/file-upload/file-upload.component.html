@@ -1,0 +1,184 @@
+<!-- File Upload Component Template -->
+<div class="file-upload-container" [ngClass]="customClass">
+  <!-- #region Hidden File Input -->
+  <input
+    #fileInput
+    type="file"
+    [multiple]="multiple"
+    [accept]="acceptedFileTypes.join(',')"
+    (change)="onFileInputChange($event)"
+    (keydown)="onFileInputKeydown($event)"
+    style="display: none;"
+    [disabled]="disabled"
+    [attr.aria-label]="(multiple ? 'FILE_UPLOAD.UPLOAD_ZONE.SELECT_FILES' : 'FILE_UPLOAD.UPLOAD_ZONE.SELECT_FILE') | translate"
+  />
+  <!-- #endregion -->
+
+  <!-- #region Validation Error Messages -->
+  <div class="error-messages" *ngIf="errorMessages.length > 0" role="alert" aria-live="assertive" aria-atomic="true">
+    <p-message 
+      *ngFor="let error of errorMessages; trackBy: trackByErrorId"
+      [severity]="'error'"
+      [text]="error.message"
+      [closable]="true"
+      (onClose)="removeError(error.id)"
+      styleClass="validation-error-message"
+      [attr.aria-label]="'FILE_UPLOAD.ARIA.VALIDATION_ERROR' | translate: {message: error.message}">
+    </p-message>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region Upload Zone -->
+  <!-- Simple Button Mode (Drag-drop disabled) -->
+  <div *ngIf="!readonly && !enableDragDrop && files.length === 0" class="simple-upload-mode">
+    <p-button
+      [label]="uploadButtonLabelTranslated"
+      icon="pi pi-upload"
+      (onClick)="triggerFileSelect()"
+      [disabled]="disabled"
+      styleClass="p-button-outlined"
+      [attr.aria-label]="getUploadZoneDescription()"
+    ></p-button>
+    <p class="upload-hint" id="upload-zone-description">{{ uploadZoneSubTextTranslated }}</p>
+  </div>
+
+  <!-- Drag & Drop Zone (Drag-drop enabled) -->
+  <div 
+    *ngIf="!readonly && enableDragDrop"
+    class="upload-zone"
+    role="button"
+    tabindex="0"
+    [attr.aria-label]="getUploadZoneDescription()"
+    [attr.aria-disabled]="disabled"
+    [attr.aria-describedby]="'upload-zone-description'"
+    (click)="triggerFileSelect()"
+    (keydown)="onUploadZoneKeydown($event)"
+    [class.disabled]="disabled"
+    [class.drag-over]="isDragOver"
+    [class.drag-enabled]="enableDragDrop"
+    (dragover)="enableDragDrop ? onDragOver($event) : null"
+    (dragleave)="enableDragDrop ? onDragLeave($event) : null"
+    (drop)="enableDragDrop ? onDrop($event) : null"
+  >
+    <!-- Upload Icon -->
+    <div class="upload-icon">
+      <i class="pi pi-cloud-upload" aria-hidden="true"></i>
+    </div>
+
+    <!-- Upload Text -->
+    <div class="upload-text">
+      <p class="main-text">{{ uploadZoneTextTranslated }}</p>
+      <p class="sub-text" id="upload-zone-description">{{ uploadZoneSubTextTranslated }}</p>
+    </div>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region File List Section -->
+  <div class="file-list-section" *ngIf="files.length > 0">
+    <div class="file-list" role="list" [attr.aria-label]="'FILE_UPLOAD.ARIA.FILE_LIST' | translate: {count: files.length}">
+      <div 
+        *ngFor="let file of files; trackBy: trackByFileId" 
+        class="file-item"
+        role="listitem"
+        [ngClass]="['status-' + file.status, readonly && file.attachmentId ? 'clickable-readonly' : '']"
+        [attr.aria-label]="getFileAriaLabel(file)"
+        (click)="readonly && file.attachmentId ? downloadFile(file) : null"
+      >
+        <!-- File Icon -->
+        <div class="file-icon" aria-hidden="true">
+          <i class="pi pi-file"></i>
+        </div>
+
+        <!-- File Info -->
+        <div class="file-info">
+          <div class="file-name" [title]="file.name">{{ file.name }}</div>
+          <div class="file-size">{{ file.sizeFormatted }}</div>
+        </div>
+
+        <!-- File Status -->
+        <div class="file-status">
+          <!-- Pending Status -->
+          <ng-container *ngIf="file.status === FileStatus.PENDING">
+            <i class="pi pi-clock status-icon status-pending" 
+               [attr.aria-label]="'FILE_UPLOAD.STATUS.PENDING' | translate"
+               [title]="'FILE_UPLOAD.STATUS.PENDING' | translate"></i>
+          </ng-container>
+
+          <!-- Uploading Status with Progress Bar -->
+          <ng-container *ngIf="file.status === FileStatus.UPLOADING">
+            <div class="upload-progress" 
+                 role="progressbar"
+                 [attr.aria-valuenow]="file.progress"
+                 [attr.aria-valuemin]="0"
+                 [attr.aria-valuemax]="100"
+                 [attr.aria-label]="'FILE_UPLOAD.STATUS.UPLOADING_PROGRESS' | translate: {progress: file.progress}">
+              <p-progressBar 
+                [value]="file.progress" 
+                [showValue]="true"
+                styleClass="upload-progress-bar">
+              </p-progressBar>
+            </div>
+          </ng-container>
+
+          <!-- Success Status -->
+          <ng-container *ngIf="file.status === FileStatus.SUCCESS">
+            <i class="pi pi-check-circle status-icon status-success" 
+               [attr.aria-label]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"
+               [title]="'FILE_UPLOAD.STATUS.SUCCESS' | translate"></i>
+          </ng-container>
+
+          <!-- Error Status -->
+          <ng-container *ngIf="file.status === FileStatus.ERROR">
+            <div class="error-status">
+              <i class="pi pi-times-circle status-icon status-error" 
+                 [attr.aria-label]="'FILE_UPLOAD.STATUS.ERROR' | translate"
+                 [title]="'FILE_UPLOAD.STATUS.ERROR' | translate"></i>
+              <div class="error-message" *ngIf="file.error" role="alert">{{ file.error }}</div>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- File Actions -->
+        <div class="file-actions">
+          <!-- Download Button -->
+          <button
+            *ngIf="shouldShowDownload && file.attachmentId"
+            type="button"
+            class="download-button"
+            (click)="downloadFile(file)"
+            [disabled]="file.isDownloading"
+            [attr.aria-label]="'FILE_UPLOAD.ACTIONS.DOWNLOAD' | translate"
+            [attr.aria-disabled]="file.isDownloading"
+            [title]="'FILE_UPLOAD.ACTIONS.DOWNLOAD' | translate"
+          >
+            <i *ngIf="!file.isDownloading" class="pi pi-download" aria-hidden="true"></i>
+            <i *ngIf="file.isDownloading" class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+          </button>
+
+          <!-- Delete Button -->
+          <button
+            *ngIf="!readonly"
+            type="button"
+            class="delete-button"
+            (click)="removeFile(file)"
+            (keydown)="onDeleteButtonKeydown($event, file)"
+            [disabled]="file.status === FileStatus.UPLOADING"
+            [attr.aria-label]="'FILE_UPLOAD.ACTIONS.DELETE' | translate"
+            [attr.aria-disabled]="file.status === FileStatus.UPLOADING"
+            [title]="'FILE_UPLOAD.ACTIONS.DELETE' | translate"
+          >
+            <i class="pi pi-times" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- #endregion -->
+
+  <!-- #region Accessibility -->
+  <!-- Screen Reader Announcements -->
+  <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {{ screenReaderAnnouncement }}
+  </div>
+  <!-- #endregion -->
+</div>

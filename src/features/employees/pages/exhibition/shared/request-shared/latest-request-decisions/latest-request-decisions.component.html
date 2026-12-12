@@ -1,0 +1,54 @@
+@if (lastLog?.applicantLastLog || lastLog?.employeesLastlog) {
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="border-b border-gray-300 pb-4" *ngIf="lastLog?.applicantLastLog">
+    <header>
+      <span class="text-[var(--color-smoke)] text-sm block mb-5 mt-3">
+        {{ applicationActorFullName }} -
+        {{ lastLog?.applicantLastLog?.creationDate | date:'dd/MM/yyyy - HH:mm' }}</span
+      >
+    </header>
+    <article class="mt-4">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'LATEST_REQUEST_LOGS.ORGANIZER_NOTES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ lastLog?.applicantLastLog?.externalMessage }}
+      </h5>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-pine-dark)]"></span>
+        <strong class="font-medium text-sm"> {{ applicantStatus }}</strong>
+      </div>
+    </article>
+  </div>
+  <div class="mt-2 pb-4" *ngIf="lastLog?.employeesLastlog">
+    <header>
+      <span class="text-[var(--color-smoke)] text-sm block mb-5 mt-3">
+        {{ employeeActorFullName }} -
+        {{ lastLog?.employeesLastlog?.creationDate | date:'dd/MM/yyyy - HH:mm' }}</span
+      >
+    </header>
+    <article class="mt-4">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'LATEST_REQUEST_LOGS.INTERNAL_NOTES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ lastLog?.employeesLastlog?.internalMessage }}
+      </h5>
+    </article>
+    <article class="mt-4">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'LATEST_REQUEST_LOGS.EXTERNAL_NOTES' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ lastLog?.employeesLastlog?.externalMessage }}
+      </h5>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-pine-dark)]"></span>
+        <strong class="font-medium text-sm"> {{ employeeStatus }}</strong>
+      </div>
+    </article>
+  </div>
+</div>
+}@else {
+  <app-table-empty-state></app-table-empty-state>
+}

@@ -1,0 +1,141 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <section class="p-8 rounded-[8px] bg-[#e5e7eb] mb-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+      <!-- Search -->
+      <div class="relative">
+        <label class="label" for="auditSearch">
+          {{ 'REQUEST_DEATAILS.AUDIT.SEARCH_LABEL' | translate }}
+        </label>
+        <input
+          class="peer"
+          fluid="true"
+          id="auditSearch"
+          pInputText
+          type="text"
+          [placeholder]="'REQUEST_DEATAILS.AUDIT.SEARCH_PLACEHOLDER' | translate"
+        />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+      </div>
+
+      <!-- Modified date from -->
+      <div class="relative">
+        <label class="label" for="modifiedFrom">
+          {{ 'REQUEST_DEATAILS.AUDIT.MODIFIED_DATE_FROM_LABEL' | translate }}
+        </label>
+
+        <p-datepicker
+          [iconDisplay]="'input'"
+          [showIcon]="true"
+          class="peer block w-full"
+          id="modifiedFrom-popup"
+          inputId="modifiedFrom"
+          name="modifiedFrom"
+          [placeholder]="'REQUEST_DEATAILS.AUDIT.MODIFIED_DATE_FROM_PLACEHOLDER' | translate"
+        >
+          <ng-template pTemplate="inputicon">
+            <img alt="" src="assets/icons/calender-icon.svg" />
+          </ng-template>
+        </p-datepicker>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+      </div>
+
+      <!-- Modified date to -->
+      <div class="relative">
+        <label class="label" for="modifiedTo">
+          {{ 'REQUEST_DEATAILS.AUDIT.MODIFIED_DATE_TO_LABEL' | translate }}
+        </label>
+
+        <p-datepicker
+          [iconDisplay]="'input'"
+          [showIcon]="true"
+          class="peer block w-full"
+          id="modifiedTo-popup"
+          inputId="modifiedTo"
+          name="modifiedTo"
+          [placeholder]="'REQUEST_DEATAILS.AUDIT.MODIFIED_DATE_TO_PLACEHOLDER' | translate"
+        >
+          <ng-template pTemplate="inputicon">
+            <img alt="" src="assets/icons/calender-icon.svg" />
+          </ng-template>
+        </p-datepicker>
+
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+        ></span>
+      </div>
+
+      <!-- Modified by -->
+      <div>
+        <label class="label" for="modifiedBy">
+          {{ 'REQUEST_DEATAILS.AUDIT.MODIFIED_BY_LABEL' | translate }}
+        </label>
+
+        <div class="relative">
+          <p-select
+            class="w-full peer"
+            id="modifiedBy"
+            [placeholder]="'REQUEST_DEATAILS.AUDIT.MODIFIED_BY_PLACEHOLDER' | translate"
+          >
+          </p-select>
+
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions flex items-center gap-4">
+        <button class="btn black-btn" type="button">
+          {{ 'REQUEST_DEATAILS.AUDIT.SEARCH_BUTTON' | translate }}
+        </button>
+
+        <button class="btn gray-btn border bg border-[var(--border-silver)]" type="button">
+          {{ 'REQUEST_DEATAILS.AUDIT.RESET_BUTTON' | translate }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="mb-6">
+    <p-table [value]="attendance">
+      <ng-template #header>
+        <tr>
+          <th>{{ 'REQUEST_DEATAILS.AUDIT.TABLE.ITEM_NAME' | translate }}</th>
+          <th>{{ 'REQUEST_DEATAILS.AUDIT.TABLE.PREVIOUS_VALUE' | translate }}</th>
+          <th>{{ 'REQUEST_DEATAILS.AUDIT.TABLE.CURRENT_VALUE' | translate }}</th>
+          <th>{{ 'REQUEST_DEATAILS.AUDIT.TABLE.MODIFIED_DATE' | translate }}</th>
+          <th>{{ 'REQUEST_DEATAILS.AUDIT.TABLE.MODIFIED_BY' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-row>
+        <tr>
+          <td class="!bg-[#f9fafb]">
+            {{ 'REQUEST_DEATAILS.AUDIT.FIELDS.NAME_ARABIC' | translate }}
+          </td>
+
+          <td class="!bg-[#f9fafb]">فعالية الرياض للتسويق و ال...</td>
+
+          <td class="!bg-[#f9fafb]">فعالية جدة للمؤتمرات</td>
+
+          <td class="!bg-[#f9fafb]">27/05/2025</td>
+
+          <td class="!bg-[#f9fafb]">
+            <div>
+              <strong class="block text-[#161616]">أيمن طه محمد سلمان</strong>
+              <span class="text-[#64748b]">
+                {{ 'REQUEST_DEATAILS.AUDIT.ROLES.LICENSE_OFFICER' | translate }}
+              </span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

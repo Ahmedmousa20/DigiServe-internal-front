@@ -1,0 +1,438 @@
+<div class="workshop-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ACCOUNTS.PROFESIONAL_ASSOCIATION_ACCOUNT_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"
+    >
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'ACCOUNTS.REQUEST_NUMBER' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ linkedAccount?.requestNumber || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'ACCOUNTS.REQUEST_TYPE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+            linkedAccount?.entityType
+              ? getPropretyArAndEnDynamic(linkedAccount?.entityType, 'name')
+              : '-'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'ACCOUNTS.USERNAME' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ IsCurrentLangEnglish() ? linkedAccount?.name : linkedAccount?.nameAr || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'ACCOUNTS.APPLICANT' | translate }}
+        </span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2">
+          {{ IsCurrentLangEnglish() ? linkedAccount?.name : linkedAccount?.nameAr || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'ACCOUNTS.CREATION_DATE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ (linkedAccount?.creationDate | date: 'yyyy-MM-dd') || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ACCOUNTS.REQUEST_STATUS' | translate
+        }}</span>
+        <div
+          class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2"
+        >
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">
+            {{
+              linkedAccount?.status ? getPropretyArAndEnDynamic(linkedAccount?.status, 'name') : '-'
+            }}</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="mb-10">
+      <p-accordion class="flex flex-col gap-10" value="0">
+        <!-- BASIC INFO -->
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.BASIC_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ACCOUNT_TYPE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.entityType
+                      ? getPropretyArAndEnDynamic(linkedAccount?.entityType, 'name')
+                      : '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ACCOUNTS.UNIFIED_FACILITY_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.unionNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.COMMERCIAL_ACTIVITY_TYPE' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation
+                      ?.commercialActivityType || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ACCOUNTS.COMMERCIAL_LICENSE_SOURCE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation
+                      ?.sourceOfCommercialLicense || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ASSOCIATION_NAME' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.associationName || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.REGISTRY_START_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    (linkedAccount?.professionalScientificHealthAssociation?.registryStartDate
+                      | date: 'yyyy-MM-dd') || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ACCOUNTS.REGISTRY_END_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    (linkedAccount?.professionalScientificHealthAssociation?.registryEndDate
+                      | date: 'yyyy-MM-dd') || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ASSOCIATION_TYPE' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.associationType || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ACCOUNTS.OWNER_OR_EXECUTIVE_MANAGER_NAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation
+                      ?.ownerOrExecutiveManagerName || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.IDENTITY_NUMBER' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.identityNumber || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ENTITY_EMAIL' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.email || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm"
+                  >{{ 'ACCOUNTS.PROMOTIONAL_NAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.promotionalName || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.BALADY_LICENSE_NUMBER' | translate }}</span
+                >
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.baladyLicenseNumber ||
+                      '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ASSOCIATION_LICENSE_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.licenseNumber || '-' }}
+                </h5>
+              </div>
+              @if (linkedAccount?.professionalScientificHealthAssociation?.licenseAttachmentDocId) {
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ACCOUNTS.LICENSE_ATTACHMENT' | translate
+                  }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <app-attachment-one-file-preview
+                      [fileName]="
+                        linkedAccount?.professionalScientificHealthAssociation
+                          ?.licenseAttachmentDocId
+                      "
+                      [showView]="true"
+                      [fileUrl]="
+                        linkedAccount?.professionalScientificHealthAssociation
+                          ?.licenseAttachmentDocId
+                      "
+                    >
+                    </app-attachment-one-file-preview>
+                  </h5>
+                </div>
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- NATIONAL ADDRESS -->
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.ADDRESS_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.BUILDING_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                    linkedAccount?.professionalScientificHealthAssociation?.buildingNumber || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.POSTAL_CODE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.postalCode || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.DISTRICT' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.destrict || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.STREET' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.street || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.CITY' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.city || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.SUB_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.subNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.SHORT_ADDRESS' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.professionalScientificHealthAssociation?.shortAddress || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- ACCOUNT INFO -->
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.ACCOUNT_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNTS.ACCOUNT_MANAGER_NAME' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{
+                      IsCurrentLangEnglish() ? linkedAccount?.name : linkedAccount?.nameAr || '-'
+                    }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNTS.ACCOUNT_MANAGER_PHONE' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{
+                      linkedAccount?.professionalScientificHealthAssociation?.phone ||
+                        linkedAccount?.phoneNumber ||
+                        '-'
+                    }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNTS.ACCOUNT_MANAGER_EMAIL' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{
+                      linkedAccount?.professionalScientificHealthAssociation?.email ||
+                        linkedAccount?.email ||
+                        '-'
+                    }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNTS.WEBSITE_URL' | translate }}
+                  </span>
+                  <a
+                    href=""
+                    target="_blank"
+                    class="text-[var(--color-emerald)] font-semibold mt-2 block underline"
+                  >
+                    {{ linkedAccount?.professionalScientificHealthAssociation?.websiteUrl }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="3">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                <li *ngFor="let service of linkedAccount?.availableServices">
+                  {{ IsCurrentLangEnglish() ? service?.name : service?.nameAr || '---------' }}
+                </li>
+              </ul>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="4">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.PAYMENT_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="linkedAccount?.invoice"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+ <app-shared-accounts-desicion-section [linkedAccount]="linkedAccount"
+      (decisionSubmitted)="back()"></app-shared-accounts-desicion-section>
+    <div class="actions flex justify-between items-center">
+      <button class="btn gray-btn" (click)="back()">
+        {{ 'ACCOUNTS.BACK' | translate }}
+      </button>
+      <div class="flex gap-2">
+
+        <button
+          class="btn green-btn"
+          *ngIf="canGenerateAnotherInvoice()"
+          (click)="reIssueInvoice()"
+        >
+          {{ 'ACCOUNT_DETAILS.REISSUE_INVOICE' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

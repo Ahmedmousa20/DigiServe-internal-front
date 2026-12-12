@@ -1,0 +1,143 @@
+<div class="workshop-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.REQUEST_DETAILS_TITLE' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <!-- <app-request-info ></app-request-info> -->
+    <app-request-info [requestInfo]="requestInfo"></app-request-info>
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist>
+          <p-tab value="0">{{ 'REQUEST_DEATAILS.REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}</p-tab>
+          <p-tab value="2">{{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS' | translate }}</p-tab>
+          <p-tab value="3">{{
+            'REQUEST_DEATAILS.MODIFICATION_AND_RELATED_REQUESTS' | translate
+            }}</p-tab>
+          <!-- <p-tab value="4">{{ 'REQUEST_DEATAILS.AUDIT_ARCHIVES' | translate }}</p-tab> -->
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion [value]="['0', '1', '2', '3', '4', '5', '6', '7', '8']" [multiple]="true"
+              class="flex flex-col gap-10">
+              <app-basic-data [data]="InformativeData" (edit)="openEditNameModal()"></app-basic-data>
+              <app-attendance [data]="InformativeData"></app-attendance>
+
+              <app-date [data]="InformativeData" (edit)="openEditDateModal()"></app-date>
+
+              <app-event-manager [data]="InformativeData"></app-event-manager>
+
+              <app-place [data]="InformativeData" (edit)="openEditLocationModal()"></app-place>
+
+              <p-accordion-panel value="5">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SUPPORTING_ATTACHMENTS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-attachment-multi-file-preview [attachments]="serviceAttachments">
+                  </app-attachment-multi-file-preview>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="6">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-exhibition-decision-and-agreement
+                    [data]="InformativeData"></app-exhibition-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="7" *ngIf="!InformativeData?.isLocationCategoryPermenant">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DEFENSE_REQUIREMENTS_DOC_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-preview-civil-defense [data]="InformativeData"></app-preview-civil-defense>
+                </p-accordion-content>
+              </p-accordion-panel>
+              <p-accordion-panel value="8">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.LATEST_DECISIONS_ON_REQUEST' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-latest-request-decisions
+                    [requestNumber]="InformativeData?.requestNumber"></app-latest-request-decisions>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold"></h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-decision-log-tab [logs]="InformativeData?.requestActionLogs ?? []"></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.SADAD_INVOICE_DETAILS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [InformativeData]="InformativeData"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="3">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.MODIFICATIONS_AND_RELATED_REQUESTS_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-requests-modification-and-related-requests-tab
+                    [relatedRequestsModel]="InformativeData?.relatedRequests"></app-requests-modification-and-related-requests-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+          <p-tabpanel value="4">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.AUDIT_ARCHIVES_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-audit-history-tab></app-audit-history-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <app-shared-decision-section [isVisible]="true" [applicationInbox]="InformativeData?.applicationInbox"
+      [requestNumber]="InformativeData?.requestNumber"
+      translationPrefix="INFORMATIVE_MOD"></app-shared-decision-section>
+
+  </div>
+</div>

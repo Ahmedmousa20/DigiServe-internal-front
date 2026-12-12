@@ -1,0 +1,172 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'LOOKUP_TYPE.MANAGE_LOOKUPS' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div class="relative">
+            <label class="label" for="nationalityAr"> {{ 'LOOKUP_TYPE.NAME' | translate }}</label>
+            <input
+              placeholder=" {{ 'LOOKUP_TYPE.NAME' | translate }}"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.typeAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div class="relative">
+            <label class="label" for="nationalityAr">{{ 'LOOKUP_TYPE.NAME_EN' | translate }}</label>
+            <input
+              placeholder="{{ 'LOOKUP_TYPE.NAME_EN' | translate }}"
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.typeEn"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <div>
+            <label class="label" for="regionSelect">
+              {{ 'LOOKUP_TYPE.IS_ACTIVE' | translate }}
+            </label>
+            <div class="relative">
+              <p-select
+                [(ngModel)]="filterModel.isActive"
+                [options]="isActiveOptions"
+                optionValue="value"
+                optionLabel="label"
+                [showClear]="true"
+                class="w-full peer"
+                id="TERMSID_AR"
+                name="isActive"
+                placeholder="{{ 'COMMON.ACTIVATION_STATUS' | translate }}"
+              ></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button (click)="search(true)" class="btn black-btn">
+            {{ 'COMMON.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch(true)" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'COMMON.RESET_SEARCH' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6">
+      <div
+        class="flex items-start md:items-center justify-between justify-between flex-col md:flex-row gap-4 mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_RESULT' | translate }} “{{ paginationInfo.totalItems }}”
+        </h4>
+        <div class="flex justify-between items-center gap-4">
+          <button (click)="exportExcel('Lookup-Type.xlsx', true)" class="table-head-action-btn">
+            <img src="/assets/icons/excel.svg" alt="" />
+          </button>
+          <!-- <button class="btn green-btn" (click)="addOrEditModel()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12.75 4a.75.75 0 0 0-1.5 0v7.25H4a.75.75 0 0 0 0 1.5h7.25V20a.75.75 0 0 0 1.5 0v-7.25H20a.75.75 0 0 0 0-1.5h-7.25V4z"
+                fill="#fff"
+              />
+            </svg>
+
+            {{ 'LOOKUP_TYPE.ADD_NEW' | translate }}
+          </button> -->
+        </div>
+      </div>
+      @if (list && list.length > 0) {
+        <p-table [value]="list">
+          <ng-template #header>
+            <tr>
+              <th>{{ 'LOOKUP_TYPE.NAME' | translate }}</th>
+              <th>{{ 'LOOKUP_TYPE.NAME_EN' | translate }}</th>
+              <th>{{ 'LOOKUP_TYPE.IS_ACTIVE' | translate }}</th>
+              <th class="w-10">{{ 'LOOKUP_TYPE.CHOOSE' | translate }}</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-lookupType>
+            <tr>
+              <td>{{ lookupType.typeAr }}</td>
+              <td>{{ lookupType.typeEn }}</td>
+              <td>
+                <div class="flex justify-center items-center">
+                  <app-geniric-status-icon [value]="lookupType.isActive"></app-geniric-status-icon>
+                </div>
+              </td>
+
+              <td>
+                <div class="actions flex items-center gap-2">
+                  <!-- [routerLink]="['/lookup', lookupType.id]" -->
+                  <button
+                    (click)="navigateToSubType(lookupType.id, lookupType)"
+                    class="btn black-btn"
+                  >
+                    {{ 'LOOKUP_TYPE.SHOW_LIST' | translate }}
+                  </button>
+                  <button class="table-action-gray-btn" (click)="addOrEditModel(lookupType)">
+                    <img src="/assets/icons/edit-action.svg" alt="" />
+                  </button>
+                  <!-- <button class="delete-btn">
+                    <img src="/assets/icons/delete.svg" alt="" />
+                  </button> -->
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-[var(--color-gray-500)]">
+            {{ 'CITIES_PAGE.NO_DATA_TO_SHOW' | translate }}
+          </p>
+        </div>
+      }
+
+      @if (paginationInfo && list && list.length > 0) {
+        <p-paginator
+          (onPageChange)="onPageChange($event, true)"
+          [first]="first"
+          [rowsPerPageOptions]="[10, 20, 30]"
+          [rows]="rows"
+          [showCurrentPageReport]="false"
+          [totalRecords]="paginationInfo.totalItems"
+          class="mt-6"
+        />
+      }
+    </div>
+    <div class="actions mt-10">
+      <button (click)="backToHome()" class="btn gray-btn">{{ 'LOOKUP_TYPE.BACK_HOME' | translate }}</button>
+    </div>
+  </div>
+</div>

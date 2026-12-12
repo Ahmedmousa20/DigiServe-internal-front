@@ -1,0 +1,1228 @@
+<div class="details-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ titleKey | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <!-- REQUEST SUMMARY -->
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'WORKSHOP_MOD.SUMMARY_APPLICATION_NUMBER_LABEL' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ linkedAccount?.requestNumber || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'WORKSHOP_MOD.SUMMARY_REQUEST_TYPE_LABEL' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+          linkedAccount?.entityType
+          ? getPropretyArAndEnDynamic(linkedAccount?.entityType, 'name')
+          : '-'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'WORKSHOP_MOD.SUMMARY_APPLICANT_NAME_LABEL' | translate
+          }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2">
+          {{ getPropretyArAndEnDynamic(linkedAccount, 'name') || '-' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'WORKSHOP_MOD.SUMMARY_STATUS_LABEL' | translate
+          }}</span>
+        <div class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2">
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">
+            {{ getPropretyArAndEnDynamic(linkedAccount?.status, 'name') || '-' }}</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'WORKSHOP_MOD.SUMMARY_CREATION_DATE_LABEL' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ (linkedAccount?.creationDate | date: 'dd/MM/yyyy') || '-' }}
+        </h5>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <p-accordion class="flex flex-col gap-10" value="0">
+        <!-- ===================== COMPANIES (private sector / exhibition organizers) ===================== -->
+        @if (isCompanyAccount) {
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.BASIC_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.UNION_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.unionNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.COMPANY_TYPE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  localized(
+                  linkedAccount?.company?.activityCommercialType,
+                  linkedAccount?.company?.activityCommercialTypeAr
+                  )
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.COMPANY_NAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getLocalizedValue(linkedAccount?.company, 'name', 'nameAr') || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.POST_BOX' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.postNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.PHONE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  <bdi>{{ linkedAccount?.company?.phoneNumber || '-' }}</bdi>
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.ENTITY_EMAIL' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                  {{ linkedAccount?.company?.email || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.START_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ (linkedAccount?.company?.startLicanceDate | date: 'dd/MM/yyyy') || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.END_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  (linkedAccount?.company?.annualConfirmationDate | date: 'dd/MM/yyyy') || '-'
+                  }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.NATIONAL_ADDRESS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.BUILDING_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.buildingNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.DISTRICT' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  getLocalizedValue(linkedAccount?.company, 'regionName', 'regionNameAr') || '-'
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.STREET' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.street || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.CITY' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getLocalizedValue(linkedAccount?.company, 'city', 'cityAr') || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.SUB_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.additionalNumber || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        }
+
+        <!-- ===================== HOSTING VENUES ===================== -->
+        @if (isHostingVenue) {
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.BASIC_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.ESTABLISHMENT_OWNERSHIP' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueOwnershipName }}
+                </h5>
+              </div>
+              @if (!isGovernmentalVenue) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.UNIFIED_ENTITY_NUMBER_PRIVATE_ONLY' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterUnionNumber || '-' }}
+                </h5>
+              </div>
+              }
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.HEADQUARTERS_NAME_AR' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterNameAr || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.HEADQUARTERS_NAME_EN' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterNameEn || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.CEO_NAME' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  localized(
+                  venueData?.capabilitiesHeadquarterCEONameEn,
+                  venueData?.capabilitiesHeadquarterCEONameAr
+                  )
+                  }}
+                </h5>
+              </div>
+              @if (!isGovernmentalVenue) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.COMMERCIAL_REGISTER_SOURCE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterSourceOfCommercialLicense || '-' }}
+                </h5>
+              </div>
+              }
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.BUSINESS_ACTIVITY_TYPE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterCommercialActivityType || '-' }}
+                </h5>
+              </div>
+              @if (!isGovernmentalVenue) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.REGISTER_START_DATE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  (venueData?.capabilitiesHeadquarterIssueDate | date: 'dd/MM/yyyy') || '-'
+                  }}
+                </h5>
+              </div>
+              }
+              @if (!isGovernmentalVenue) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.REGISTER_END_DATE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ (venueData?.capabilitiesHeadquarterDueDate | date: 'dd/MM/yyyy') || '-' }}
+                </h5>
+              </div>
+              }
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.IDENTITY_NUMBER' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterSSN || '-' }}
+                </h5>
+              </div>
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.HOSTING_VENUE.PROMOTIONAL_NAME' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ venueData?.capabilitiesHeadquarterPromotionalName || '-' }}
+                </h5>
+              </div>
+
+              <!-- Venue data -->
+              <div class="md:col-span-2 lg:col-span-3">
+                <div class="flex items-center gap-2 mb-4">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'ENTITY_PROFILE.HOSTING_VENUE.VENUE_DATA' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.HOSTING_VENUE_TYPE' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{
+                      localized(
+                      venueData?.capabilitiesHeadquarterTypeName,
+                      venueData?.capabilitiesHeadquarterTypeNameAr
+                      )
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.ESTABLISHMENT_CLASSIFICATION' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{
+                      localized(
+                      venueData?.capabilitiesHeadquarterCategoryName,
+                      venueData?.capabilitiesHeadquarterCategoryNameAr
+                      )
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.SUB_CLASSIFICATION' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueSubCategoryName }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_AREA_SQM' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterTotalArea || '-' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.RECEPTION_AREA_SQM' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterTotalReceptionArea || '-' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.PARKING_SPACES_COUNT' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterNumberParkingSpaces || '-' }}
+                    </h5>
+                  </div>
+                  <div class="md:col-span-2 lg:col-span-3">
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_BRIEF_AR' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterBioAr || '-' }}
+                    </h5>
+                  </div>
+                  <div class="md:col-span-2 lg:col-span-3">
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_BRIEF_EN' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterBioEn || '-' }}
+                    </h5>
+                  </div>
+                  @if (venueData?.capabilitiesHeadquarterMarketingDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.MARKETING_ATTACHMENT_OPTIONAL' | translate
+                      }}</span>
+                    <app-attachment-one-file-preview class="block mt-2"
+                      [fileName]="venueData?.capabilitiesHeadquarterMarketingDocId"
+                      [fileUrl]="venueData?.capabilitiesHeadquarterMarketingDocId"
+                      [showView]="true"></app-attachment-one-file-preview>
+                  </div>
+                  }
+                  @if (venueData?.capabilitiesHeadquarterOwnershipCertificateDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.OWNERSHIP_CERTIFICATE_ATTACHMENT'
+                      | translate
+                      }}</span>
+                    <app-attachment-one-file-preview class="block mt-2"
+                      [fileName]="venueData?.capabilitiesHeadquarterOwnershipCertificateDocId"
+                      [fileUrl]="venueData?.capabilitiesHeadquarterOwnershipCertificateDocId"
+                      [showView]="true"></app-attachment-one-file-preview>
+                  </div>
+                  }
+                </div>
+              </div>
+
+              <!-- License data -->
+              <div class="md:col-span-2 lg:col-span-3">
+                <div class="flex items-center gap-2 mb-4">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'ENTITY_PROFILE.HOSTING_VENUE.LICENSE_DATA' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.BALADY_LICENSE_NUMBER' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterMyCountryLicenseNumber || '-' }}
+                    </h5>
+                  </div>
+                  @if (venueData?.capabilitiesHeadquarterMyCountryLicenseDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.BALADY_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                    <app-attachment-one-file-preview class="block mt-2"
+                      [fileName]="venueData?.capabilitiesHeadquarterMyCountryLicenseDocId"
+                      [fileUrl]="venueData?.capabilitiesHeadquarterMyCountryLicenseDocId"
+                      [showView]="true"></app-attachment-one-file-preview>
+                  </div>
+                  }
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.SAFETY_LICENSE_NUMBER' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterSafetyLicenseNumber || '-' }}
+                    </h5>
+                  </div>
+                  @if (venueData?.capabilitiesHeadquarterSafetyLicenseDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.SAFETY_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                    <app-attachment-one-file-preview class="block mt-2"
+                      [fileName]="venueData?.capabilitiesHeadquarterSafetyLicenseDocId"
+                      [fileUrl]="venueData?.capabilitiesHeadquarterSafetyLicenseDocId"
+                      [showView]="true"></app-attachment-one-file-preview>
+                  </div>
+                  }
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_NUMBER' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterTouristLicenseNumber || '-' }}
+                    </h5>
+                  </div>
+                  @if (venueData?.capabilitiesHeadquarterTouristLicenseDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_ATTACHMENT' | translate
+                      }}</span>
+                    <app-attachment-one-file-preview class="block mt-2"
+                      [fileName]="venueData?.capabilitiesHeadquarterTouristLicenseDocId"
+                      [fileUrl]="venueData?.capabilitiesHeadquarterTouristLicenseDocId"
+                      [showView]="true"></app-attachment-one-file-preview>
+                  </div>
+                  }
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.TOURISM_LICENSE_EXPIRY_DATE' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{
+                      (venueData?.capabilitiesHeadquarterTourismDueDate | date: 'dd/MM/yyyy') ||
+                      '-'
+                      }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_HOTEL_AREA' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterTotalRantedArea || '-' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.ROOMS_COUNT' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterRoomsCount || '-' }}
+                    </h5>
+                  </div>
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">{{
+                      'ENTITY_PROFILE.HOSTING_VENUE.STARS_COUNT' | translate
+                      }}</span>
+                    <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                      {{ venueData?.capabilitiesHeadquarterStarsCount || '-' }}
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.HOSTING_VENUE.HEADQUARTERS_ADDRESS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.BUILDING_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ addressData?.buildingNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.POSTAL_CODE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ addressData?.postNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.DISTRICT' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ localized(addressData?.regionName, addressData?.regionNameAr) }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.STREET' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ addressData?.street || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.CITY' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ localized(addressData?.city, addressData?.cityAr) }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.SUB_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ addressData?.subNumber || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.COMPANY.SHORT_ADDRESS' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ addressData?.shortAddress || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.HOSTING_VENUE.HALLS_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <p-table [value]="venueHalls">
+                <ng-template #header>
+                  <tr>
+                    <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.HALL_NAME_AR' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.HALL_NAME_EN' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.SUB_CLASSIFICATION' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.TOTAL_AREA' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.HOSTING_VENUE.CAPACITY_PEOPLE' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.COMMON.OPTIONS' | translate }}</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-hall>
+                  <tr>
+                    <td>{{ hall?.nameAr || '-' }}</td>
+                    <td>{{ hall?.nameEn || '-' }}</td>
+                    <td>{{ hallSubCategoryName(hall) }}</td>
+                    <td>{{ hall?.totalArea ?? '-' }}</td>
+                    <td>{{ hall?.capacity || '-' }}</td>
+                    <td class="w-[36px]">
+                      <div class="actions flex gap-2">
+                        <button class="table-action-gray-btn !min-w-[140px]"
+                          (click)="openHallImages(hall?.hallGalleries)">
+                          <img src="assets/icons/view-action.svg"
+                            [attr.alt]="'ENTITY_PROFILE.COMMON.VIEW' | translate" />
+                          {{ 'ENTITY_PROFILE.HOSTING_VENUE.VIEW_HALL_IMAGES' | translate }}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template #emptymessage>
+                  <tr>
+                    <td colspan="6" class="text-center">
+                      {{ 'ENTITY_PROFILE.HOSTING_VENUE.NO_HALLS' | translate }}
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        }
+
+        <!-- ===================== SPEAKERS ===================== -->
+        @if (isSpeaker) {
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.BASIC_INFORMATION' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.FULL_NAME_AR' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerFullNameAr || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.FULL_NAME_EN' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerFullNameEn || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.NATIONAL_ID_OR_RESIDENCE_OR_NATIONAL_NUMBER' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerSSN || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.BIRTH_DATE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ (speakerData?.speakerBirthDate | date: 'dd/MM/yyyy') || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.NATIONALITY' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  localized(speakerData?.speakerNationality, speakerData?.speakerNationalityAr)
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.GENDER' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  localized(speakerData?.speakerGenderName, speakerData?.speakerGenderNameAr)
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.MOBILE_NUMBER' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  <bdi>{{ speakerData?.speakerPhone || '-' }}</bdi>
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.EMAIL' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                  {{ speakerData?.speakerEmail || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.REGION' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ localized(speakerData?.speakerRegion, speakerData?.speakerRegionAr) }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.CITY' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ localized(speakerData?.speakerCity, speakerData?.speakerCityAr) }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.COUNTRY_OF_RESIDENCE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                  {{
+                  localized(
+                  speakerData?.speakerCountryOfResidence,
+                  speakerData?.speakerCountryOfResidenceAr
+                  )
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.COUNTRY_CODE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerCountryCode || '-' }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.EDUCATION_LEVEL' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  localized(
+                  speakerData?.speakerEducationLevel,
+                  speakerData?.speakerEducationLevelAr
+                  )
+                  }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.SPECIALITY' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerSpeciality || '-' }}
+                </h5>
+              </div>
+              @if (speakerData?.speakerPersonalPhotoId) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.PERSONAL_PHOTO' | translate
+                  }}</span>
+                <app-attachment-one-file-preview class="block mt-2" [fileName]="speakerData?.speakerPersonalPhotoId"
+                  [fileUrl]="speakerData?.speakerPersonalPhotoId" [showView]="true"></app-attachment-one-file-preview>
+              </div>
+              }
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.BIO' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ speakerData?.speakerBio || '-' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.SPEAKER.REQUIRED_DOCUMENTS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              @if (speakerData?.speakerLicenseDocId) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.SPEAKER.LICENSE_DOCUMENT' | translate
+                  }}</span>
+                <app-attachment-one-file-preview class="block mt-2" [fileName]="speakerData?.speakerLicenseDocId"
+                  [fileUrl]="speakerData?.speakerLicenseDocId" [showView]="true"></app-attachment-one-file-preview>
+              </div>
+              } @else {
+              <h5 class="text-[var(--color-onyx)] font-semibold">
+                {{ 'ENTITY_PROFILE.SPEAKER.NO_DOCUMENTS_ATTACHED' | translate }}
+              </h5>
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <div class="mb-6">
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_QUESTION' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  speakerPastEvents.length
+                  ? ('COMMON.YES' | translate)
+                  : ('COMMON.NO' | translate)
+                  }}
+                </h5>
+              </div>
+              <div class="flex items-center gap-2 mb-4">
+                <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                  {{ 'ENTITY_PROFILE.SPEAKER.PAST_EVENTS_TABLE_TITLE' | translate }}
+                </h2>
+                <div class="flex-1 border-b border-gray-300"></div>
+              </div>
+              <p-table [value]="speakerPastEvents">
+                <ng-template #header>
+                  <tr>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.SECTION' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.GROUP' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.CATEGORY' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_NAME' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_TYPE' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_COUNTRY' | translate }}</th>
+                    <th>{{ 'ENTITY_PROFILE.SPEAKER.EVENT_DATE' | translate }}</th>
+                  </tr>
+                </ng-template>
+                <ng-template #body let-event>
+                  <tr>
+                    <td>{{ localized(event?.economicSectionEn, event?.economicSectionAr) }}</td>
+                    <td>
+                      {{ localized(event?.classificationGroupEn, event?.classificationGroupAr) }}
+                    </td>
+                    <td>{{ localized(event?.categoryEn, event?.categoryAr) }}</td>
+                    <td>{{ event?.name || '-' }}</td>
+                    <td>{{ localized(event?.serviceEn, event?.serviceAr) }}</td>
+                    <td>{{ localized(event?.countryEn, event?.countryAr) }}</td>
+                    <td>{{ (event?.issueDate | date: 'dd/MM/yyyy') || '-' }}</td>
+                  </tr>
+                </ng-template>
+                <ng-template #emptymessage>
+                  <tr>
+                    <td colspan="7" class="text-center">
+                      {{ 'ENTITY_PROFILE.SPEAKER.NO_PAST_EVENTS' | translate }}
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        }
+
+        <!-- ===================== GOVERNMENTAL ORGANIZATIONS ===================== -->
+        @if (isGovernmental) {
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.GOVERNMENT.REGISTRATION_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <div class="flex items-center gap-2 mb-4">
+                <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                  {{ 'ENTITY_PROFILE.GOVERNMENT.BASIC_INFORMATION' | translate }}
+                </h2>
+                <div class="flex-1 border-b border-gray-300"></div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_CATEGORY' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.organizationCategory || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_NAME' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.name || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.PHONE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    <bdi>{{ governmentData?.phone || '-' }}</bdi>
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.FAX' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.faxCode || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.WEBSITE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                    {{ governmentData?.websiteUrl || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.EMAIL' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                    {{ linkedAccount?.email || '-' }}
+                  </h5>
+                </div>
+                @if (governmentData?.authorizationLetterAttachmentDocId) {
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ACCOUNTS.AUTHORIZATION_ATTACHMENT' | translate
+                    }}</span>
+                  <app-attachment-one-file-preview class="block mt-2"
+                    [fileName]="governmentData?.authorizationLetterAttachmentDocId"
+                    [fileUrl]="governmentData?.authorizationLetterAttachmentDocId"
+                    [showView]="true"></app-attachment-one-file-preview>
+                </div>
+                }
+              </div>
+
+              <div class="flex items-center gap-2 mb-4 mt-6">
+                <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                  {{ 'ENTITY_PROFILE.GOVERNMENT.NATIONAL_ADDRESS' | translate }}
+                </h2>
+                <div class="flex-1 border-b border-gray-300"></div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.BUILDING_NUMBER' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.buildingNumber || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.POSTAL_CODE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.mailboxCode || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.DISTRICT' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.destrict || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.STREET' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.street || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.CITY' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.city || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.SUB_NUMBER' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.subNumber || '-' }}
+                  </h5>
+                </div>
+                <div class="md:col-span-2 lg:col-span-3">
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.SHORT_ADDRESS' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ governmentData?.shortAddress || '-' }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        }
+
+        <!-- ===== PROFESSIONAL ASSOCIATIONS / CHARITIES / TRAINING CENTERS ===== -->
+        @if (organizationAccountKey) {
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.BASIC_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="md:col-span-2 lg:col-span-3">
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNTS.ACCOUNT_TYPE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{
+                  linkedAccount?.entityType
+                  ? getPropretyArAndEnDynamic(linkedAccount?.entityType, 'name')
+                  : '-'
+                  }}
+                </h5>
+              </div>
+              @for (field of organizationBasicFields; track field.key) {
+              @if (field.type === 'attachment') {
+              @if (getOrganizationFieldValue(field)) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ field.label | translate }}
+                </span>
+                <app-attachment-one-file-preview class="block mt-2" [fileName]="getOrganizationFieldValue(field)"
+                  [fileUrl]="getOrganizationFieldValue(field)" [showView]="true"></app-attachment-one-file-preview>
+              </div>
+              }
+              } @else {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ field.label | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  @if (field.type === 'date') {
+                  {{ (getOrganizationFieldValue(field) | date: 'dd/MM/yyyy') || '-' }}
+                  } @else {
+                  {{ getOrganizationFieldValue(field) || '-' }}
+                  }
+                </h5>
+              </div>
+              }
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.ADDRESS_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              @for (field of organizationAddressFields; track field.key) {
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ field.label | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getOrganizationFieldValue(field) || '-' }}
+                </h5>
+              </div>
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+        }
+
+        <!-- ===================== COMMON: ACCOUNT INFO ===================== -->
+        <p-accordion-panel value="10">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.ACCOUNT_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <header>
+                <h2 class="text-sm text-[var(--color-slate-light)] mb-2">
+                  {{ 'ACCOUNT_DETAILS.ACCOUNT_SECTION' | translate }}
+                </h2>
+              </header>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.MANAGER_NAME' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ getLocalizedValue(linkedAccount, 'name', 'nameAr') || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.Phone_Number' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    <bdi>{{ linkedAccount?.phoneNumber || '-' }}</bdi>
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.MANAGER_EMAIL' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                    {{ profileData?.headerData?.email || '-' }}
+                  </h5>
+                </div>
+              </div>
+
+              @if (isCompanyAccount) {
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.COMPANY_NAME' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ getLocalizedValue(linkedAccount?.company, 'name', 'nameAr') || '-' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.ENTITY_EMAIL' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2 truncate">
+                    {{ linkedAccount?.company?.email || '-' }}
+                  </h5>
+                </div>
+              </div>
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- ===================== COMMON: ASSIGNED PERMISSIONS ===================== -->
+        <p-accordion-panel value="11">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNTS.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              @if (availableServices.length) {
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                @for (service of availableServices; track $index) {
+                <li>{{ localized(service?.name, service?.nameAr) }}</li>
+                }
+              </ul>
+              } @else {
+              <h5 class="text-[var(--color-onyx)] font-semibold">
+                {{ 'ENTITY_PROFILE.COMMON.NO_ASSIGNED_PERMISSIONS' | translate }}
+              </h5>
+              }
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- ===================== COMMON: INVOICE ===================== -->
+        <p-accordion-panel value="12">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.PAYMENT_INVOICE_DETAILS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <app-pill-payment-tab [invoice]="invoice"></app-pill-payment-tab>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+
+    <button class="btn gray-btn" (click)="goBack()">
+      {{ 'ACCOUNT_DETAILS.BACK_TO_MANAGEMENT' | translate }}
+    </button>
+  </div>
+</div>

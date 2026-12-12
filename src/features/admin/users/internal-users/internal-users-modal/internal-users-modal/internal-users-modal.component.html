@@ -1,0 +1,212 @@
+<div class="modal-container">
+  <div class="p-6">
+    <form [formGroup]="form">
+      <button class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+      <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+        {{ 'INTERNAL_USER.USER_DETAILS' | translate }}
+      </h3>
+      <div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.NATIONAL_ID' | translate }}
+              </label>
+              <input pInputText class="peer" type="text" placeholder=" {{ 'USER_MANAGEMENT.NATIONAL_ID' | translate }}"
+                fluid="true" formControlName="nationalId" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="nationalIdControl"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.USER_NAME_AR' | translate }}
+              </label>
+              <input pInputText class="peer" type="text" placeholder="{{ 'USER_MANAGEMENT.USER_NAME_AR' | translate }}"
+                fluid="true" formControlName="fullNameAr" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="fullNameArControl"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.USER_NAME_EN' | translate }}
+              </label>
+              <input pInputText class="peer" type="text" placeholder="{{ 'USER_MANAGEMENT.USER_NAME_EN' | translate }}"
+                fluid="true" formControlName="fullNameEn" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="fullNameEnControl"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.EMAIL' | translate }}
+              </label>
+              <input pInputText class="peer" type="email" placeholder="{{ 'USER_MANAGEMENT.EMAIL' | translate }}"
+                fluid="true" formControlName="email" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="emailControl"></app-validation-messages>
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.EMAIL_CONFIRMATION' | translate }}
+              </label>
+              <input pInputText class="peer" type="email"
+                placeholder="{{ 'USER_MANAGEMENT.EMAIL_CONFIRMATION' | translate }}" fluid="true"
+                formControlName="confirmEmail" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="confirmEmailControl"></app-validation-messages>
+            @if (form.hasError('emailMismatch') && confirmEmailControl.touched) {
+            <div class="text-[#b42318] text-sm mb-4">
+              {{ 'USER_MANAGEMENT.EMAIL_MISMATCH' | translate }}
+            </div>
+            }
+          </div>
+          <div>
+            <div class="relative w-full">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.PHONE_NUMBER' | translate }}
+              </label>
+              <input pInputText class="peer" type="text" placeholder="{{ 'USER_MANAGEMENT.PHONE_NUMBER' | translate }}"
+                fluid="true" formControlName="phoneNumber" />
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"></span>
+            </div>
+            <app-validation-messages [control]="phoneNumberControl"></app-validation-messages>
+          </div>
+          <div>
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.DEPARTMENT' | translate }}
+              </label>
+              <div class="relative peer">
+                <p-select formControlName="fkDepartmentId" [options]="departments"
+                  [optionLabel]="isArabic() ? 'lookupAr' : 'lookupEn'" optionValue="id"
+                  placeholder="{{ 'USER_MANAGEMENT.DEPARTMENT' | translate }}" class="w-full peer">
+                </p-select>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+              <app-validation-messages [control]="fkDepartmentIdControl"></app-validation-messages>
+            </div>
+          </div>
+          <div>
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.JOB' | translate }}
+              </label>
+              <div class="relative peer">
+                <p-select formControlName="fkJobId" [options]="jobs"
+                  [optionLabel]="isArabic() ? 'lookupAr' : 'lookupEn'" optionValue="id"
+                  placeholder="{{ 'USER_MANAGEMENT.JOB' | translate }}" class="w-full peer">
+                </p-select>
+
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+              </div>
+            </div>
+            <app-validation-messages [control]="fkJobIdControl"></app-validation-messages>
+          </div>
+
+          <div>
+            <div class="relative w-full group">
+              <label for="" class="text-sm font-normal text-[var(--color-onyx)] block mb-2">
+                <span class="text-[var(--color-crimson)] font-[600]">*</span>
+                {{ 'USER_MANAGEMENT.ROLE' | translate }}
+              </label>
+              <p-multiselect [options]="roles" [optionLabel]="roleLabel()" optionValue="id"
+                placeholder="{{ 'USER_MANAGEMENT.CHOOSE_ROLE' | translate }}" [showClear]="true" [filter]="true"
+                filterPlaceHolder="{{ 'COMMON.SEARCH' | translate }}"
+                emptyFilterMessage="{{ 'COMMON.NO_RESULT' | translate }}" emptyMessage="لا توجد خيارات"
+                selectedItemsLabel="{{ 'COMMON.CHOOSEN_ELEMENTS' | translate }}" class="w-full peer"
+                [(ngModel)]="model.rolesToUser" formControlName="rolesToUser"
+                (ngModelChange)="onRolesModelChange($event)">
+              </p-multiselect>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-[0.7px] bg-[var(--bg-black)] transition-all duration-500 group-focus-within:left-0 group-focus-within:w-full"></span>
+            </div>
+            <app-validation-messages [control]="rolesToUserControl"></app-validation-messages>
+          </div>
+          <div>
+            <div>
+              <label class="label" for="regionSelect">
+                {{ 'COMMON.ACTIVATION_STATUS' | translate }}
+              </label>
+            </div>
+            <div class="relative flex space-x-2">
+              <input type="checkbox" id="status"
+                class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-deep-emerald)] checked:border-transparent focus:outline-none peer"
+                formControlName="isActive" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round"
+                class="absolute start-1 top-1 w-4 h-4 text-[var(--color-white)] pointer-events-none scale-0 peer-checked:scale-100 transition-transform">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+
+              <div>
+                <label for="status" class="text-[var(--color-charcoal)] font-semibold cursor-pointer">
+                  {{ 'COMMON.ACTIVE' | translate }}
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div>
+      @if (selectedRoles.length > 0) {
+      <header>
+        <div class="flex items-center gap-2 mb-2 mt-4">
+          <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+            {{ 'USER_MANAGEMENT.ASSIGNED_PERMISSIONS' | translate }}
+          </h2>
+          <div class="flex-1 border-b border-gray-300"></div>
+        </div>
+      </header>
+      }
+      <div class="mt-2 flex flex-wrap gap-2">
+        @for (item of selectedRoles; track $index) {
+        <div class="bg-[#f3f4f6] py-2 px-3 rounded-full text-[#161616] font-semibold w-fit flex items-center gap-2">
+          <span>{{ isArabic() ? item.roleNameAr : item.roleName }}</span>
+
+          <button type="button" (click)="removeRole(item)">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M3.352 3.352c.22-.22.576-.22.796 0L9 8.205l4.852-4.853a.562.562 0 1 1 .796.796L9.795 9l4.853 4.852a.562.562 0 1 1-.796.796L9 9.795l-4.852 4.853a.562.562 0 1 1-.796-.796L8.205 9 3.351 4.148a.563.563 0 0 1 0-.796z"
+                fill="#161616" />
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button class="btn cancel-btn" (click)="close()">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button class="btn green-btn" (click)="save$.next()">{{ 'COMMON.ADD' | translate }}</button>
+    </div>
+  </div>
+</div>

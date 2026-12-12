@@ -1,0 +1,236 @@
+<div class="details-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'ACCOUNT_DETAILS.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div class="mb-10">
+      <p-accordion class="flex flex-col gap-10" value="0">
+        <!-- BASIC INFO -->
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.BASIC_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.UNION_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.unionNumber }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.COMPANY_TYPE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  <!-- {{ getLocalizedValue(userProfile?.linkedAccount?.company, 'activityCommercialType', 'activityCommercialTypeAr') }} -->
+                  {{ linkedAccount?.company?.activityCommercialTypeAr }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.COMPANY_NAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getLocalizedValue(linkedAccount?.company, 'name', 'nameAr') }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.POST_BOX' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.postNumber }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.PHONE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.phoneNumber }}
+                </h5>
+              </div>
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.EMAIL' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.email }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.START_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.startLicanceDate | date: 'dd/MM/yyyy' }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.END_DATE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.annualConfirmationDate | date: 'dd/MM/yyyy' }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- NATIONAL ADDRESS -->
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.NATIONAL_ADDRESS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div
+              class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.BUILDING_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.buildingNumber }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.DISTRICT' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getLocalizedValue(linkedAccount?.company, 'regionName', 'regionNameAr') }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.STREET' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.street }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.CITY' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ getLocalizedValue(linkedAccount?.company, 'city', 'cityAr') }}
+                </h5>
+              </div>
+
+              <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                  {{ 'ACCOUNT_DETAILS.ADDITIONAL_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                  {{ linkedAccount?.company?.additionalNumber }}
+                </h5>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+
+        <!-- ACCOUNT INFO -->
+        <p-accordion-panel value="2">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ACCOUNT_DETAILS.ACCOUNT_INFO' | translate }}
+            </h4>
+          </p-accordion-header>
+
+          <p-accordion-content>
+            <div class="bg-[var(--bg-soft-gray)] p-4">
+              <header>
+                <h2 class="text-sm text-[var(--color-slate-light)] mb-2">
+                  {{ 'ACCOUNT_DETAILS.ACCOUNT_SECTION' | translate }}
+                </h2>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.MANAGER_NAME' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ getLocalizedValue(linkedAccount, 'name', 'nameAr') }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.MANAGER_PHONE' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ linkedAccount?.phoneNumber }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.MANAGER_EMAIL' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ linkedAccount?.email }}
+                  </h5>
+                </div>
+              </div>
+
+              <!-- <header class="mt-6">
+                <h2 class="text-sm text-[var(--color-slate-light)] mb-2">
+                  {{ 'ACCOUNT_DETAILS.ENTITY_EMAIL' | translate }}
+                </h2>
+              </header> -->
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.COMPANY_NAME' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ getLocalizedValue(linkedAccount?.company, 'name', 'nameAr') }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_DETAILS.ENTITY_EMAIL' | translate }}
+                  </span>
+                  <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                    {{ linkedAccount?.company?.email }}
+                  </h5>
+                </div>
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+
+    <button class="btn gray-btn" (click)="goBack()">
+      {{ 'ACCOUNT_DETAILS.BACK_TO_MANAGEMENT' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+// Modal styles
+.modal-container {
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-white);
+  border-radius: 12px;
+
+  &::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+
+  &::-webkit-scrollbar-track {
+    border-radius: 0 12px 12px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+  }
+
+  button {
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  ::ng-deep {
+    .p-tablist-tab-list {
+      margin-top: 24px;
+      background-color: transparent;
+    }
+
+    .p-tabpanels {
+      padding: 0;
+      background-color: transparent;
+    }
+  }
+}
+
+/* حالات الطلب */
+/* Blue - Under Processing */
+.badge-blue {
+  background: #e8f1ff;
+  color: #1d4ed8;
+}
+.dot-blue {
+  background: #1d4ed8;
+}
+
+/* Orange - Pending requirements / invoice */
+.badge-orange {
+  background: #fffaeb;
+  color: #93370d;
+}
+.dot-orange {
+  background: #93370d;
+}
+
+/* Green - Success */
+.badge-green {
+  background: #ecfdf3;
+  color: #085d3a;
+}
+.dot-green {
+  background: #085d3a;
+}
+
+/* Red - Rejected */
+.badge-red {
+  background: #fef3f2;
+  color: #912018;
+}
+.dot-red {
+  background: #912018;
+}
+
+/* Gray - Default */
+.badge-gray {
+  background: #f9fafb;
+  color: #1f2a37;
+}
+.dot-gray {
+  background: #1f2a37;
+}
+
+.actions {
+  .btn {
+    &.cancel-btn {
+      background-color: var(--bg-gray);
+      color: var(--color-onyx);
+
+      &:hover {
+        background-color: var(--bg-gray-dark);
+      }
+    }
+  }
+}

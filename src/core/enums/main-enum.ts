@@ -1,0 +1,10 @@
+export enum MAIN_ENUM {
+    GENGER = 1,
+    MARITAL_STATUS = 2,
+    FEEDBACK_PAGE = 3,
+}
+
+export enum FEEDBACK_TYPE {
+    POSITIVE_FEEDBACK = 4,
+    NEGATIVE_FEEDBACK = 5
+}

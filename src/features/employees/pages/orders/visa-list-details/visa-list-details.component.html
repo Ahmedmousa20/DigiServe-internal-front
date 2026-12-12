@@ -1,0 +1,200 @@
+<div class="edit-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)] mt-4">
+      {{ 'COMMON.requestDetails' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div class="bg-[#0b4d34] rounded-2xl p-4 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-4 mb-6">
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.REQUEST_NUMBER' |
+          translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.applicationNumber ?? '—' }}</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.REQUEST_TYPE' |
+          translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.getServiceName() ?? '—' }}</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{
+          'VISA_DETAILS.REQUESTING_ENTITY' | translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.entityName() ?? '—' }}</h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-2">{{ 'VISA_DETAILS.REQUEST_STATUS' |
+          translate }}</span>
+        <div class="badge inline-flex w-fit badge-orange">
+          <span class="w-[10px] h-[10px] rounded-full dot-orange"></span>
+          <span class="font-semibold">{{ visa?.statusName() ?? '—' }}</span>
+        </div>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.CREATION_DATE' |
+          translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.creationDate | date :
+          'dd/MM/yyyy' }}</h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{
+          'VISA_DETAILS.LICENSING_OFFICER' | translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.employeeName() ?? '—' }}</h5>
+      </div>
+    </div>
+
+    <section class="bg-[#1f2a37] rounded-2xl p-4 sm:p-8 my-6">
+      <header>
+        <h3 class="text-white mb-8 font-semibold text-lg">
+          {{ 'VISA_DETAILS.BASIC_REQUEST_SUMMARY' | translate }}
+        </h3>
+      </header>
+      <article class="grid grid-cols-1 md:grid-cols-3 gap-y-8 gap-x-4">
+        <!-- Row 1 -->
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.EVENT_NUMBER'
+            | translate }}</span>
+          <h5 class="text-[#88d8ad] text-base font-semibold">{{ visa?.parentApplicationNumber ?? '—' }}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.REQUEST_TYPE'
+            | translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.getServiceName() ?? '—' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{
+            'VISA_DETAILS.UNIFIED_FACILITY_NUMBER' | translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{
+            visa?.baseRequest?.unifiedNumber ?? '—' }}</h5>
+        </div>
+
+        <!-- Row 2 -->
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.ARABIC_NAME'
+            | translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.parentInbox?.nameAr ??
+            '—' }}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.ENGLISH_NAME'
+            | translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.parentInbox?.nameEn ??
+            '—' }}</h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.START_DATE' |
+            translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.parentIssueDateGregorian |
+            date : 'dd/MM/yyyy' }}</h5>
+        </div>
+
+        <!-- Row 3 -->
+        <div>
+          <span class="text-[var(--color-white)] text-sm opacity-80 block mb-1">{{ 'VISA_DETAILS.END_DATE' |
+            translate }}</span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold">{{ visa?.parentIssueDateGregorian |
+            date : 'dd/MM/yyyy' }}</h5>
+        </div>
+      </article>
+    </section>
+
+
+    <div class="mb-6">
+
+      <p-tabs [(value)]="tabValue" class="mt-6">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'VISA_DETAILS.REQUEST_DETAILS' | translate }}</p-tab>
+          <p-tab value="1">{{ 'VISA_DETAILS.DECISION_LOG' | translate }}</p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <p-accordion [value]="['0', '2']" [multiple]="true" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'VISA_DETAILS.REQUEST_DETAILS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'VISA_DETAILS.MOFA_REQUEST_NUMBER' | translate }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{
+                          visa?.visaAttestationReadModel?.ministryOfForeignAffairsRequestNumber
+                          ?? '—' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">{{
+                          'VISA_DETAILS.VISAS_COUNT' | translate }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ visa?.visaAttestationReadModel?.visasCount ?? '—' }}
+                        </h5>
+                      </div>
+
+                      <div class="md:col-span-2">
+                        <span class="text-[var(--color-smoke)] text-sm">{{ 'VISA_DETAILS.NOTES'
+                          | translate }}</span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ visa?.visaAttestationReadModel?.notes ?? '—' }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'VISA_DETAILS.DECLARATIONS_AND_APPROVALS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-exhibition-decision-and-agreement
+                    [data]="visa?.visaAttestationReadModel"></app-exhibition-decision-and-agreement>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'VISA_DETAILS.LATEST_DECISIONS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-latest-request-decisions
+                    [requestNumber]="visa?.visaAttestationReadModel?.requestNumber"></app-latest-request-decisions>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <app-decision-log-tab [logs]="visa?.visaAttestationReadModel?.requestActionLogs"></app-decision-log-tab>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <app-shared-decision-section [isVisible]="true" [showPickButton]="false" [showBackButton]="false" [applicationInbox]="visa?.inbox"
+      [requestNumber]="visa?.inbox?.requestNumber" translationPrefix="INFORMATIVE_MOD"></app-shared-decision-section>
+
+    <div class="actions flex justify-between items-center">
+      <button [routerLink]="['/pending-list-container']" class="btn gray-btn">
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+      <div class="flex gap-1">
+        <app-pick-button [showAssign]="false" [applicationInbox]="visa?.inbox"></app-pick-button>
+      </div>
+    </div>
+  </div>
+</div>

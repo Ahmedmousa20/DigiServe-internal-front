@@ -1,0 +1,106 @@
+<div [dir]="direction">
+  <div class="p-6">
+    <button (click)="close()" class="block ms-auto">
+      <i class="pi pi-times close-popup"></i>
+    </button>
+    <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl mt-2">
+      {{
+        (isCreateMode
+          ? 'ECONOMIC_SECTION_PAGE.ADD_NEW_SECTION'
+          : 'ECONOMIC_SECTION_PAGE.EDIT_SECTION'
+        ) | translate
+      }}
+    </h3>
+
+    <form [formGroup]="form" class="">
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <label class="label" for="holidayAr-popup">{{
+            'ECONOMIC_SECTION_PAGE.NAME_AR' | translate
+          }}</label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              formControlName="nameAr"
+              id="holidayAr-popup"
+              pInputText
+              placeholder="{{ 'ECONOMIC_SECTION_PAGE.NAME_AR' | translate }}"
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="nameArControl"></app-validation-messages>
+        </div>
+        <div>
+          <label class="label" for="nameEn">{{
+            'ECONOMIC_SECTION_PAGE.NAME_EN' | translate
+          }}</label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              formControlName="nameEn"
+              id="nameEn"
+              pInputText
+              placeholder="{{ 'ECONOMIC_SECTION_PAGE.NAME_EN' | translate }}"
+              type="text"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="nameEnControl"></app-validation-messages>
+        </div>
+
+        <div class="relative w-full">
+          <label class="label" for="regionSelect"
+            >{{ 'ECONOMIC_SECTION_PAGE.TERMS_AND_CONDITIONS' | translate }}
+          </label>
+          <textarea
+            class="h-24 block overflow-auto mt-4 w-full rounded border border-[var(--border-smoke)] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+            cols="30"
+            pTextarea
+            formControlName="terms"
+            placeholder="{{ 'ECONOMIC_SECTION_PAGE.TERMS_AND_CONDITIONS' | translate }}"
+            rows="5"
+          ></textarea>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus:left-0 peer-focus:w-full"
+          ></span>
+        </div>
+      </div>
+      <div class="pt-3 mt-6 border-t border-[var(--border-silver)] flex flex-col gap-3">
+        <label class="flex items-center space-x-2 mb-4 cursor-pointer relative">
+          <input
+            type="checkbox"
+            formControlName="isActive"
+            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-forest-green)] checked:border-transparent focus:outline-none peer"
+          />
+          <svg
+            class="absolute start-1 top-1 w-4 h-4 text-white pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="text-base font-medium text-[#1f2a37]">
+            {{ 'COMMON.ACTIVE' | translate }}
+          </span>
+        </label>
+      </div>
+      <div class="actions mt-6 flex items-center justify-end gap-4">
+        <button (click)="close()" class="btn gray-btn">{{ 'COMMON.CANCEL' | translate }}</button>
+        <button (click)="save$.next()" class="btn green-btn">
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

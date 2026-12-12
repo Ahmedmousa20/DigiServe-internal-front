@@ -1,0 +1,103 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "sourceMap": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "useDefineForClassFields": false,
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
+    "paths": {
+      "@/models/*": [
+        "./src/shared/models/*"
+      ],
+      "@/inits/*": [
+        "./src/core/inits"
+      ],
+      "@/abstracts/*": [
+        "./src/core/abstracts/*"
+      ],
+      "@/animations/*": [
+        "./src/core/animations/*"
+      ],
+      "@/components/*": [
+        "./src/shared/components/*"
+      ],
+      "@/configs/*": [
+        "./src/core/app-configs/*"
+      ],
+      "@/constants/*": [
+        "./src/core/constants/*"
+      ],
+      "@/contracts/*": [
+        "./src/core/contracts/*"
+      ],
+      "@/control-value-accessors/*": [
+        "./src/core/control-value-accessors/*"
+      ],
+      "@/enums/*": [
+        "./src/core/enums/*"
+      ],
+      "@/guards/*": [
+        "./src/core/guards/*"
+      ],
+      "@/http-contexts/*": [
+        "./src/core/http-contexts/*"
+      ],
+      "@/http-interceptors/*": [
+        "./src/interceptors/http-interceptors/*"
+      ],
+      "@/mixins/*": [
+        "./src/core/mixins/*"
+      ],
+      "@/model-interceptors/*": [
+        "./src/interceptors/model-interceptors/*"
+      ],
+      "@/pipes/*": [
+        "./src/shared/pipes/*"
+      ],
+      "@/resolvers/*": [
+        "./src/core/resolvers/*"
+      ],
+      "@/routes/*": [
+        "./src/core/routes/*"
+      ],
+      "@/services/*": [
+        "./src/services/*"
+      ],
+      "@/types/*": [
+        "./src/core/types/*"
+      ],
+      "@/utils/*": [
+        "./src/core/utils/*"
+      ],
+      "@/validators/*": [
+        "./src/shared/validators/*"
+      ],
+      "@/features/*": [
+        "./src/features/*"
+      ]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

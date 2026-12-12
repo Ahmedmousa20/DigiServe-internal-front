@@ -1,0 +1,101 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <!-- <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl">تعديل القائمة المرجعية</h3> -->
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+  {{ (isCreateMode ? 'LOOKUP_TYPE.ADD_LOOKUP' : 'LOOKUP_TYPE.UPDATE_LOOKUP') | translate }}
+    </h3>
+    <form [formGroup]="form">
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <label class="label" for="shiftName"> {{ 'LOOKUP_TYPE.NAME' | translate }}</label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              placeholder=" {{ 'LOOKUP_TYPE.NAME' | translate }}"
+              type="text"
+              formControlName="typeAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="TypeArControl"></app-validation-messages>
+
+          <!-- <span class="validation-message">هذا الحقل مطلوب</span> -->
+        </div>
+        <div>
+          <label class="label" for="shiftName"> {{ 'LOOKUP_TYPE.NAME_EN' | translate }}</label>
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              placeholder="{{ 'LOOKUP_TYPE.NAME_EN' | translate }}"
+              type="text"
+              formControlName="typeEn"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="TypeEnControl"></app-validation-messages>
+          <!-- <span class="validation-message">هذا الحقل مطلوب</span> -->
+        </div>
+      </div>
+      <div class="pt-3 mt-6 border-t border-[var(--border-silver)] flex flex-col gap-3">
+        <h3 class="text-[var(--color-onyx)] font-semibold text-base">
+          {{ 'LOOKUP_TYPE.IS_ACTIVE' | translate }}
+        </h3>
+        <label class="flex items-center space-x-2 mb-4 cursor-pointer relative">
+          <!-- <input
+          type="checkbox"
+          class="appearance-none w-6 h-6 border border-[#6c737f] rounded-[2px] checked:bg-[#1b8354] checked:border-transparent focus:outline-none peer"
+        /> -->
+
+          <app-geniric-checkbox
+            [form]="form"
+            controlName="isActive"
+            [isCreateMode]="isCreateMode"
+          ></app-geniric-checkbox>
+
+          <svg
+            class="absolute start-1 top-1 w-4 h-4 text-white pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <!-- <span class="text-base font-medium text-[#1f2a37]"> مفعل </span> -->
+        </label>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button
+          class="btn cancel-btn"
+          (click)="close()"
+        >
+          {{ 'LOOKUP_TYPE.CANCEL' | translate }}
+        </button>
+        <!-- <button class="btn green-btn">
+        <span>تعديل</span>
+      </button> -->
+
+        <button class="btn green-btn" (click)="save$.next()">
+          {{ (isCreateMode ? 'COMMON.ADD' : 'COMMON.EDIT') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

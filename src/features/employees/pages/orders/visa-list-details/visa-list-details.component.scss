@@ -1,0 +1,88 @@
+:host .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1;
+    border: 1px solid transparent;
+}
+
+/* Match Decision List exactly (scoped + !important) */
+:host .badge.badge-blue {
+    background: #e8f1ff !important;
+    color: #1d4ed8 !important;
+    border-color: #93c5fd !important;
+}
+
+:host .badge.badge-orange {
+    background: #FFFAEB !important;
+    color: #93370D !important;
+    border-color: #FDE68A !important;
+}
+
+:host .badge.badge-green {
+    background: #ECFDF3 !important;
+    color: #085D3A !important;
+    border-color: #86efac !important;
+}
+
+:host .badge.badge-purple {
+    background: #EFF8FF !important;
+    color: #1849A9 !important;
+    border-color: #BBDDFE !important;
+}
+
+:host .badge.badge-red {
+    background: #FEF3F2 !important;
+    color: #912018 !important;
+    border-color: #fca5a5 !important;
+}
+
+:host .badge.badge-gray {
+    background: #F9FAFB !important;
+    color: #1F2A37 !important;
+    border-color: #d1d5db !important;
+}
+
+/* Dot colors */
+:host .dot-blue {
+    background: #1d4ed8 !important;
+}
+
+:host .dot-orange {
+    background: #93370D !important;
+}
+
+:host .dot-green {
+    background: #085D3A !important;
+}
+
+:host .dot-purple {
+    background: #1849A9 !important;
+}
+
+:host .dot-red {
+    background: #912018 !important;
+}
+
+:host .dot-gray {
+    background: #1F2A37 !important;
+}
+
+::ng-deep {
+    .p-tablist-tab-list {
+        margin-top: 40px;
+        margin-bottom: 20px;
+        border: unset;
+        background-color: #f3f4f6;
+        border-radius: 4px;
+        width: fit-content;
+    }
+
+    .p-tabpanels {
+        padding: 0;
+    }
+}

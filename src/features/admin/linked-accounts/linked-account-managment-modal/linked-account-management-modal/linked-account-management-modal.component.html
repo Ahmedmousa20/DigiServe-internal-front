@@ -1,0 +1,154 @@
+<div [dir]="direction" class="modal-container">
+  <div class="p-6">
+    <!-- Close Button -->
+    <div class="flex justify-between items-center">
+      <button class="block ms-auto" (click)="close()">
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-[#1f2a37] font-[600] mb-4 text-lg sm:text-xl mt-2">
+      {{ 'LINKED_ACCOUNT.PAGE_TITLE' | translate }}
+    </h3>
+
+    <div>
+      <section>
+        <!-- Section Header -->
+        <header>
+          <div class="flex items-center gap-2 mb-4">
+            <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+              {{ 'LINKED_ACCOUNT.PAGE_TITLE' | translate }}
+            </h2>
+            <div class="flex-1 border-b border-gray-300"></div>
+          </div>
+        </header>
+
+        <!-- Details Section -->
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Full Name (Arabic) -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.FULL_NAME_AR' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                <!-- {{ getFullName()  }} -->
+                {{ model.fullNameAr }}
+              </p>
+            </div>
+
+            <!-- Full Name (English) -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.FULL_NAME_EN' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                <!-- {{getFullName()  }} -->
+                {{ model.fullNameEn }}
+              </p>
+            </div>
+
+            <!-- National ID -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.NATIONAL_ID' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ model.nationalId || '-' }}</p>
+            </div>
+
+            <!-- Nationality -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.NATIONALITY' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ getNationality() }}
+              </p>
+            </div>
+
+            <!-- Birth Date -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.BIRTH_DATE' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ model.birthDate | date: 'dd/MM/yyyy' }}
+              </p>
+            </div>
+
+            <!-- Gender -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.GENDER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ getGender() }}
+              </p>
+            </div>
+
+            <!-- Education Level -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.EDUCATION_LEVEL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ getEducationLevel() }}
+              </p>
+            </div>
+
+            <!-- Region -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.REGION' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ getRegion() }}
+              </p>
+            </div>
+
+            <!-- City -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.CITY' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ getCity() }}
+              </p>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.PHONE_NUMBER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ model.phoneNumber || '-' }}
+              </p>
+            </div>
+
+            <!-- Email -->
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'INTERNAL_USER.EMAIL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                {{ model.email || '-' }}
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button
+        class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+        (click)="close()"
+      >
+        {{ 'INTERNAL_USER.CANCEL' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+.card-item-step {
+    position: relative;
+    padding-bottom: 2rem;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: calc(0.75rem - 1px);
+        width: 2px;
+        background-color: #1b8354;
+        z-index: 0;
+    }
+
+    &:first-child {
+        &::before {
+            top: 1rem;
+        }
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+
+        &::before {
+            height: 1rem; // Center of the circle (mt-1 + half icon height)
+            bottom: auto;
+        }
+    }
+}

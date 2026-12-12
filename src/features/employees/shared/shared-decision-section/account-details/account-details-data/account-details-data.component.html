@@ -1,0 +1,167 @@
+<div class="bg-[var(--bg-soft-gray)] rounded-2xl p-4 sm:p-6 mb-8">
+    <h3 class="text-[18px] mb-3 font-bold text-[var(--color-onyx)]">
+        {{ 'ACCOUNT_MANAGER.TITLE' | translate }}
+    </h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.NAME_AR' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.accountManagerNameAr || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.NAME_EN' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.accountManagerName || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.NATIONAL_ID' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.nationalId || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.NATIONALITY' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getArAndEnProprety(headerData,'nationality') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.BIRTH_DATE' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.birthDate && headerData.birthDate !== '0001-01-01T00:00:00'
+                    ? (headerData.birthDate | date:'yyyy-MM-dd')
+                    : ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.GENDER' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getArAndEnProprety(headerData,'gender') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.EDUCATION_LEVEL' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getArAndEnProprety(headerData,'educationLevel') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.REGION' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getArAndEnProprety(headerData,'region') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.CITY' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ getArAndEnProprety(headerData,'city') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.PHONE' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.phoneNumber || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-smoke)] text-sm">
+                {{ 'ACCOUNT_MANAGER.EMAIL' | translate }}
+            </span>
+            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                {{ headerData?.email || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+            </h5>
+        </div>
+
+    </div>
+</div>
+
+<div>
+    <h3 class="text-[24px] mb-3 font-bold text-[var(--color-onyx)]">
+        {{ 'ACCOUNT_MANAGER.REGISTRATION_TITLE' | translate }}
+    </h3>
+
+    <div class="bg-[var(--bg-soft-gray)] rounded-2xl p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNTS.REGESTRATION_NUMBER' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ requestNumber || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+                </h5>
+            </div>
+
+            <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_MANAGER.USERNAME' | translate }}
+                </span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ headerData?.userName || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+                </h5>
+            </div>
+
+            <div>
+                <span class="text-[var(--color-smoke)] text-sm">
+                    {{ 'ACCOUNT_MANAGER.WEBSITE' | translate }}
+                </span>
+                <h5 class="text-[var(--color-emerald)] text-base font-semibold mt-2 truncate">
+                    <a [href]="headerData?.websiteUrl || 'javascript:void(0)'" target="_blank">
+                        {{ headerData?.websiteUrl || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+                    </a>
+                </h5>
+            </div>
+
+            <div>
+                <div>
+                    <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                        {{ 'ACCOUNT_MANAGER.STATUS' | translate }}
+                    </p>
+                    <p class="font-bold text-[var(--color-onyx)]">
+                        <span class="px-4 rounded-full bg-[var(--bg-forest-green)] text-white inline-flex gap-2">
+                            <strong class="text-white/60">⬤</strong>
+                            <span>
+                                {{ getArAndEnProprety(headerData,'statusName') || ('ACCOUNT_MANAGER.NO_DATA' | translate) }}
+                            </span>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

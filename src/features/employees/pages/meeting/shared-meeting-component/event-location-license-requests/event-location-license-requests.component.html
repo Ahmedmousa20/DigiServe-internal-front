@@ -1,0 +1,195 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <app-page-breadcrumb [items]="items" />
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">طلبات الترخيص المتعلقة بموقع
+            الفعالية</h3>
+    </div>
+
+    <div
+        class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div>
+            <span class="text-[var(--color-white)] text-sm">تصنيف الموقع</span>
+            <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+                -------</h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-white)] text-sm">المنطقة</span>
+            <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+                --------</h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-white)] text-sm">المدينة /
+                المحافظة</span>
+            <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+                --------</h5>
+        </div>
+
+        <div>
+            <span class="text-[var(--color-white)] text-sm">اسم الموقع</span>
+            <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+                -------</h5>
+        </div>
+    </div>
+
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+        <div>
+            <section class="p-8 rounded-[8px] bg-[#f3f4f6] mb-5">
+                <h3 class="text-[18px] mb-3 font-bold text-[var(--color-onyx)] mb-5">تصفية البحث</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="relative">
+                        <label class="label" for="nationalityAr">رقم الطلب</label>
+                        <input placeholder="رقم الطلب" class="peer" fluid="true" id="nationalityAr" pInputText
+                            type="text" />
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                    </div>
+                    <div class="relative">
+                        <label class="label" for="nationalityAr">تاريخ انشاء الطلب - من</label>
+                        <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full"
+                            id="joinDate-popup" inputId="joinDate" name="joinDate" placeholder="تاريخ انشاء الطلب - من">
+                            <ng-template pTemplate="inputicon">
+                                <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                        </p-datepicker>
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                    </div>
+                    <div class="relative">
+                        <label class="label" for="nationalityAr">تاريخ انشاء الطلب - الى</label>
+                        <p-datepicker [iconDisplay]="'input'" [showIcon]="true" class="peer block w-full"
+                            id="joinDate-popup" inputId="joinDate" name="joinDate"
+                            placeholder="تاريخ انشاء الطلب - الى">
+                            <ng-template pTemplate="inputicon">
+                                <img alt="" src="assets/icons/calender-icon.svg" />
+                            </ng-template>
+                        </p-datepicker>
+                        <span
+                            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                    </div>
+                    <div>
+                        <label class="label" for="regionSelect">الجهة مقدمة الطلب</label>
+                        <div class="relative">
+                            <p-select class="w-full peer" id="regionSelect" placeholder="الجهة مقدمة الطلب">
+                            </p-select>
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label" for="regionSelect">نوع الطلب</label>
+                        <div class="relative">
+                            <p-select class="w-full peer" id="regionSelect" placeholder="نوع الطلب">
+                            </p-select>
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label" for="regionSelect">حالة الطلب</label>
+                        <div class="relative">
+                            <p-select class="w-full peer" id="regionSelect" placeholder="حالة الطلب">
+                            </p-select>
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label" for="regionSelect">المسئول عن الطلب</label>
+                        <div class="relative">
+                            <p-select class="w-full peer" id="regionSelect" placeholder="المسئول عن الطلب">
+                            </p-select>
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label" for="regionSelect">نوع الاجراء</label>
+                        <div class="relative">
+                            <p-select class="w-full peer" id="regionSelect" placeholder="نوع الاجراء">
+                            </p-select>
+                            <span
+                                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+                        </div>
+                    </div>
+
+                    <div class="actions flex items-center gap-4">
+                        <button class="btn black-btn">بحث</button>
+                        <button class="btn gray-btn border bg border-[var(--border-silver)]">
+                            إعادة تعيين
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <div class="my-6">
+                <div
+                    class="flex items-start xl:items-center justify-between justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10">
+                    <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+                        عدد نتائج البحث “70”
+                    </h4>
+                    <div class="flex items-center gap-4">
+                        <button class="table-head-action-btn">
+                            <img src="/assets/icons/excel.svg" alt="" />
+                        </button>
+                    </div>
+                </div>
+                <p-table [value]="attendance">
+                    <ng-template #header>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>
+                                تاريخ انشاء الطلب
+                            </th>
+                            <th>الجهة مقدمة الطلب</th>
+                            <th>نوع الطلب</th>
+                            <th>حالة الطلب</th>
+                            <th>المسئول عن الطلب</th>
+                            <th>مدة معالجة الطلب</th>
+                            <th>خيارات</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-attendance>
+                        <tr>
+                            <td>---------</td>
+                            <td>---------</td>
+                            <td>---------</td>
+                            <td>---------</td>
+                            <td>
+                                <div
+                                    class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2">
+                                    <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+                                    <span class="text-[var(--color-rust)] font-semibold"> بانتظار قرار
+                                        المسئول</span>
+                                </div>
+                            </td>
+                            <td>---------</td>
+                            <td>---------</td>
+                            <td>
+                                <div class="flex align-items gap-4">
+                                    <button class="table-action-gray-btn flex align-items gap-4">
+                                        <img src="/assets/icons/view.svg" alt="عرضٍ" />
+                                    </button>
+                                    <button class="btn black-btn">
+                                        انتقاء
+                                    </button>
+                                    <button class="btn green-btn">
+                                        اتخاذ القرار
+                                    </button>
+                                    <button
+                                        class="table-action-red-btn flex align-items gap-1 text-[var(--color-crimson-dark)] font-medium !min-w-[80px]">
+                                        <img src="/assets/icons/delete-action.svg" alt="حذف" />
+                                        إزالة
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </div>
+        <div class="actions flex justify-between items-center">
+            <button class="btn gray-btn">رجوع</button>
+        </div>
+    </div>
+</div>

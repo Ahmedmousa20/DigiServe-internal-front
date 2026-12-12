@@ -1,0 +1,93 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">
+      {{ (isCreateMode ? 'COMMON.ADD' : 'COMMON.EDIT') | translate }} {{ getLookupName() }}
+    </h3>
+    <form [formGroup]="form">
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <label class="label" for="shiftName"
+            >{{ 'GENERIC.NAME' | translate }} {{ getLookupName() }}
+            {{ 'GENERIC.IN_ARABIC' | translate }}</label
+          >
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              id="nationalityAr"
+              pInputText
+              placeholder="{{ 'GENERIC.NAME' | translate }} {{ getLookupName() }} {{
+                'GENERIC.IN_ARABIC' | translate
+              }}"
+              type="text"
+              formControlName="subLookupAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="SubLookupArControl"></app-validation-messages>
+        </div>
+        <div>
+          <label class="label" for="shiftName"
+            >{{ 'GENERIC.NAME' | translate }} {{ getLookupName() }}
+            {{ 'GENERIC.IN_ENGLISH' | translate }}</label
+          >
+          <div class="relative">
+            <input
+              class="peer"
+              fluid="true"
+              pInputText
+              placeholder="{{ 'GENERIC.NAME' | translate }} {{ getLookupName() }} {{
+                'GENERIC.IN_ENGLISH' | translate
+              }}"
+              type="text"
+              formControlName="subLookupEn"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+          <app-validation-messages [control]="SubLookupEnControl"></app-validation-messages>
+        </div>
+      </div>
+      <div class="pt-3 mt-6 border-t border-[var(--border-silver)] flex flex-col gap-3">
+        <h3 class="text-[var(--color-onyx)] font-semibold text-base">
+          {{ 'LOOKUP_TYPE.IS_ACTIVE' | translate }}
+        </h3>
+        <label class="flex items-center space-x-2 mb-4 cursor-pointer relative">
+          <input
+            formControlName="isActive"
+            type="checkbox"
+            class="appearance-none w-6 h-6 border border-[var(--border-storm)] rounded-[2px] checked:bg-[var(--bg-forest-green)] checked:border-transparent focus:outline-none peer"
+          />
+          <svg
+            class="absolute start-1 top-1 w-4 h-4 text-white pointer-events-none scale-0 peer-checked:scale-100 transition-transform"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="text-base font-medium text-[#1f2a37]">
+            {{ 'COMMON.ACTIVE' | translate }}
+          </span>
+        </label>
+      </div>
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button class="btn cancel-btn" (click)="close()">
+          {{ 'Contact_Us.CANCLE' | translate }}
+        </button>
+        <button class="btn green-btn" (click)="save$.next()">
+          {{ (isCreateMode ? 'COMMON.ADD' : 'COMMON.EDIT') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

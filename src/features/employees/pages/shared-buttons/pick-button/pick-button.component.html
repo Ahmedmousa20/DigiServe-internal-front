@@ -1,0 +1,14 @@
+<div class="flex gap-2">
+  <button class="btn black-btn" (click)="pick()" *ngIf="canPick()">
+    {{ 'COMMON.PICK' | translate }}
+  </button>
+
+  <button class="btn green-btn" (click)="assignPick()" *ngIf="canAssignPick()">
+    {{ 'COMMON.ASSIGN_TO_RESPONSIBLE' | translate }}
+  </button>
+
+  <button class="btn green-btn" (click)="reAssignPick()" *ngIf="canReAssignPick()">
+    {{ 'COMMON.RE_ASSIGN_TO_RESPONSIBLE' | translate }}
+  </button>
+
+</div>

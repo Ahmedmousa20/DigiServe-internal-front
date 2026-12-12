@@ -1,0 +1,357 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'FINAL_ORDERS.TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'MY_MISSIONS.SEARCH_FILTERS' | translate }}
+        </h5>
+      </div>
+
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.REQUEST_NUMBER' | translate }}</label>
+            <input placeholder="{{ 'MY_MISSIONS.REQUEST_NUMBER' | translate }}" class="peer block w-full" pInputText
+              type="text" [(ngModel)]="filterModel.applicationNumber" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.CREATION_DATE_FROM' | translate }}</label>
+            <p-datepicker [(ngModel)]="filterModel.creationDateFrom" [iconDisplay]="'input'" [showIcon]="true"
+              class="peer block w-full" placeholder="{{ 'MY_MISSIONS.CREATION_DATE_FROM' | translate }}">
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.CREATION_DATE_TO' | translate }}</label>
+            <p-datepicker [(ngModel)]="filterModel.creationDateTo" [iconDisplay]="'input'" [showIcon]="true"
+              class="peer block w-full" placeholder="{{ 'MY_MISSIONS.CREATION_DATE_TO' | translate }}">
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.SERVICE_NAME' | translate }}</label>
+            <input placeholder="{{ 'MY_MISSIONS.SERVICE_NAME' | translate }}" class="peer block w-full" pInputText
+              type="text" [(ngModel)]="filterModel.serviceNameAr" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <!-- <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.SERVICE_NAME_EN' | translate }}</label>
+            <input placeholder="{{ 'MY_MISSIONS.SERVICE_NAME_EN' | translate }}" class="peer block w-full" pInputText
+              type="text" [(ngModel)]="filterModel.serviceNameEn" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div> -->
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.EVENT_DATE_FROM' | translate }}</label>
+            <p-datepicker [(ngModel)]="filterModel.eventDateFrom" [iconDisplay]="'input'" [showIcon]="true"
+              class="peer block w-full" placeholder="{{ 'MY_MISSIONS.EVENT_DATE_FROM' | translate }}">
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.EVENT_DATE_TO' | translate }}</label>
+            <p-datepicker [(ngModel)]="filterModel.eventDateTo" [iconDisplay]="'input'" [showIcon]="true"
+              class="peer block w-full" placeholder="{{ 'MY_MISSIONS.EVENT_DATE_TO' | translate }}">
+              <ng-template pTemplate="inputicon">
+                <img alt="" src="assets/icons/calender-icon.svg" />
+              </ng-template>
+            </p-datepicker>
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="">
+            <label class="label">{{ 'MY_MISSIONS.ENTITY' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.entityTypeId" [options]="entityTypes"
+                [optionLabel]="getlookupPropName()" optionValue="id" [showClear]="true" class="w-full peer"
+                placeholder="{{ 'MY_MISSIONS.ENTITY' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">{{ 'MY_MISSIONS.SERVICE_TYPE' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.fKServiceId" [options]="services" [optionLabel]="getlookupPropName()"
+                optionValue="id" [showClear]="true" class="w-full peer"
+                placeholder="{{ 'MY_MISSIONS.SERVICE_TYPE' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">{{ 'MY_MISSIONS.LOCATION' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.fkLocationId" [options]="locations" [optionLabel]="getLocationName()"
+                optionValue="id" [showClear]="true" class="w-full peer" [filter]="true"
+                placeholder="{{ 'MY_MISSIONS.LOCATION' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">{{ 'MY_MISSIONS.REGION' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.fkRegionId" [options]="regions" [optionLabel]="getRegionPropName()"
+                optionValue="id" [showClear]="true" class="w-full peer" [filter]="true"
+                placeholder="{{ 'MY_MISSIONS.REGION' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">{{ 'MY_MISSIONS.CITY' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.fkCityId" [options]="cities" [optionLabel]="getCityPropName()"
+                optionValue="id" [showClear]="true" class="w-full peer" [filter]="true"
+                placeholder="{{ 'MY_MISSIONS.CITY' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div class="">
+            <label class="label">{{ 'MY_MISSIONS.STATUS' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.fKStatusId" [options]="statuses" [optionLabel]="getStatusPropName()"
+                optionValue="id" [showClear]="true" class="w-full peer"
+                placeholder="{{ 'MY_MISSIONS.STATUS' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="label">{{ 'MY_MISSIONS.RESPONSIBLE' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.employeeUserId" [options]="responsibleUsers" [filter]="true"
+                [optionLabel]="getResponsibleUserPropName()" optionValue="fkUserId" [showClear]="true"
+                class="w-full peer" placeholder="{{ 'MY_MISSIONS.RESPONSIBLE' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+          <div *ngIf="isManagerOrGeneral()">
+            <label class="label">{{ 'MY_MISSIONS.RESPONSIBLE_MANAGER' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.managerLicenceUserId" [options]="managerUsers" [filter]="true"
+                [optionLabel]="getResponsibleUserPropName()" optionValue="fkUserId" [showClear]="true"
+                class="w-full peer" placeholder="{{ 'MY_MISSIONS.RESPONSIBLE_MANAGER' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+          <div *ngIf="isManagerOrGeneral()">
+            <label class="label">{{ 'MY_MISSIONS.RESPONSIBLE_GENERAL_MANAGER' | translate }}</label>
+            <div class="relative">
+              <p-select [(ngModel)]="filterModel.generalManagerUserId" [options]="generalManagerUsers" [filter]="true"
+                [optionLabel]="getResponsibleUserPropName()" optionValue="fkUserId" [showClear]="true"
+                class="w-full peer"
+                placeholder="{{ 'MY_MISSIONS.RESPONSIBLE_GENERAL_MANAGER' | translate }}"></p-select>
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="processSelect">
+              {{ 'MY_MISSIONS.PROCESS_TYPE' | translate }}
+            </label>
+
+            <p-select id="processSelect" class="w-full peer" [options]="processOptions" optionLabel="label"
+              [showClear]="true" optionValue="value" [(ngModel)]="filterModel.ProcessId"
+              placeholder="{{ 'MY_MISSIONS.PROCESS_TYPE' | translate }}"></p-select>
+
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+
+          <div class="relative">
+            <label class="label">{{ 'MY_MISSIONS.LICENCE_NUMBER' | translate }}</label>
+            <input placeholder="{{ 'MY_MISSIONS.LICENCE_NUMBER' | translate }}" class="peer block w-full" pInputText
+              type="text" [(ngModel)]="filterModel.licenceNumber" />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+          </div>
+        </div>
+
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button class="btn black-btn" (click)="search()">
+            {{ 'MY_MISSIONS.SEARCH' | translate }}
+          </button>
+          <button class="btn gray-btn border border-[#d2d6db]" (click)="resetSearch()">
+            {{ 'MY_MISSIONS.RESET' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <div class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10">
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'COMMON.SEARCH_RESULT' | translate }} "{{ paginationInfo.totalItems }}"
+        </h4>
+        <button class="table-head-action-btn" *ngIf="paginationInfo.totalItems">
+          <img src="/assets/icons/excel.svg" alt="" (click)="exportExcel('final-orders.xlsx')" />
+        </button>
+      </div>
+      @if (list && list.length > 0) {
+      <p-table [value]="list" [lazy]="true" (onLazyLoad)="sortTable($event)" [rows]="rows" [first]="first"
+        [lazyLoadOnInit]="false">
+        <ng-template #header>
+          <tr>
+            <th>{{ 'MY_MISSIONS.TABLE_REQUEST_NUMBER' | translate }}</th>
+            <th pSortableColumn="CreationDate">
+              <div class="flex items-center justify-between gap-2">
+                {{ 'MY_MISSIONS.TABLE_CREATION_DATE' | translate }}
+                <img src="/assets/icons/sort-icon.svg" alt="" />
+              </div>
+            </th>
+            <th>{{ 'MY_MISSIONS.TABLE_EVENT_NAME' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_ENTITY' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_ENTITY_UNION_NUMBER' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_APPLICANT_EMAIL' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_APPLICANT_PHONE' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.LICENCE_NUMBER' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.LOCATION_NAME' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_SERVICE_TYPE' | translate }}</th>
+            <!-- <th>{{ 'MY_MISSIONS.PROCESS_TYPE' | translate }}</th> -->
+
+            <th>{{ 'MY_MISSIONS.TABLE_STATUS' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_RESPONSIBLE' | translate }}</th>
+            <th *ngIf="isManagerOrGeneral()">
+              {{ 'MY_MISSIONS.RESPONSIBLE_MANAGER' | translate }}
+            </th>
+            <th *ngIf="isManagerOrGeneral()">
+              {{ 'MY_MISSIONS.GENERAL_MANAGER_NAME' | translate }}
+            </th>
+            <th>{{ 'MY_MISSIONS.TABLE_PROCESSING_TIME' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_LAST_UPDATE' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.EVENT_DATE_FROM' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.EVENT_DATE_TO' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.CITY' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.REGION' | translate }}</th>
+            <th>{{ 'MY_MISSIONS.TABLE_ACTIONS' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-item>
+          <tr>
+            <td>
+              <a class="text-[var(--color-emerald)] cursor-pointer" (click)="openRequest(item)">
+                {{ item.applicationNumber }}
+              </a>
+            </td>
+            <td>
+              {{
+              item.creationDate
+              | date: 'dd/MM/yyyy HH:mm a' : undefined : (isEnglish() ? 'en' : 'ar')
+              }}
+            </td>
+            <td>{{ isEnglish() ? item.nameEn : item.nameAr }}</td>
+            <td>{{ item.entityName() }}</td>
+            <td>{{ item.entityUnionNumber || '-' }}</td>
+            <td>{{ item.applicantEmail || '-' }}</td>
+            <td>{{ item.applicantPhone || '-' }}</td>
+            <td>{{ item.licenseNumber || '-' }}</td>
+            <td>{{ item.locationName() || '-' }}</td>
+            <td>{{ item.getServiceName() }}</td>
+            <!-- <td>{{ item.getProcessName() }}</td> -->
+            <td>
+              @let st = getStatusStyle(item.fkStatusId);
+              <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2" [ngClass]="st.badge">
+                <span class="w-[10px] h-[10px] rounded-full" [ngClass]="st.dot"></span>
+
+                <span class="font-semibold">
+                  {{ item.statusName() }}
+                </span>
+              </div>
+            </td>
+
+            <td>{{ item.employeeName() }}</td>
+            <td *ngIf="isManagerOrGeneral()">{{ item.currentManagerName() }}</td>
+            <td *ngIf="isManagerOrGeneral()">{{ item.currentGeneralManagerName() }}</td>
+            <td>
+              <div
+                class="bg-[var(--bg-soft-gray)] px-2 py-1 flex items-center gap-2 rounded-full w-fit border border-[var(--border-silver)]">
+                <span class="text-[var(--color-charcoal)] text-sm font-medium">
+                  {{ item.timeProcessing }} {{ 'MY_MISSIONS.DAYS' | translate }}
+                </span>
+              </div>
+            </td>
+            <td>
+              {{
+              item.lastUpdateDate
+              | date: 'dd/MM/yyyy HH:mm a' : undefined : (isEnglish() ? 'en' : 'ar')
+              }}
+            </td>
+            <td>
+              {{ item.issueDateGregorian | date: 'dd/MM/yyyy' }}
+            </td>
+            <td>
+              {{ item.dueDateGregorian | date: 'dd/MM/yyyy' }}
+            </td>
+            <td>{{ item.cityName() }}</td>
+            <td>{{ item.regionName() }}</td>
+            <td>
+              <div class="flex align-items gap-4">
+                <button class="table-action-gray-btn flex align-items gap-4" (click)="openRequest(item)">
+                  <img src="/assets/icons/view.svg" alt="عرضٍ" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      } @else {
+      <div class="flex items-center justify-center h-64">
+        <p class="text-[var(--color-gray-500)]">
+          {{ 'COMMON.NO_DATA_TO_SHOW' | translate }}
+        </p>
+      </div>
+      }
+      @if (paginationInfo) {
+      <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rowsPerPageOptions]="[10, 20, 30]"
+        [rows]="rows" [showCurrentPageReport]="false" [totalRecords]="paginationInfo.totalItems" class="mt-6" />
+      }
+    </div>
+    <div class="mt-6">
+      <button class="btn gray-btn" (click)="gotToHomeRoute()">
+        {{ 'COMMON.BACK_TO_HOME' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

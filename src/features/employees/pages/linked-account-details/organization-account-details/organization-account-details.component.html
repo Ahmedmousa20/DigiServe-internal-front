@@ -1,0 +1,205 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ titleKey | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <div class="tabs-titles">
+          <p-tablist class="my-2">
+            <p-tab value="0">{{ 'ENTITY_PROFILE.COMMON.ENTITY_ACCOUNT_DATA' | translate }}</p-tab>
+            <p-tab value="1">{{ 'ENTITY_PROFILE.COMMON.LICENSE_REQUESTS' | translate }}</p-tab>
+          </p-tablist>
+        </div>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <app-account-details-data
+              [headerData]="headerData"
+              [requestNumber]="resolvedData?.linkedAccountData?.data?.requestNumber"
+            ></app-account-details-data>
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'ACCOUNTS.BASIC_INFO' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div
+                    class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div class="md:col-span-2 lg:col-span-3">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ACCOUNTS.ACCOUNT_TYPE' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                        {{
+                          linkedAccount?.entityType
+                            ? getPropertyArAndEnDynamic(linkedAccount?.entityType, 'name')
+                            : '-'
+                        }}
+                      </h5>
+                    </div>
+
+                    <ng-container *ngFor="let field of basicFields">
+                      <div *ngIf="field.type !== 'attachment' || getFieldValue(field)">
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ field.label | translate }}
+                        </span>
+
+                        <ng-container [ngSwitch]="field.type">
+                          <h5
+                            *ngSwitchCase="'date'"
+                            class="text-[var(--color-onyx)] font-semibold mt-2"
+                          >
+                            {{ (getFieldValue(field) | date: 'yyyy-MM-dd') || '-' }}
+                          </h5>
+
+                          <app-attachment-one-file-preview
+                            *ngSwitchCase="'attachment'"
+                            class="block mt-2"
+                            [fileName]="getFieldValue(field)"
+                            [showView]="true"
+                            [fileUrl]="getFieldValue(field)"
+                          ></app-attachment-one-file-preview>
+
+                          <h5 *ngSwitchDefault class="text-[var(--color-onyx)] font-semibold mt-2">
+                            {{ getFieldValue(field) || '-' }}
+                          </h5>
+                        </ng-container>
+                      </div>
+                    </ng-container>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="1">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'ACCOUNTS.ADDRESS_DETAILS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div
+                    class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div *ngFor="let field of addressFields">
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ field.label | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                        {{ getFieldValue(field) || '-' }}
+                      </h5>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="2">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'ACCOUNTS.ACCOUNT_INFO' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div
+                    class="bg-[var(--bg-soft-gray)] p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                  >
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ACCOUNTS.ACCOUNT_MANAGER_NAME' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                        {{
+                          isCurrentLangEnglish()
+                            ? linkedAccount?.name
+                            : linkedAccount?.nameAr || '-'
+                        }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ACCOUNTS.ACCOUNT_MANAGER_PHONE' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                        {{ accountData?.phone || linkedAccount?.phoneNumber || '-' }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ACCOUNTS.ACCOUNT_MANAGER_EMAIL' | translate }}
+                      </span>
+                      <h5 class="text-[var(--color-onyx)] font-semibold mt-2">
+                        {{ accountData?.email || linkedAccount?.email || '-' }}
+                      </h5>
+                    </div>
+                    <div>
+                      <span class="text-[var(--color-smoke)] text-sm">
+                        {{ 'ACCOUNTS.WEBSITE_URL' | translate }}
+                      </span>
+                      <a
+                        *ngIf="accountData?.websiteUrl; else noWebsite"
+                        [href]="accountData?.websiteUrl"
+                        target="_blank"
+                        class="text-[var(--color-emerald)] font-semibold mt-2 block underline"
+                      >
+                        {{ accountData?.websiteUrl }}
+                      </a>
+                      <ng-template #noWebsite>
+                        <h5 class="text-[var(--color-onyx)] font-semibold mt-2">-</h5>
+                      </ng-template>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="3">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'ACCOUNTS.ASSIGNED_PERMISSIONS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <div class="bg-[var(--bg-soft-gray)] p-4">
+                    <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                      <li *ngFor="let service of linkedAccount?.availableServices">
+                        {{ isCurrentLangEnglish() ? service?.name : service?.nameAr || '-' }}
+                      </li>
+                    </ul>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+
+              <p-accordion-panel value="4">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'ACCOUNT_DETAILS.PAYMENT_INVOICE_DETAILS' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="linkedAccount?.invoice"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <p-tabpanel value="1">
+            <app-account-details-inbox-list
+              [resolvedData]="resolvedData"
+            ></app-account-details-inbox-list>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <div class="actions flex justify-between items-center">
+      <button (click)="goBack()" class="btn gray-btn">
+        {{ 'ENTITY_PROFILE.COMMON.BACK' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

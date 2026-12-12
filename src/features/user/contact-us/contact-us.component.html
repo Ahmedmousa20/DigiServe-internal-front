@@ -1,0 +1,103 @@
+<div class="bg-[var(--bg-white)]">
+  <div class="bg-[var(--bg-soft-gray)] p-3 sm:p-6">
+    <div class="header bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+      <app-page-breadcrumb [items]="breadcrumbs" />
+      <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+        {{ 'CONTACT_US.PAGE_TITLE' | translate }}
+      </h3>
+    </div>
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8">
+      <section>
+        <article class="bg-[var(--bg-soft-gray)] p-6 rounded-2xl">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'CONTACT_US.NAME' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ getUserName() }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'CONTACT_US.EMAIL' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">{{ user.email }}</p>
+            </div>
+            <div>
+              <p class="text-[var(--color-smoke)] mb-2 text-sm">
+                {{ 'CONTACT_US.PHONE_NUMBER' | translate }}
+              </p>
+              <p class="font-bold text-[var(--color-onyx)]">
+                <bdi>{{ user.phoneNumber }}</bdi>
+              </p>
+            </div>
+          </div>
+        </article>
+        <form class="mt-6" [formGroup]="form">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)]">*</span>
+                {{ 'CONTACT_US.TYPE_OF_CONTACT' | translate }}
+              </label>
+              <div class="relative">
+                <p-select
+                  [optionLabel]="getPropertyName()"
+                  class="w-full peer"
+                  id="regionSelect"
+                  [placeholder]="'CONTACT_US.TYPE_OF_CONTACT' | translate"
+                  formControlName="fkLookupId"
+                  [options]="contactTypes"
+                  optionValue="id"
+                  name="fkLookupId"
+                >
+                  <ng-template let-item pTemplate="item">
+                  {{ item[getPropertyName()] }}
+                </ng-template>
+
+                <ng-template let-item pTemplate="selectedItem">
+                  {{ item[getPropertyName()] }}
+                </ng-template>
+                </p-select>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages [control]="fkLookupIdControl"></app-validation-messages>
+            </div>
+            <div class="col-span-2">
+              <label class="label" for="regionSelect">
+                <span class="text-[var(--color-crimson)]">*</span>
+                {{ 'CONTACT_US.CONTACT_REASON' | translate }}
+              </label>
+              <div class="relative">
+                <textarea
+                  class="h-24 block overflow-auto mt-4 w-full rounded border border-[#9da4ae] px-4 py-2 px-4 py-3 focus:outline-none resize-none peer"
+                  cols="30"
+                  pTextarea
+                  [placeholder]="'CONTACT_US.CONTACT_REASON' | translate"
+                  formControlName="contactReason"
+                  rows="5"
+                ></textarea>
+                <span
+                  class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+                ></span>
+              </div>
+              <app-validation-messages [control]="contactReasonControl"></app-validation-messages>
+            </div>
+          </div>
+          <div class="actions mt-6 flex items-center justify-between gap-4 mt-6">
+            <button
+              class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]"
+              (click)="resetForm()"
+            >
+              {{ 'COMMON.CANCEL' | translate }}
+            </button>
+            <button class="btn green-btn" (click)="prepareModel()">
+              {{ 'COMMON.SEND' | translate }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>

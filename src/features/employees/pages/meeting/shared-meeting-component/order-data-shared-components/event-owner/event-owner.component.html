@@ -1,0 +1,228 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- هل جهة حكومية؟ -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.IS_GOV' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+        owner?.isGovernmentAgency
+        ? ('MEETING_REQUEST_OWNER.YES' | translate)
+        : ('MEETING_REQUEST_OWNER.NO' | translate)
+        }}
+      </h5>
+    </div>
+
+    <!-- تحديد الجهة (داخل/خارج المملكة) -->
+    <div class="lg:col-span-2" *ngIf="owner?.isGovernmentAgency">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.ENTITY_LOCATION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{
+        owner?.insideTheKingdom
+        ? ('MEETING_REQUEST_OWNER.INSIDE_KSA' | translate)
+        : ('MEETING_REQUEST_OWNER.OUTSIDE_KSA' | translate)
+        }}
+      </h5>
+    </div>
+
+    <!-- رقم 700 -->
+    <div *ngIf="owner?.insideTheKingdom && owner?.isGovernmentAgency">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.UNIFIED_NUMBER' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.unifiedNumber || '---' }}
+      </h5>
+    </div>
+
+    <!-- اسم الجهة المالكة -->
+    <div *ngIf="!owner?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.OWNER_NAME' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.ownerName || '---' }}
+      </h5>
+    </div>
+
+    <!-- النشاط التجاري -->
+    <div *ngIf="!owner?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.COMMERCIAL_ACTIVITY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.commercialActivityName || '---' }}
+      </h5>
+    </div>
+
+    <!-- اسم المالك / المسئول -->
+    <div *ngIf="!owner?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.RESPONSIBLE_NAME' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+       {{ owner?.officialAssigneeName ?? '-------' }}
+      </h5>
+    </div>
+
+    <!-- رقم الجوال -->
+    <div *ngIf="!owner?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.PHONE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 ">
+        <bdi> {{ owner?.phoneNumber ?? '-------' }}</bdi>
+      </h5>
+    </div>
+
+    <!-- البريد الإلكتروني -->
+    <div *ngIf="!owner?.insideTheKingdom">
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.EMAIL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.email ?? '-------' }}
+      </h5>
+    </div>
+
+
+    <!-- المرفق -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'workshopRequest.owner.authorizationLetterAttachment'| translate }}
+
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <!-- <app-file-upload #attachmentUploader [readonly]="true" [enableDragDrop]="false" [multiple]="false"
+          [autoUpload]="false" [files]="attachmentFile" [enableDownload]="true"></app-file-upload> -->
+        <app-attachment-one-file-preview [fileName]="owner.attachmentUrl" [showView]="true"
+          [fileUrl]="owner.attachmentUrl">
+        </app-attachment-one-file-preview>
+      </h5>
+    </div>
+  </div>
+
+  <!-- بيانات مدير الفعالية -->
+  <header>
+    <div class="flex items-center gap-2 mt-6 mb-2">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'MEETING_REQUEST_OWNER.EVENT_MANAGER_SECTION' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <!-- نوع الوثيقة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.DOCUMENT_TYPE' | translate }}
+        <!-- {{ 'MEETING_REQUEST_OWNER.EVENT_MANAGER_NAME' | translate }} -->
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{translate(owner?.eventManager?.documentType,"lookup") || '---'}}
+      </h5>
+    </div>
+
+    <!-- رقم الوثيقة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.DOCUMENT_NUMBER' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{owner?.eventManager?.documentNumber || '---'}}
+      </h5>
+    </div>
+
+    <!-- الاسم باللغة العربية-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.MANAGER_NAME_AR' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{owner?.eventManager?.fullNameAr}}
+      </h5>
+    </div>
+
+
+    <!-- الاسم باللغة الانجليزية-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.MANAGER_NAME_EN' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.eventManager?.fullNameEn }}
+      </h5>
+    </div>
+
+    <!-- الجنسية-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.NATIONALITY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{translate(owner?.eventManager?.nationality,"lookup") || '---'}}
+      </h5>
+    </div>
+
+
+    <!-- النوع-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.GANDER' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{translate(owner?.eventManager?.gander,"name") || '---'}}
+      </h5>
+    </div>
+    <!-- رقم الجوال -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.EVENT_MANAGER_PHONE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi>
+          {{ owner?.eventManager?.phoneNumber || '---' }}
+        </bdi>
+      </h5>
+    </div>
+
+    <!-- رقم الجوال  البديل-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.EVENT_MANAGER_ALT_PHONE' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi>
+          {{ owner?.eventManager?.replacementPhoneNumber || '---' }}
+        </bdi>
+      </h5>
+    </div>
+
+
+    <!--مستوي التعليم-->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.EDUCATION_LEVEL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        <bdi>
+          {{translate(owner?.eventManager?.educationLevel,"lookup") || '---'}}
+        </bdi>
+      </h5>
+    </div>
+
+    <!-- البريد الإلكتروني -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'MEETING_REQUEST_OWNER.EVENT_MANAGER_EMAIL' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ owner?.eventManager?.email || '---' }}
+      </h5>
+    </div>
+  </div>
+</div>

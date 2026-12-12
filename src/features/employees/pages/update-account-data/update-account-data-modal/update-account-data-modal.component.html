@@ -1,0 +1,164 @@
+<div class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" type="button" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+
+    <h3 class="text-[var(--color-charcoal)] font-[600] text-lg mt-2">
+      {{ 'UPDATE_ACCOUNT_DATA.TITLE' | translate }}
+    </h3>
+
+    <form [formGroup]="form">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        <div class="relative">
+          <label class="label" for="account-username">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.USERNAME' | translate }}
+          </label>
+          <input
+            id="account-username"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="userName"
+            autocomplete="off"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('userName')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-id-number">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.ID_NUMBER' | translate }}
+          </label>
+          <input
+            id="account-id-number"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="nationalId"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('nationalId')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-mobile">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.MOBILE_NUMBER' | translate }}
+          </label>
+          <input
+            id="account-mobile"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="phoneNumber"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('phoneNumber')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-email">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.EMAIL' | translate }}
+          </label>
+          <input
+            id="account-email"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="email"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('email')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-full-name-ar">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.FULL_NAME_AR' | translate }}
+          </label>
+          <input
+            id="account-full-name-ar"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="fullNameAr"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('fullNameAr')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-full-name-en">
+            {{ 'UPDATE_ACCOUNT_DATA.FULL_NAME_EN' | translate }}
+          </label>
+          <input
+            id="account-full-name-en"
+            class="peer block w-full"
+            pInputText
+            type="text"
+            formControlName="fullNameEn"
+          />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-[var(--bg-black)] transition-all peer-focus-within:left-0 peer-focus-within:w-full"
+          ></span>
+          <app-validation-messages [control]="control('fullNameEn')"></app-validation-messages>
+        </div>
+        <div class="relative">
+          <label class="label" for="account-nationality">
+            <span class="text-[var(--color-crimson)] font-[600]">*</span>
+            {{ 'UPDATE_ACCOUNT_DATA.NATIONALITY' | translate }}
+          </label>
+          <p-select
+            inputId="account-nationality"
+            class="w-full"
+            formControlName="nationalityId"
+            [options]="nationalities"
+            [optionLabel]="isArabic() ? 'lookupAr' : 'lookupEn'"
+            optionValue="id"
+            [filter]="true"
+            placeholder="{{ 'UPDATE_ACCOUNT_DATA.NATIONALITY' | translate }}"
+          />
+          <app-validation-messages [control]="control('nationalityId')"></app-validation-messages>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <label class="label">
+          <span class="text-[var(--color-crimson)] font-[600]">*</span>
+          {{ 'UPDATE_ACCOUNT_DATA.ATTACHMENT_LABEL' | translate }}
+        </label>
+        <app-file-upload
+          class="w-full block"
+          formControlName="attachments"
+          [autoUpload]="true"
+          [multiple]="false"
+          [enableDragDrop]="false"
+          [maxFileSize]="maxAttachmentSize"
+          [acceptedFileTypes]="attachmentTypes"
+          [uploadZoneText]="'UPDATE_ACCOUNT_DATA.BROWSE_FILES' | translate"
+          [uploadZoneSubText]="'UPDATE_ACCOUNT_DATA.ATTACHMENT_HINT' | translate"
+        ></app-file-upload>
+        <app-validation-messages [control]="control('attachments')"></app-validation-messages>
+      </div>
+    </form>
+
+    <div class="actions mt-6 flex items-center justify-between gap-4">
+      <button type="button" (click)="close()" class="btn cancel-btn">
+        {{ 'UPDATE_ACCOUNT_DATA.CANCEL' | translate }}
+      </button>
+
+      <button type="button" class="btn green-btn" (click)="save$.next()">
+        {{ 'UPDATE_ACCOUNT_DATA.SAVE' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

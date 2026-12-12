@@ -1,0 +1,47 @@
+// Modal styles
+.modal-container {
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-white);
+  border-radius: 12px;
+
+  &::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+
+  &::-webkit-scrollbar-track {
+    border-radius: 0 12px 12px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+  }
+
+  button {
+    transition: all 0.3s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.actions {
+  .btn {
+    &.cancel-btn {
+      background-color: var(--bg-gray);
+      color: var(--color-onyx);
+
+      &:hover {
+        background-color: var(--bg-gray-dark);
+      }
+    }
+  }
+}

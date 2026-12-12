@@ -1,0 +1,281 @@
+<div class="workshop-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'REQUEST_DEATAILS.GOVERNMENTAL_ACCOUNT_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'REQUEST_DEATAILS.REQUEST_NUMBER' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.requestNumber }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_NAME' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{
+          IsCurrentLangEnglish()
+          ? profileData?.headerData?.accountManagerName
+          : profileData?.headerData?.accountManagerNameAr || '---------'
+          }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.USER_NAME' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ profileData?.headerData?.userName }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.Phone_Number' | translate
+          }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          <bdi>
+            {{ profileData?.headerData?.phoneNumber || '---------' }}
+          </bdi>
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.ACCOUNT_MANAGER_EMAIL' | translate
+          }}</span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2 truncate">
+          {{ profileData?.headerData?.email || '---------' }}
+        </h5>
+      </div>
+      <div>
+        <span class="text-[var(--color-white)] text-sm">{{
+          'ENTITY_PROFILE.COMMON.REQUEST_STATUS' | translate
+          }}</span>
+        <div class="flex items-center gap-2 bg-[var(--bg-cream-light)] rounded-full px-4 w-fit mt-2">
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-rust-dark)]"></span>
+          <span class="text-[var(--color-rust)] font-semibold">{{
+            IsCurrentLangEnglish()
+            ? profileData?.headerData?.statusName
+            : profileData?.headerData?.statusNameAr || '---------'
+            }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <p-accordion value="0" class="flex flex-col gap-10">
+        <p-accordion-panel value="0">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.GOVERNMENT.REGISTRATION_DATA' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <section class="p-4 bg-[var(--bg-soft-gray)]">
+              <div class="mb-6">
+                <span class="text-[var(--color-smoke)] text-sm">{{
+                  'ENTITY_PROFILE.COMPANY.ACCOUNT_TYPE' | translate
+                  }}</span>
+                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                  {{ 'ACCOUNTS.GOVERNMENTAL_ENTITIES' | translate }}
+                </h5>
+              </div>
+              <header>
+                <div class="flex items-center gap-2 mb-4">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'ENTITY_PROFILE.GOVERNMENT.BASIC_INFORMATION' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_CATEGORY' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.organizationCategory || '---------' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.ORGANIZATION_NAME' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.name || '---------' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.PHONE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    <bdi>{{ profileData?.governmentMainData?.phone || '---------' }}</bdi>
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.FAX' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.faxCode || '---------' }}
+                  </h5>
+                </div>
+                <div class="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  @if (profileData?.governmentMainData?.authorizationLetterAttachmentDocId) {
+                  <div>
+                    <span class="text-[var(--color-smoke)] text-sm">
+                      {{ 'ACCOUNTS.AUTHORIZATION_ATTACHMENT' | translate }}</span>
+                    <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                      <app-attachment-one-file-preview [fileName]="
+                            profileData?.governmentMainData?.authorizationLetterAttachmentDocId
+                          " [showView]="true" [fileUrl]="
+                            profileData?.governmentMainData?.authorizationLetterAttachmentDocId
+                          ">
+                      </app-attachment-one-file-preview>
+                    </h5>
+                  </div>
+                  }
+                </div>
+              </article>
+              <header>
+                <div class="flex items-center gap-2 mb-4 mt-6">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'ENTITY_PROFILE.GOVERNMENT.NATIONAL_ADDRESS' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.BUILDING_NUMBER' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.buildingNumber || '---------' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.POSTAL_CODE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.mailboxCode || '---------' }}
+                  </h5>
+                </div>
+
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.DISTRICT' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.destrict || '---------' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.STREET' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.street || '---------' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.CITY' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.city || '---------' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.SUB_NUMBER' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.subNumber || '---------' }}
+                  </h5>
+                </div>
+                <div class="md:col-span-2 lg:col-span-3">
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.SHORT_ADDRESS' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                    {{ profileData?.governmentMainData?.shortAddress || '---------' }}
+                  </h5>
+                </div>
+              </article>
+              <header>
+                <div class="flex items-center gap-2 mb-4 mt-6">
+                  <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+                    {{ 'ENTITY_PROFILE.GOVERNMENT.NATIONAL_ADDRESS' | translate }}
+                  </h2>
+                  <div class="flex-1 border-b border-gray-300"></div>
+                </div>
+              </header>
+              <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.WEBSITE' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                    {{ profileData?.governmentMainData?.websiteUrl || '---------' }}
+                  </h5>
+                </div>
+                <div>
+                  <span class="text-[var(--color-smoke)] text-sm">{{
+                    'ENTITY_PROFILE.GOVERNMENT.EMAIL' | translate
+                    }}</span>
+                  <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                    {{ profileData?.governmentMainData?.email || '---------' }}
+                  </h5>
+                </div>
+              </article>
+            </section>
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>
+            <h4 class="text-[var(--color-onyx)] font-semibold">
+              {{ 'ENTITY_PROFILE.COMMON.ASSIGNED_PERMISSIONS' | translate }}
+            </h4>
+          </p-accordion-header>
+          <p-accordion-content>
+            <div class="p-4 bg-[var(--bg-soft-gray)]">
+              <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                <li *ngFor="let service of profileData?.availableServices">
+                  {{ IsCurrentLangEnglish() ? service?.name : service?.nameAr || '---------' }}
+                </li>
+              </ul>
+              <div *ngIf="!profileData?.availableServices?.length" class="text-sm text-[var(--color-smoke)]">
+                {{ 'ENTITY_PROFILE.COMMON.NO_ASSIGNED_PERMISSIONS' | translate }}
+              </div>
+            </div>
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+    </div>
+    <app-shared-accounts-desicion-section [linkedAccount]="linkedAccount"
+      (decisionSubmitted)="back()"></app-shared-accounts-desicion-section>
+
+    <div class="actions flex justify-between items-center">
+      <button class="btn gray-btn" (click)="back()">
+        {{ 'SPEAKER.SPEAKER_BACK' | translate }}
+      </button>
+
+    </div>
+  </div>
+</div>

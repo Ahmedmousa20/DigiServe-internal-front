@@ -1,0 +1,274 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+        <app-page-breadcrumb [items]="items" />
+        <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">بيانات حساب الجهة</h3>
+    </div>
+
+    <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+        <div class="mb-6">
+            <p-tabs [(value)]="tabValue">
+                <div class="tabs-titles">
+                    <p-tablist class="my-2">
+                        <p-tab value="0">بيانات حساب الجهة</p-tab>
+                        <p-tab value="1">طلبات التراخيص</p-tab>
+                    </p-tablist>
+                </div>
+                <p-tabpanels>
+                    <p-tabpanel value="0">
+                        <app-account-details-data
+                          [headerData]="headerData"
+                          [requestNumber]="resolvedData?.linkedAccountData?.data?.requestNumber"
+                        ></app-account-details-data>
+                        <p-accordion value="0" class="flex flex-col gap-10">
+                            <p-accordion-panel value="0">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">
+                                        المعلومات الأساسية
+                                    </h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <div class="p-4 bg-[var(--bg-soft-gray)]">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                            <div class="md:col-span-2 lg:col-span-3">
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    نوع الحساب
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    -------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    رقم الموحد للمنشأة
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    نوع النشاط التجاري
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    -------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    نوع النشاط التجاري
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    اسم الشركة | المؤسسة
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    تاريخ بداية السجل
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    -------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    تاريخ نهاية السجل
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    نوع الشركة | المؤسسة
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    اسم المالك | المدير التنفيذي المسجل
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    -------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    رقم الهوية
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    البريد الالكتروني للجهة
+                                                </span>
+                                                <h5
+                                                    class="text-[var(--color-onyx)] text-base font-semibold mt-2 truncate">
+                                                    --------</h5>
+                                            </div>
+
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    الاسم الترويجي للشركة
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">
+                                                    رقم رخصة بلدي
+                                                </span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                    --------</h5>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="1">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">بيانات العنوان</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <div
+                                        class="p-4 bg-[var(--bg-soft-gray)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">رقم المبنى</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">12</h5>
+                                        </div>
+
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">الرمز البريدي</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">920011474
+                                            </h5>
+                                        </div>
+
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">الحي</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">اسم الحي
+                                            </h5>
+                                        </div>
+
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">الشارع</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">اسم الشارع
+                                            </h5>
+                                        </div>
+
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">المدينة</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">اسم
+                                                المدينة</h5>
+                                        </div>
+
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">الرقم الفرعي</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">12345</h5>
+                                        </div>
+                                        <div>
+                                            <span class="text-[var(--color-smoke)] text-sm">العنوان المختصر</span>
+                                            <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                                                العنوان المختصر
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="2">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">تفاصيل فاتورة سداد</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <div class="p-4 bg-[var(--bg-soft-gray)]">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">رقم الفاتورة</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">هل الفاتورة
+                                                    مدفوعة</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">القيمة</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">تاريخ الدفع</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">المبلغ المستحق</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">البنك</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">حساب الفاتورة</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">تاريخ الاستحقاق</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div>
+                                                <span class="text-[var(--color-smoke)] text-sm">تاريخ الانتهاء</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                            <div class="md:col-span-2 lg:col-span-3">
+                                                <span class="text-[var(--color-smoke)] text-sm">ملاحظات</span>
+                                                <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">----
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                            <p-accordion-panel value="3">
+                                <p-accordion-header>
+                                    <h4 class="text-[var(--color-onyx)] font-semibold">الصلاحيات المعينة</h4>
+                                </p-accordion-header>
+                                <p-accordion-content>
+                                    <div class="p-4 bg-[var(--bg-soft-gray)]">
+                                        <ul class="text-[var(--color-onyx)] list-disc ps-6">
+                                            <li>تقديم الطلب لخدمة إصدار ترخيص ورشة عمل</li>
+                                            <li>تقديم الطلب لخدمة إصدار ترخيص ورشة اجتماع</li>
+                                            <li>
+                                                تقديم الطلب لخدمة إصدار ترخيص ورشة دورة تدريبية
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </p-accordion-content>
+                            </p-accordion-panel>
+                        </p-accordion>
+                    </p-tabpanel>
+                    <p-tabpanel value="1">
+                        <app-account-details-inbox-list [resolvedData]="resolvedData"></app-account-details-inbox-list>
+                    </p-tabpanel>
+                </p-tabpanels>
+            </p-tabs>
+        </div>
+        <div class="actions flex justify-between items-center">
+            <button class="btn gray-btn">رجوع</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,392 @@
+<div class="cancle-request-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="items" />
+
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'CANCELLATION.PAGE_TITLE' | translate }}
+    </h3>
+  </div>
+
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6">
+    <!-- Summary -->
+    <div
+      class="bg-[var(--bg-deep-emerald)] rounded-2xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div>
+        <span class="text-[var(--color-white)] text-sm block">
+          {{ 'CANCELLATION.SUMMARY.REQUEST_NUMBER' | translate }}
+        </span>
+        <h5 class="text-[var(--color-mint-light)] text-base font-semibold mt-2">
+          {{ cancellation?.applicationNumber ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'CANCELLATION.SUMMARY.REQUEST_TYPE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(cancellation, 'requestType') ?? '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm block" (click)="viewDetailsModal()">
+          {{ 'CANCELLATION.SUMMARY.APPLICANT_NAME' | translate }}
+        </span>
+        <button type="button" class="text-[var(--color-mint-light)] text-base font-semibold mt-2"
+          [disabled]="!cancellation?.creationUser" (click)="viewDetailsModal()">
+          {{ getArAndEnProprety(cancellation, 'entityName') ?? '-' }}
+        </button>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'CANCELLATION.SUMMARY.STATUS' | translate }}
+        </span>
+        <div class="flex items-center gap-2 bg-[var(--bg-ice-blue)] rounded-full px-4 w-fit mt-2">
+          <span class="w-[10px] h-[10px] rounded-full bg-[var(--bg-royal)]"></span>
+          <span class="text-[var(--color-royal)] font-semibold">
+            {{ getArAndEnProprety(cancellation, 'status') ?? '-' }}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'CANCELLATION.SUMMARY.SENT_DATE' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ cancellation.creationDate ? (cancellation.creationDate | date: 'dd/MM/yyyy') : '-' }}
+        </h5>
+      </div>
+
+      <div>
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'CANCELLATION.SUMMARY.ASSIGNEE_NAME' | translate }}
+        </span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getArAndEnProprety(cancellation, 'assigneeName') ?? '-' }}
+        </h5>
+      </div>
+      <div *ngIf="showManager()">
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'REQUEST_DEATAILS.MANAGER_RESPONSIBLE' | translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getManagerName() }}
+        </h5>
+      </div>
+      <div *ngIf="showGeneralManager()">
+        <span class="text-[var(--color-white)] text-sm">
+          {{ 'REQUEST_DEATAILS.GENERAL_MANAGER_RESPONSIBLE' | translate }}</span>
+        <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+          {{ getGeneralManagerName() }}
+        </h5>
+      </div>
+    </div>
+
+    <!-- Warnings -->
+    <section class="flex flex-col gap-4 mb-[40px]">
+      <!-- Warning 1 -->
+
+      <!-- Warning 3 -->
+      <div
+        class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-blue)]">
+        <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+              fill="#175CD3" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+              fill="#175CD3" />
+          </svg>
+        </div>
+        <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+          {{ 'CANCELLATION.WARNINGS.WARNING_3_TEXT' | translate }}
+        </div>
+      </div>
+
+      <!-- Warning 4 -->
+      <div
+        class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-blue)]">
+        <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+              fill="#175CD3" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+              fill="#175CD3" />
+          </svg>
+        </div>
+        <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+          {{ 'CANCELLATION.WARNINGS.WARNING_4_TEXT' | translate }}
+        </div>
+      </div>
+
+      <!-- Warning 5 -->
+      <div
+        class="flex items-center gap-4 px-6 py-4 rounded-[8px] border border-[var(--border-silver)] bg-white border-s-[8px] border-s-[var(--border-blue)]">
+        <div class="w-[40px] h-[40px] flex-grow-0 p-[10px] rounded-full bg-[#eff8ff]">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m9.576 9.792-.207-.001a.625.625 0 1 1 0-1.25h.029c.17 0 .355 0 .511.02.183.025.417.089.613.285.197.197.26.43.284.613.021.156.021.34.021.512v4.195a.625.625 0 1 1-1.25 0V9.792zM9.994 5.833a.833.833 0 0 0 0 1.666H10a.833.833 0 0 0 0-1.666h-.007z"
+              fill="#175CD3" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M1.042 10a8.958 8.958 0 1 0 17.917 0 8.958 8.958 0 0 0-17.917 0zM10 17.707A7.708 7.708 0 1 1 10 2.29a7.708 7.708 0 0 1 0 15.417z"
+              fill="#175CD3" />
+          </svg>
+        </div>
+        <div class="text-[16px] font-semibold leading-[1.5] text-[#1f2a37]">
+          {{ 'CANCELLATION.WARNINGS.WARNING_5_TEXT' | translate }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Base Request -->
+    <section class="bg-[#1f2a37] rounded-2xl p-4 sm:p-6 mb-6">
+      <header>
+        <h3 class="text-white mb-4 font-semibold">
+          {{ 'CANCELLATION.BASE_REQUEST.TITLE' | translate }}
+        </h3>
+      </header>
+
+      <article class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'CANCELLATION.BASE_REQUEST.REQUEST_NUMBER' | translate }}
+          </span>
+          <h5 (click)="openMainRequest()" class="text-[#88d8ad] cursor-pointer text-base font-semibold mt-2">
+            {{ parentInbox?.applicationNumber ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'CANCELLATION.BASE_REQUEST.CREATION_DATE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ baseRequest?.creationDate ? (baseRequest?.creationDate | date: 'dd/MM/yyyy') : '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.NAME_IN_ARABIC' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ baseRequest.nameAr || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.NAME_IN_ENGLISH' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ baseRequest.nameEn || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.ISSUE_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ baseRequest?.issueDateGregorian | date: 'dd/MM/yyyy' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.DUE_DATE_GREGORIAN' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ (baseRequest?.dueDateGregorian | date: 'dd/MM/yyyy') || '---' }}
+          </h5>
+        </div>
+        <div>
+          <span class="text-[var(--color-white)] text-sm"> حالة الطلب </span>
+
+          <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2" [ngClass]="
+              getStatusStyle(parentInbox.fkStatusId ?? 0)?.badge || 'bg-[var(--bg-cream-light)]'
+            ">
+            <span class="w-[10px] h-[10px] rounded-full" [ngClass]="
+                getStatusStyle(parentInbox.fkStatusId ?? 0)?.dot || 'bg-[var(--bg-rust-dark)]'
+              "></span>
+
+            <span class="font-semibold"
+              [ngClass]="getStatusStyle(parentInbox?.fkStatusId ?? 0) || 'text-[var(--color-rust)]'">
+              {{ getArAndEnProprety(parentInbox, 'statusName') || '---' }}
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.APPLIED_LICENSE_TYPE' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(parentInbox, 'serviceName') || '---' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.CITY_GOVERNMENT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(parentInbox, 'city') ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'WORKSHOP_MOD.MAIN_SUMMARY_LOCATION' | translate }}
+          </span>
+          <h5 class="text-[#88d8ad] cursor-pointer text-base font-semibold mt-2">
+            {{ getArAndEnProprety(baseRequest.location, 'name') ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'CANCELLATION.BASE_REQUEST.ENTITY' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ getArAndEnProprety(cancellation, 'entityName') ?? '-' }}
+          </h5>
+        </div>
+
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.TOTAL_EXPECTED_ATTENDANCE_COUNT' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{
+            baseRequest
+            ? (baseRequest?.localAttendeesNumber ?? 0) +
+            (baseRequest?.internationalAttendeesNumber ?? 0)
+            : '-'
+            }}
+          </h5>
+        </div>
+        @if(baseRequest?.owningEntityName){
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'EMP_PRIVWE.BASE_REQUEST_SUMMARY.OWNER_ENTITY_NAME' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ baseRequest?.owningEntityName ?? '-' }}
+          </h5>
+        </div>
+        }
+        @if(parentInbox?.licenseNumber){
+        <div>
+          <span class="text-[var(--color-white)] text-sm">
+            {{ 'CANCELLATION.BASE_REQUEST.CURRENT_LICENSE_NO' | translate }}
+          </span>
+          <h5 class="text-[var(--color-white)] text-base font-semibold mt-2">
+            {{ parentInbox?.licenseNumber ?? '-' }}
+          </h5>
+        </div>
+        }
+      </article>
+    </section>
+
+    <!-- Tabs -->
+    <div class="mb-6">
+      <p-tabs [(value)]="tabValue">
+        <p-tablist class="my-2">
+          <p-tab value="0">{{ 'CANCELLATION.TABS.REQUEST_DATA' | translate }}</p-tab>
+          <p-tab value="1">{{ 'CANCELLATION.TABS.DECISIONS_LOG' | translate }}</p-tab>
+          <p-tab value="2">{{ 'CANCELLATION.TABS.INVOICE_DETAILS' | translate }}</p-tab>
+        </p-tablist>
+
+        <p-tabpanels>
+          <!-- TAB 0 -->
+          <p-tabpanel value="0">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'CANCELLATION.REQUEST_DATA.CANCEL_REASON_PANEL_TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <div class="p-4 bg-[var(--bg-soft-gray)]">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      <div class="lg:col-span-3">
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'CANCELLATION.REQUEST_DATA.CANCEL_REASON_LABEL' | translate }}
+                        </span>
+                        <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+                          {{ cancellation?.cancellationReason ?? '-' }}
+                        </h5>
+                      </div>
+
+                      <div>
+                        <span class="text-[var(--color-smoke)] text-sm">
+                          {{ 'CANCELLATION.REQUEST_DATA.WORKPLAN_LABEL' | translate }}
+                        </span>
+                        <div class="file-input-like mt-2">
+                          <app-attachment-one-file-preview [fileName]="cancellation?.attachementUrl" [showView]="true"
+                            [fileUrl]="cancellation?.attachementUrl">
+                          </app-attachment-one-file-preview>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 1 -->
+          <p-tabpanel value="1">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'REQUEST_DEATAILS.DECISIONS_HISTORY' | translate }}
+                  </h4>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <app-decision-log-tab [logs]="cancellation?.requestActionLogs ?? []"></app-decision-log-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+
+          <!-- TAB 2 -->
+          <p-tabpanel value="2">
+            <p-accordion value="0" class="flex flex-col gap-10">
+              <p-accordion-panel value="0">
+                <p-accordion-header>
+                  <h4 class="text-[var(--color-onyx)] font-semibold">
+                    {{ 'CANCELLATION.INVOICE.TITLE' | translate }}
+                  </h4>
+                </p-accordion-header>
+                <p-accordion-content>
+                  <app-pill-payment-tab [invoice]="cancellation.invoice?.[0] ?? null"></app-pill-payment-tab>
+                </p-accordion-content>
+              </p-accordion-panel>
+            </p-accordion>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+    <app-shared-decision-section *ngIf="canDecide()" [isVisible]="true" [showPickButton]="false" [applicationInbox]="inbox"
+      [requestNumber]="cancellation.requestNumber" translationPrefix="INFORMATIVE_MOD"></app-shared-decision-section>
+    <div class="actions flex justify-between items-center">
+      <button [routerLink]="['/pending-list-container']" class="btn gray-btn">
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+      <div class="flex gap-1">
+        <app-pick-button [applicationInbox]="inbox"></app-pick-button>
+      </div>
+    </div>
+  </div>
+</div>

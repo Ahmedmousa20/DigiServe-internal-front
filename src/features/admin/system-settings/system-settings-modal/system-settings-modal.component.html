@@ -1,0 +1,53 @@
+<div [dir]="direction" class="modal-container">
+  <div class="p-6">
+    <button class="block ms-auto" (click)="close()">
+      <i class="pi pi-times"></i>
+    </button>
+    <h3 class="text-[#1f2a37 font-[600] mb-4 text-lg sm:text-xl mt-2">
+      {{ 'SYSTEM_SETTINGS_PAGE.EDIT_SETTING' | translate }}
+    </h3>
+    <form [formGroup]="form" class="">
+      <div class="relative mb-4">
+        <label class="label" for="systemSettingOptions-popup">
+          {{ 'SYSTEM_SETTINGS_PAGE.TYPE' | translate }}
+        </label>
+        <div class="relative">
+          <p-select [showClear]="true" [options]="systemSettingOptions" class="w-full peer" formControlName="typeId"
+            id="systemSettingOptions-popup" name="systemSettingOptions-popup" [optionLabel]="langOptionLabel"
+            optionValue="id" placeholder="{{ 'SYSTEM_SETTINGS_PAGE.TYPE' | translate }}">
+          </p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+      </div>
+      <div class="relative mb-4">
+        <label class="label" for="nameAr">{{ 'SYSTEM_SETTINGS_PAGE.NAME_AR' | translate }}</label>
+        <input formControlName="nameAr" placeholder="{{ 'SYSTEM_SETTINGS_PAGE.NAME_AR' | translate }}" class="peer"
+          fluid="true" id="nameAr" pInputText type="text" />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+      </div>
+      <div class="relative mb-4">
+        <label class="label" for="nameEn">{{ 'SYSTEM_SETTINGS_PAGE.NAME_EN' | translate }}</label>
+        <input formControlName="nameEn" placeholder="{{ 'SYSTEM_SETTINGS_PAGE.NAME_EN' | translate }}" class="peer"
+          fluid="true" id="nameEn" pInputText type="text" />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+      </div>
+      <div class="relative mb-4">
+        <label class="label" for="value">{{ 'SYSTEM_SETTINGS_PAGE.VALUE' | translate }}</label>
+        <input formControlName="value" placeholder="{{ 'SYSTEM_SETTINGS_PAGE.VALUE' | translate }}" class="peer"
+          fluid="true" id="value" pInputText type="text" min="1" />
+        <span
+          class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+      </div>
+
+      <div class="actions mt-6 flex items-center justify-between gap-4">
+        <button (click)="close()" class="btn gray-btn">{{ 'COMMON.CANCEL' | translate }}</button>
+        <button (click)="save$.next()" class="btn green-btn">
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

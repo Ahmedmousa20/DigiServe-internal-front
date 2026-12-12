@@ -1,0 +1,110 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+    <!-- تصنيف الموقع -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.CATEGORY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(hostPlace?.locationCategory, 'name') || '---' }}
+      </h5>
+    </div>
+
+    <!-- المنطقة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.REGION' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(hostPlace?.region, 'lookup') || '---' }}
+      </h5>
+    </div>
+
+    <!-- المدينة / المحافظة -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.CITY' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ translate(hostPlace?.city, 'subLookup') || '---' }}
+      </h5>
+    </div>
+
+    <!-- اسم الموقع -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.NAME' | translate }}
+      </span>
+      <h5 class="text-[var(--bg-deep-emerald)] text-base font-semibold mt-2 underline cursor-pointer"
+        (click)="openLocationDetailsDialog(hostPlace?.location?.id)">
+        {{ translate(hostPlace?.location, 'name') || '---' }}
+      </h5>
+    </div>
+
+    <!-- عدد القاعات المخصصة للعرض -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.DISPLAY_AREA' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.numberRegions ?? '---' }}
+      </h5>
+    </div>
+
+    <!-- مساحة موقع الفعالية بالمتر المربع -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.AREA' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.location?.totalArea ?? '---' }}
+        <span>
+          {{ 'EMP_PRIVWE.LOCATION.M2' | translate }}
+        </span>
+      </h5>
+    </div>
+
+    <!-- مقدار المساحة المستأجرة بالمتر المربع -->
+    <div>
+      <span class="text-[var(--color-smoke)] text-sm">
+        {{ 'EMP_PRIVWE.LOCATION.RANTED_AREA' | translate }}
+      </span>
+      <h5 class="text-[var(--color-onyx)] text-base font-semibold mt-2">
+        {{ hostPlace?.amountOfRentedArea ?? '---' }}
+        <span>
+          {{ 'EMP_PRIVWE.LOCATION.M2' | translate }}
+        </span>
+      </h5>
+    </div>
+  </div>
+
+  <!-- القاعات المخصصة للعرض -->
+  <header>
+    <div class="flex items-center gap-2 mt-6 mb-2">
+      <h2 class="text-sm font-normal text-[var(--color-slate-light)] whitespace-nowrap">
+        {{ 'EMP_PRIVWE.LOCATION.HALLS' | translate }}
+      </h2>
+      <div class="flex-1 border-b border-gray-300"></div>
+    </div>
+  </header>
+
+  <p-table [value]="hostPlace?.requestHalls ?? []">
+    <ng-template #header>
+      <tr>
+        <th class="w-[50%]">{{ 'EMP_PRIVWE.LOCATION.HALL_NAME' | translate }}</th>
+        <th class="w-[50%]">{{ 'EMP_PRIVWE.LOCATION.HALL_CAPACITY' | translate }}</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-hall>
+      <tr>
+        <td class="!bg-[var(--bg-soft-gray)]">
+          {{ translate(hall, 'name') || '---' }}
+        </td>
+        <td class="!bg-[var(--bg-soft-gray)]">
+          {{ hall?.capacity ?? '---' }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

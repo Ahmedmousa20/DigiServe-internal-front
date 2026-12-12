@@ -1,0 +1,33 @@
+<div class="modal-container">
+    <div class="p-6">
+        <button class="block ms-auto" (click)="cancel()">
+            <i class="pi pi-times"></i>
+        </button>
+        <h3 class="text-[var(--color-charcoal)] font-[600] mb-4 text-lg sm:text-xl">{{ 'COMMON.ASSIGN_RESPONSIBLE_PERSON' | translate }}</h3>
+        <div class="mb-6">
+            <label class="label" for="regionSelect">{{ 'COMMON.RESPONSIBLE_NAME' | translate }}</label>
+            <div class="relative">
+                    <p-select
+        class="w-full"
+        [options]="employees"
+        [optionLabel]="getResponsibleUserPropName()"
+        optionValue="userId"
+        [(ngModel)]="selectedEmployee"
+        placeholder="{{ 'COMMON.SELECT_RESPONSIBLE_PERSON' | translate }}"
+        [filter]="true"
+        filterBy="fullNameAr">
+      </p-select>
+                <span
+                    class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"></span>
+            </div>
+        </div>
+        <div class="actions mt-6 flex items-center justify-between gap-2">
+            <button class="btn gray-btn border border-[#d2d6db] !bg-[#fff] hover:!bg-[#d2d6db]" (click)="cancel()">
+                {{ 'COMMON.CANCEL' | translate }}
+            </button>
+            <button class="btn green-btn" (click)="confirm()">
+                {{ 'COMMON.CONFIRM' | translate }}
+            </button>
+        </div>
+    </div>
+</div>

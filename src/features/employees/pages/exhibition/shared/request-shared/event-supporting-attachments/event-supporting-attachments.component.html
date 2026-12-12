@@ -1,0 +1,25 @@
+<div class="p-4 bg-[var(--bg-soft-gray)]">
+    <p-table [value]="attendance">
+        <ng-template #header>
+            <tr>
+                <th>اسم الملف</th>
+                <th class="w-[50px]">خيارات</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-attendance>
+            <tr>
+                <td class="!bg-[#f9fafb]">Document Name</td>
+                <td class="!bg-[#f9fafb]">
+                    <div class="flex gap-2">
+                        <button class="p-button p-button-text p-button-outlined">
+                            <i class="pi pi-eye"></i>
+                        </button>
+                        <button class="btn black-btn !px-2">
+                            <i class="pi pi-download"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

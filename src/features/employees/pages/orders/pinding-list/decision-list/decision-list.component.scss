@@ -1,0 +1,63 @@
+/* decision-list.component.scss */
+
+:host .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+
+/* IMPORTANT: increase specificity + !important to beat PrimeNG */
+:host .badge.badge-green {
+  background: #e8f8ee !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+
+:host .badge.badge-blue {
+  background: #e8f1ff !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+
+:host .badge.badge-red {
+  background: #ffecec !important;
+  color: #b91c1c !important;
+  border-color: #fca5a5 !important;
+}
+
+:host .badge.badge-gray {
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  border-color: #d1d5db !important;
+}
+
+
+  /* Blue - Under Processing */
+.badge-blue { background: #e8f1ff; color: #1d4ed8; }
+.dot-blue { background: #1d4ed8; }
+
+/* Orange - Pending requirements / invoice */
+.badge-orange { background: #FFFAEB; color: #93370D; }
+.dot-orange { background: #93370D; }
+
+/* Green - License Issued */
+.badge-green { background: #ECFDF3; color: #085D3A; }
+.dot-green { background: #085D3A; }
+
+/* Purple - Invoice Expired */
+.badge-purple { background: #EFF8FF; color: #1849A9; }
+.dot-purple { background: #1849A9; }
+
+/* Red - Rejected */
+.badge-red { background: #FEF3F2; color: #912018; }
+.dot-red { background: #912018; }
+
+/* Gray - Draft/default */
+.badge-gray { background: #F9FAFB; color: #1F2A37; }
+.dot-gray { background: #1F2A37; }

@@ -1,0 +1,233 @@
+<div class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-onyx)]">
+      {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.TITLE' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+    <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light-main)]">
+      <div class="flex items-center justify-between">
+        <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+          {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.FILTER_TITLE' | translate }}
+        </h5>
+      </div>
+      <div class="pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+          <div class="relative">
+            <label class="label" for="companyNameAr">
+              {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.COMPANY_NAME' | translate }}
+            </label>
+            <input
+              placeholder="{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.COMPANY_NAME' | translate }}"
+              class="peer"
+              fluid="true"
+              id="companyNameAr"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.companyNameAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="managerNameAr">
+              {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_NAME' | translate }}
+            </label>
+            <input
+              placeholder="{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_NAME' | translate }}"
+              class="peer"
+              fluid="true"
+              id="managerNameAr"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.managerNameAr"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="managerEmail">
+              {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_EMAIL' | translate }}
+            </label>
+            <input
+              placeholder="{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_EMAIL' | translate }}"
+              class="peer"
+              fluid="true"
+              id="managerEmail"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.managerEmail"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div class="relative">
+            <label class="label" for="managerPhone">
+              {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_PHONE' | translate }}
+            </label>
+            <input
+              placeholder="{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_PHONE' | translate }}"
+              class="peer"
+              fluid="true"
+              id="managerPhone"
+              pInputText
+              type="text"
+              [(ngModel)]="filterModel.managerPhone"
+            />
+            <span
+              class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+            ></span>
+          </div>
+
+          <div>
+            <label class="label" for="regionSelect">
+              {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.IS_SERVICE_SUSPENDED' | translate }}
+            </label>
+            <div class="relative">
+              <p-select
+                class="w-full peer"
+                [options]="serviceSuspensionOptions"
+                [(ngModel)]="selectedSuspensionStatus"
+                placeholder="{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.IS_SERVICE_SUSPENDED' | translate }}"
+              >
+                <ng-template let-option pTemplate="item">
+                  {{ option.label }}
+                </ng-template>
+              </p-select>
+
+              <span
+                class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 peer-focus-within:left-0 peer-focus-within:w-full"
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions flex items-center gap-4 pt-6 lg:col-span-3">
+          <button (click)="search()" class="btn black-btn">
+            {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.SEARCH' | translate }}
+          </button>
+          <button (click)="resetSearch()" class="btn gray-btn border border-[#d2d6db]">
+            {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.RESET' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <div
+        class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10"
+      >
+        <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+          {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.LIST' | translate }} “{{
+            paginationInfo.totalItems || 0
+          }}”
+        </h4>
+        <button
+          (click)="exportExcel('LinkedAccountEternalUsers.xlsx', true, false, false)"
+          class="table-head-action-btn"
+        >
+          <img src="/assets/icons/excel.svg" alt="" />
+        </button>
+      </div>
+
+      <!-- External Users Linked Table -->
+      @if (list && list.length > 0) {
+        <p-table [value]="list">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.ENTITY_TYPE' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.COMPANY_NAME_COLUMN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_NAME_COLUMN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_PHONE_COLUMN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.MANAGER_EMAIL_COLUMN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.COMMERCIAL_RECORD' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.COMPANY_SSN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.IS_SERVICE_SUSPENDED_COLUMN' | translate }}</th>
+              <th>{{ 'LINKED_ACCOUNT_EXTERNAL_USERS.ACTIONS' | translate }}</th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-model>
+            <tr>
+              <td>
+                <a
+                  class="text-[var(--color-emerald)] cursor-pointer"
+                  (click)="RuterToPage(model.id)"
+                >
+                  {{ getLocalizedValue(model, 'entityTypeNameEn', 'entityTypeNameAr') }}
+                </a>
+              </td>
+              <td>{{ getLocalizedValue(model, 'companyNameEn', 'companyNameAr') }}</td>
+              <td>
+                <div
+                  class="text-[var(--color-emerald)] cursor-pointer"
+                  (click)="openManagerProfile(model)"
+                >
+                  {{ getLocalizedValue(model, 'managerNameEn', 'managerNameAr') }}
+                </div>
+              </td>
+              <td><bdi>{{ model.managerPhone }}</bdi></td>
+              <td>{{ model.managerEmail }}</td>
+              <td>{{ model.companyCommercialRecord }}</td>
+              <td>{{ model.companySSN }}</td>
+              <td class="text-center">
+                <ng-container *ngIf="!model.isServiceSuspended; else active">
+                  <img src="/assets/icons/success-icon.svg" [alt]="'COMMON.ACTIVE' | translate" />
+                </ng-container>
+                <ng-template #active>
+                  <img src="/assets/icons/error-icon.svg" [alt]="'COMMON.INACTIVE' | translate" />
+                </ng-template>
+              </td>
+              <td class="text-center">
+                <button
+                  class="p-2 rounded font-bold text-sm"
+                  [ngClass]="{
+                    'bg-[var(--bg-rose-light)] text-[var(--color-crimson)]':
+                      !model.isServiceSuspended,
+                    'bg-[var(--bg-soft-gray)] text-[var(--color-charcoal)]':
+                      model.isServiceSuspended,
+                  }"
+                  (click)="toggleServiceSuspension(model)"
+                >
+                  {{
+                    model.isServiceSuspended
+                      ? ('LINKED_ACCOUNT_EXTERNAL_USERS.UNSUSPEND_SERVICES' | translate)
+                      : ('LINKED_ACCOUNT_EXTERNAL_USERS.SUSPEND_SERVICES' | translate)
+                  }}
+                </button>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      } @else {
+        <div class="flex items-center justify-center h-64">
+          <p class="text-[var(--color-gray-500)]">
+            {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.NO_RESULTS' | translate }}
+          </p>
+        </div>
+      }
+
+      <p-paginator
+        class="mt-6"
+        (onPageChange)="onPageChange($event)"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="paginationInfo.totalItems || 0"
+        [rowsPerPageOptions]="[10, 20, 30]"
+      />
+    </div>
+
+    <div class="mt-6">
+      <button class="btn gray-btn">
+        {{ 'LINKED_ACCOUNT_EXTERNAL_USERS.BACK' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+<div dir="rtl" class="home-page custom-container pt-10 pb-12 bg-[var(--bg-gray-light-main)]">
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-6 mb-6">
+    <app-page-breadcrumb [items]="breadcrumbs" />
+    <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-[#161616]">
+      {{ 'PRIVILEGE.ACCOUNT_TYPES_AND_PERMISSIONS' | translate }}
+    </h3>
+  </div>
+  <div class="bg-[var(--bg-white)] rounded-2xl p-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        *ngFor="let item of EntityTypes"
+        class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6"
+      >
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">
+          {{ translateService.currentLang === 'ar' ? item.nameAr : item.name }}
+        </h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          {{ serviceCounts[item.id] || 0 }}
+          {{ 'PRIVILEGE.PERMISSIONS' | translate }}
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(item.id)">
+          {{ 'PRIVILEGE.ASSIGN_PERMISSIONS_TO_ACCOUNT_TYPE' | translate }}
+        </button>
+      </div>
+      <!-- <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6">
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">شركات ومؤسسات القطاع الخاص</h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          5 صلاحيات
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(2)">
+          تعيين الصلاحيات لنوع الحساب
+        </button>
+      </div>
+      <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6">
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">حساب الجهات الحكومية</h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          5 صلاحيات
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(3)">
+          تعيين الصلاحيات لنوع الحساب
+        </button>
+      </div>
+      <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6">
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">المقرات المستضيفة</h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          5 صلاحيات
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(4)">
+          تعيين الصلاحيات لنوع الحساب
+        </button>
+      </div>
+      <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6">
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">حساب المنظمات غير الربحية</h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          5 صلاحيات
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(5)">
+          تعيين الصلاحيات لنوع الحساب
+        </button>
+      </div>
+      <div class="border border-[var(--border-silver)] rounded-2xl p-4 flex flex-col gap-6">
+        <div
+          class="bg-[var(--bg-mint-cloud)] h-12 w-12 rounded-lg flex items-center justify-center"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M7.2 1.25h.09c1.587 0 2.477 0 3.235.12a9.75 9.75 0 0 1 8.105 8.105c.12.758.12 1.648.12 3.235v8.54H20a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5h1.25V3.2c0-.542.168-1.054.554-1.429.382-.371.888-.521 1.396-.521zm-.45 20V3.2c0-.234.067-.322.1-.353.035-.035.129-.097.35-.097 1.7 0 2.464.002 3.09.102A8.251 8.251 0 0 1 16.78 8.25H14a.75.75 0 0 0 0 1.5h3a.753.753 0 0 0 .152-.015c.085.55.096 1.21.098 2.515H14a.75.75 0 0 0 0 1.5h3.25v2.5H14a.75.75 0 0 0 0 1.5h3.25v3.5H6.75z"
+              fill="#1B8354"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-[var(--color-charcoal)]">المتحدثين</h3>
+        <div
+          class="text-[var(--color-charcoal)] font-[500] bg-[var(--bg-soft-gray)] rounded px-3 py-1 w-fit"
+        >
+          5 صلاحيات
+        </div>
+        <button class="btn green-btn w-fit" (click)="openDialog(6)">
+          تعيين الصلاحيات لنوع الحساب
+        </button>
+      </div> -->
+    </div>
+
+    <div class="mt-6">
+      <button [routerLink]="['/admin-home']" class="btn gray-btn">
+        {{ 'COMMON.BACK_TO_HOME' | translate }}
+      </button>
+    </div>
+  </div>
+</div>

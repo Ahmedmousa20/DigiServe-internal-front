@@ -1,0 +1,238 @@
+<div class="bg-[var(--bg-white)] rounded-2xl p-4 sm:p-8 border border-[var(--border-silver)]">
+  <div class="p-6 sm:p-8 rounded-2xl bg-[var(--bg-gray-light)]">
+    <div class="flex items-center justify-between">
+      <h5 class="text-base sm:text-lg md:text-xl font-bold text-[var(--color-onyx)]">
+        {{ 'VISA_LIST.SEARCH_FILTER' | translate }}
+      </h5>
+    </div>
+
+    <div class="pt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.REQUEST_NUMBER' | translate }}</label>
+          <input [(ngModel)]="filterModel.applicationNumber" [placeholder]="'VISA_LIST.REQUEST_NUMBER' | translate"
+            class="peer block w-full" pInputText type="text" />
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.CREATION_DATE_FROM' | translate }}</label>
+          <p-datepicker [(ngModel)]="filterModel.creationDateFrom" [iconDisplay]="'input'" [showIcon]="true"
+            class="peer block w-full" [placeholder]="'VISA_LIST.DATE_PLACEHOLDER' | translate">
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.CREATION_DATE_TO' | translate }}</label>
+          <p-datepicker [(ngModel)]="filterModel.creationDateTo" [iconDisplay]="'input'" [showIcon]="true"
+            class="peer block w-full" [placeholder]="'VISA_LIST.DATE_PLACEHOLDER' | translate">
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.REQUESTING_ENTITY' | translate }}</label>
+          <p-select [options]="entityTypes" [(ngModel)]="filterModel.entityTypeId" [optionLabel]="getlookupPropName()"
+            optionValue="id" [showClear]="true" class="w-full peer"
+            [placeholder]="'VISA_LIST.REQUESTING_ENTITY' | translate"></p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.EVENT_TYPE' | translate }}</label>
+          <p-select [options]="services" [(ngModel)]="filterModel.fkServiceId" [optionLabel]="getlookupPropName()"
+            optionValue="id" [showClear]="true" class="w-full peer"
+            [placeholder]="'VISA_LIST.EVENT_TYPE' | translate"></p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.START_DATE_FROM' | translate }}</label>
+          <p-datepicker [(ngModel)]="filterModel.issueDateGregorianFrom" [iconDisplay]="'input'" [showIcon]="true"
+            class="peer block w-full" [placeholder]="'VISA_LIST.DATE_PLACEHOLDER' | translate">
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.START_DATE_TO' | translate }}</label>
+          <p-datepicker [(ngModel)]="filterModel.dueDateGregorianTo" [iconDisplay]="'input'" [showIcon]="true"
+            class="peer block w-full" [placeholder]="'VISA_LIST.DATE_PLACEHOLDER' | translate">
+            <ng-template pTemplate="inputicon">
+              <img alt="" src="assets/icons/calender-icon.svg" />
+            </ng-template>
+          </p-datepicker>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative">
+          <label class="label">{{ 'VISA_LIST.REQUEST_STATUS' | translate }}</label>
+          <p-select [(ngModel)]="filterModel.fkStatusId" [options]="statuses" [optionLabel]="getStatusPropName()"
+            optionValue="id" [showClear]="true" class="w-full peer"
+            [placeholder]="'VISA_LIST.REQUEST_STATUS' | translate"></p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+        <div class="relative lg:col-span-1 xl:col-span-1">
+          <label class="label">{{ 'VISA_LIST.LICENSING_OFFICER' | translate }}</label>
+          <p-select [(ngModel)]="filterModel.employeeUserId" [options]="responsibleUsers" [filter]="true"
+            [optionLabel]="getResponsibleUserPropName()" optionValue="fkUserId" [showClear]="true" class="w-full peer"
+            [placeholder]="'VISA_LIST.LICENSING_OFFICER' | translate"></p-select>
+          <span
+            class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all peer-focus-within:left-0 peer-focus-within:w-full"></span>
+        </div>
+
+      </div>
+
+      <div class="actions flex justify-start items-center gap-4 pt-6">
+        <button class="btn black-btn" (click)="searchData()">
+          {{ 'VISA_LIST.SEARCH' | translate }}
+        </button>
+        <button class="btn gray-btn border border-[#d2d6db]" (click)="resetSearch()">
+          {{ 'VISA_LIST.RESET' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <div class="flex items-start xl:items-center justify-between flex-col xl:flex-row gap-4 rounded-lg mb-6 mt-10">
+      <h4 class="text-lg sm:text-xl md:text-2xl font-bold text-[var(--color-onyx)]">
+        {{ 'VISA_LIST.SEARCH_RESULTS_COUNT' | translate }} "{{ paginationInfo?.totalItems }}"
+      </h4>
+      <div class="flex justify-between items-center gap-4">
+        <button class="table-head-action-btn" *ngIf="paginationInfo?.totalItems">
+          <img src="/assets/icons/excel.svg" alt="" (click)="exportExcel('visa-list.xlsx')" />
+        </button>
+        <button class="table-head-action-btn" (click)="searchData()">
+          <img src="/assets/icons/leading-icon.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    @if (list && list.length > 0) {
+    <p-table [value]="list" [lazy]="true" [lazyLoadOnInit]="false" (onLazyLoad)="sortTable($event)"
+      [sortField]="'CreationDate'" [sortOrder]="-1" [rows]="rows" [first]="first">
+      <ng-template #header>
+        <tr>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.REQUEST_NUMBER' | translate }}</th>
+          <th pSortableColumn="CreationDate">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'VISA_LIST.TABLE_HEADERS.CREATION_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+            </div>
+          </th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.REQUESTING_ENTITY' | translate }}</th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.EVENT_NUMBER' | translate }}</th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.SHORT_NAME' | translate }}</th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.EVENT_TYPE' | translate }}</th>
+          <th pSortableColumn="CreationDate">
+            <div class="flex items-center justify-between gap-2">
+              {{ 'VISA_LIST.TABLE_HEADERS.START_DATE' | translate }}
+              <img src="/assets/icons/sort-icon.svg" alt="" />
+            </div>
+          </th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.REQUEST_STATUS' | translate }}</th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.LICENSING_OFFICER' | translate }}</th>
+          <th>{{ 'VISA_LIST.TABLE_HEADERS.OPTIONS' | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template #body let-item>
+        <tr>
+          <td>
+            <a class="text-[var(--color-emerald)] cursor-pointer" (click)="openRequest(item)">
+              {{ item.applicationNumber }}
+            </a>
+          </td>
+          <td>{{ item.creationDate | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ item.entityName() }}</td>
+          <td>{{ item.parentApplicationNumber }}</td>
+          <td>{{ item.shortName }}</td>
+          <td>{{ item.getServiceName() }}</td>
+          <td>{{ item.parentIssueDateGregorian | date: 'dd/MM/yyyy' }}</td>
+          <td>
+            @let st = getStatusStyle(item.fkStatusId);
+            <div class="flex items-center gap-2 rounded-full px-4 w-fit mt-2" [ngClass]="st.badge">
+              <span class="w-[10px] h-[10px] rounded-full" [ngClass]="st.dot"></span>
+
+              <span class="font-semibold">
+                {{ item.statusName() }}
+              </span>
+            </div>
+          </td>
+          <td>{{ item.employeeName() }}</td>
+          <td>
+            <div class="flex align-items gap-4">
+              @if (!canDecide(item)) {
+              <button class="table-action-gray-btn flex align-items gap-4" (click)="openRequest(item)">
+                <img src="/assets/icons/view.svg" [alt]="'VISA_LIST.ACTIONS.VIEW_ALT' | translate" />
+              </button>
+              }
+
+              @if (canPick(item) && isInternalLicenseUser()) {
+              <app-pick-button [showAssign]="false" [applicationInbox]="item" (picked)="reloadResolver()"
+                (assigned)="reloadResolver()"></app-pick-button>
+              }
+
+              @if (canDecide(item) && isInternalLicenseUser()) {
+              <button class="btn green-btn" (click)="openRequest(item)">
+                {{ 'MY_MISSIONS.ACTION_DECIDE' | translate }}
+              </button>
+              }
+
+              @if (
+              !hasOnlyReadOnlyRole() &&
+              canremoveunvisible(item.fkStatusId) &&
+              isInternalLicenseUser()
+              ) {
+              <button (click)="makeRequestUnVisibled(item)"
+                class="table-action-red-btn flex align-items gap-1 text-[var(--color-crimson-dark)] font-medium !min-w-[100px]">
+                <img src="/assets/icons/delete-action.svg" [alt]="'VISA_LIST.ACTIONS.DELETE_ALT' | translate" />
+                {{ 'COMMON.REMOVE' | translate }}
+              </button>
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+    } @else {
+    <div class="flex items-center justify-center h-64">
+      <p class="text-[var(--color-gray-500)]">
+        {{ 'COMMON.NO_DATA_TO_SHOW' | translate }}
+      </p>
+    </div>
+    }
+
+    @if (paginationInfo) {
+    <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rowsPerPageOptions]="[10, 20, 30]" [rows]="rows"
+      [showCurrentPageReport]="false" [totalRecords]="paginationInfo.totalItems" class="mt-6" />
+    }
+  </div>
+
+  <div class="mt-6 flex">
+    <button class="btn gray-btn bg-[#f3f4f6] border-0" (click)="gotToHomeRoute()">
+      {{ 'VISA_LIST.ACTIONS.BACK_TO_HOME' | translate }}
+    </button>
+  </div>
+</div>
